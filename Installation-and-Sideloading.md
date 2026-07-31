@@ -36,4 +36,5 @@ The easiest route is the **Apps2Samsung** tool, which handles the packaging and 
 
 - Developer Mode on both platforms expires after a period of time and needs to be re-enabled, which does not remove installed apps but can block new installs until you renew it.
 - Packaged apps bypass the browser CORS restrictions that affect running the app from a plain web server.
-- To update Moonfin, install the newer package the same way. There is no in-app updater.
+- To update Moonfin, install the newer package the same way. There's no in-app updater.
+- On a fresh install, your settings restore automatically once the Moonfin server plugin is detected.

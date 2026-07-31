@@ -11,6 +11,8 @@ Moonfin uses each platform's native video pipeline rather than a single generic 
 
 Both handle hardware decoding for H.264, HEVC, HDR10, HLG, and Dolby Vision where the TV supports it.
 
+The Tizen AVPlay pipeline was rebuilt in 2.7.0. Buffering is tuned, seeks are serialized, suspend and restore report the playback session properly, track selection timing is fixed, and a display rect fix means the zoom and crop modes work.
+
 ## Direct play and fallback
 
 Moonfin tries the cheapest path first and falls back only when it has to:
@@ -20,6 +22,16 @@ Moonfin tries the cheapest path first and falls back only when it has to:
 3. **hls.js** as a final fallback.
 
 Because Moonfin builds an accurate per-TV codec profile from what the device actually reports it can play, more content direct plays and less server CPU is spent on transcodes.
+
+### Codec notes
+
+- **MPEG2** direct plays on Tizen, so DVD rips play without a transcode.
+- **HEVC in TS containers** direct plays only on Tizen 6 and newer.
+- **Dual layer Dolby Vision** falls back to HDR10 direct play on Tizen.
+- **FLAC** direct plays inside MP4 and MKV video containers on webOS 5 and up, at up to 8 channels. On Tizen, FLAC is excluded from video containers and transcodes instead.
+- **ALAC** transcodes on Tizen, with m4a and m4b constrained to AAC.
+- On webOS, transcodes fall back from HEVC to H264 when the server disallows HEVC encoding.
+- On AV1 capable Samsungs, transcodes no longer demand an AV1 encode.
 
 ## Audio
 
@@ -31,6 +43,7 @@ Because Moonfin builds an accurate per-TV codec profile from what the device act
 
 - **PGS image subtitles** rendered client-side.
 - **Styled ASS and SSA subtitles** rendered through libass, including embedded font support.
+- **DVD and DVB bitmap subtitles** (dvdsub and dvbsub) are burned in by the server on both platforms, since there's no client renderer for them.
 - Subtitles can be searched for and downloaded from inside the app.
 - Audio and subtitle tracks can be chosen before playback starts, and the subtitle selection is remembered across plays and episodes.
 
@@ -43,6 +56,16 @@ Because Moonfin builds an accurate per-TV codec profile from what the device act
 
 Tizen 2.4 sets use the **Legacy** build, which has no Smart Hub Preview. See [Installation and Sideloading](Installation-and-Sideloading) for which file to pick.
 
+Old webOS TVs that can't validate modern Let's Encrypt certificates reach those servers through a bundled TLS fallback service with an up-to-date CA bundle, and there's an opt-in Allow Untrusted Certificates setting. Video streams still go through the WebView stack.
+
+Moonfin is compatible with Jellyfin 12, using the newer `ApiKey` authentication parameter, with `api_key` kept for Emby.
+
 ## Player controls
 
 Player controls are built for remote navigation rather than adapted from a pointer interface, and the TV's media keys (play, pause, fast-forward, rewind, stop) drive playback directly.
+
+There's deliberately no playback speed control. These TVs hand the playback rate to a native pipeline that can't stretch audio and drops it instead, so every speed other than 1x played silent.
+
+## SyncPlay
+
+SyncPlay uses NTP-style clock sync against the server plus continuous drift correction, so watch-together sessions stay in step.
