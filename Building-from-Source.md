@@ -14,6 +14,12 @@ npm install
 
 The repo uses npm workspaces (`packages/*`), so a single install at the root covers every package.
 
+The install also sets up the two build CLIs (`@enact/cli` for both platforms, `@webos-tools/cli` for the webOS `ares-*` packaging tools) in the git-ignored `tools/` directory rather than as devDependencies. Both publish `npm-shrinkwrap.json` files that pin their entire dependency trees, including outdated packages that npm cannot override or `audit fix` from a consuming repo, so keeping them out of the repo's lockfile keeps those pins out of the dependency graph and its Dependabot alerts. Their commands (`enact`, `ares-package`, ...) still work in npm scripts and via `npx` through thin forwarders in `packages/cli-shim`.
+
+### Updating the build CLIs
+
+The versions are pinned in `tools/package.json`. To upgrade, bump the pin, delete `tools/node_modules`, and run `npm install` at the root, then verify all three things a new `@enact/cli` can break: the lint gate (`enact lint` in `packages/app`), the legacy patches (`node scripts/patch-enact-legacy.js` must report no failures), and a full build of each platform. `@enact/cli` is currently held at 7.2.1 because 7.3.x ships eslint-plugin-react-hooks 6, whose new rules flag ~55 errors in the app and fail both the lint gate and `enact pack`. Upgrading it means fixing those findings first (the legacy patches already apply cleanly on 7.3.3).
+
 ## Samsung (Tizen)
 
 ```bash
