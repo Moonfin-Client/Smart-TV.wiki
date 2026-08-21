@@ -28,6 +28,8 @@ Because Moonfin builds an accurate per-TV codec profile from what the device act
 - **MPEG2** direct plays on Tizen, so DVD rips play without a transcode.
 - **HEVC in TS containers** direct plays only on Tizen 6 and newer.
 - **Dual layer Dolby Vision** falls back to HDR10 direct play on Tizen.
+- **Bare Dolby Vision files direct play on HDR10 Samsung sets.** The server reports a plain Dolby Vision range when it can't tell which base layer a file uses, and these panels play the HEVC base layer, so they no longer transcode.
+- **AAC 5.1 direct plays on Tizen 5.x** instead of being forced to transcode. The 5.1 restriction only applies inside HLS TS streams, where older decoders crash on it.
 - **FLAC** direct plays inside MP4 and MKV video containers on webOS 5 and up, at up to 8 channels. On Tizen, FLAC is excluded from video containers and transcodes instead.
 - **ALAC** transcodes on Tizen, with m4a and m4b constrained to AAC.
 - On webOS, transcodes fall back from HEVC to H264 when the server disallows HEVC encoding.
@@ -37,6 +39,7 @@ Because Moonfin builds an accurate per-TV codec profile from what the device act
 
 - **Lossless passthrough** of DTS, DTS-HD, and Dolby TrueHD bitstreamed to a capable receiver.
 - Passthrough capability is rechecked live when you switch audio outputs, so plugging in or switching to a receiver mid-session is handled.
+- **TrueHD with Atmos bitstreams to an ARC or eARC receiver on webOS** rather than being remuxed down to E-AC3. Receiver detection reads the documented settings service and recognizes eARC, and there's a **Force TrueHD and Atmos Passthrough** setting for sets that misreport what they're connected to.
 - Passthrough is **experimental on webOS**.
 
 ## Subtitles
@@ -45,7 +48,8 @@ Because Moonfin builds an accurate per-TV codec profile from what the device act
 - **Styled ASS and SSA subtitles** rendered through libass, including embedded font support.
 - **DVD and DVB bitmap subtitles** (dvdsub and dvbsub) are burned in by the server on both platforms, since there's no client renderer for them.
 - Subtitles can be searched for and downloaded from inside the app.
-- Audio and subtitle tracks can be chosen before playback starts, and the subtitle selection is remembered across plays and episodes.
+- **A separate subtitle style for HDR playback**, with its own size, color, position, opacity, shadow and background, since white subtitles read far brighter in HDR than in SDR. A transcode counts as SDR, because that's how it reaches the screen.
+- Audio and subtitle tracks can be chosen before playback starts, and both picks are remembered for the rest of a series, matched by what the track is rather than its position in the list.
 
 ## Device support
 
