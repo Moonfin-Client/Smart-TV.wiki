@@ -7,4 +7,5 @@
 - [Seerr Setup](Seerr-Setup)
 - [Building from Source](Building-from-Source)
 - [Development](Development)
+- [Collecting Logs](Collecting-Logs)
 - [Screenshots](Screenshots)
