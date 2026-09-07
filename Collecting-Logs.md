@@ -1,8 +1,18 @@
 # Collecting Logs
 
 Diagnostic logging records what the app does on your TV: the requests it makes to your
-server, playback activity, and subtitle decisions. It is off by default and records
-nothing while it is off.
+server, playback activity, and subtitle decisions. It's off by default and records
+nothing while it's off.
+
+## The short version
+
+1. Open **Settings > About > About** and scroll to **Diagnostics & Logging**.
+2. Turn on **Diagnostic Logging**.
+3. Make the problem happen again.
+4. Open **View Logs** and press **Send Report**.
+5. Download the report from your Jellyfin dashboard under **Logs** and attach it to your issue.
+
+The rest of this page explains each step in detail.
 
 ## Turn on logging
 
@@ -48,7 +58,7 @@ The document is named after the platform:
 - `moonfin-tizen-log` on Samsung
 - `moonfin-webos-log` on LG
 
-Sending does not clear the buffer, so pressing it twice uploads a second document that
+Sending doesn't clear the buffer, so pressing it twice uploads a second document that
 still contains everything from the first. If you send more than once, take the newest
 document by timestamp.
 
@@ -102,16 +112,17 @@ Worth knowing before you post one in public:
 - Your TV model, OS version, app version, and browser user agent.
 
 Credentials in query strings are masked. Anything named `apikey`, `api_key`, or
-`token` is replaced with `***` before it reaches the log, so an access token cannot
+`token` is replaced with `***` before it reaches the log, so an access token can't
 leak this way.
 
-Video and image traffic is not recorded. The log only sees requests the app makes
-itself, and the platform player and image loading do not go through it.
+Video and image traffic isn't recorded. The log only sees requests the app makes
+itself, and the platform player and image loading don't go through it.
 
 If you would rather not post your server address publicly, send the file to a
 maintainer directly instead of attaching it to a public issue.
 
-## Debug overlay
+<details>
+<summary><b>Advanced:</b> debug overlay</summary>
 
 The coloured buttons on the remote drive a live console overlay, in every build:
 
@@ -120,8 +131,10 @@ The coloured buttons on the remote drive a live console overlay, in every build:
 - **GREEN** clears it.
 - **YELLOW** saves the current buffer to browser storage under `moonfin_debug_log`.
 
-This is a quick way to watch errors as they happen while you reproduce something. It is
-separate from the log above and is not needed for the normal "file an issue" path.
+This is a quick way to watch errors as they happen while you reproduce something. It's
+separate from the log above and isn't needed for the normal "file an issue" path.
+
+</details>
 
 ## Filing an issue
 
@@ -133,7 +146,7 @@ When you open an issue on
 - The **App Version**, from the **APP INFO** section on that same screen.
 - The steps that reproduce the problem.
 - The report you downloaded from the server, or a photo of the **View Logs** screen if
-  you cannot reach the dashboard.
+  you can't reach the dashboard.
 
 The report already carries the model, OS version, and app version in its header, so if
-you attach it you do not need to type them out again.
+you attach it you don't need to type them out again.
