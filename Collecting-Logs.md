@@ -14,6 +14,8 @@ nothing while it's off.
 
 The rest of this page explains each step in detail.
 
+If the problem is one of the usual ones (can't connect, no sound, transcoding, a vanished app on LG), [Common Problems](Common-Problems) may save you the trip.
+
 ## Turn on logging
 
 1. Open **Settings**.

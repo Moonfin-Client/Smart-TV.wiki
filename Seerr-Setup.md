@@ -6,8 +6,8 @@ Seerr integration is optional. It runs through the **Moonfin server plugin**, wh
 
 1. Install the [Moonfin Plugin](https://github.com/Moonfin-Client/Plugin) on your Jellyfin server.
 2. In the Jellyfin admin dashboard, open the plugin's configuration and, under Integrations, enter your **Seerr server URL** and enable Seerr. There is no API key to enter.
-3. On your TV, open **Settings**, **Plugin**, and enable the Moonfin plugin.
-4. Still on the TV, sign in to Seerr once. Enter your credentials and choose how to authenticate, either your **Jellyfin** account or a **local** Seerr account.
+3. On your TV, open Settings > **Integrations** > **Moonbase Plugin** and turn on **Enable Plugin**. It should report the plugin as detected.
+4. Still on the TV, open Settings > **Integrations** > **Seerr** and sign in once. Choose **Jellyfin** to use your normal server login, or **Local** for a Seerr-only account.
 
 You never enter a Seerr URL or API key on the TV, the plugin already knows how to reach Seerr. After that first sign-in, the plugin keeps your Seerr session on the server, so switching users or reopening the app reconnects you automatically.
 
@@ -36,16 +36,6 @@ Once enabled, Seerr shows up throughout the app:
 - If requests fail but browsing works, recheck the Seerr URL in the plugin configuration on the server.
 - If you run Jellyfin behind a reverse proxy, make sure it forwards the `/Moonfin/` paths. See the plugin's [Reverse Proxy and Seerr](https://github.com/Moonfin-Client/Plugin/wiki/Reverse-Proxy-and-Seerr) page.
 
-### "4K - Deleted" on something you can actually play
+### A title shows "4K - Deleted" but plays fine
 
-If a title shows a **4K - Deleted** badge but the 4K file is in your library and plays fine, the problem is on the Seerr side rather than in Moonfin. Moonfin renders the availability Seerr reports, and Seerr tracks HD and 4K as two separate states. When it reports the title as available in HD and deleted in 4K, that badge is the correct rendering of what it was told.
-
-This usually comes from having **one physical Radarr added to Seerr twice**, once as the normal server and once as the 4K server with a different quality profile. If the 4K entry loses its `is4k: true` flag, Seerr's scan can no longer tie the old 4K records to it, and the title comes back available in HD and deleted in 4K even though the file is a real 3840 pixel wide copy that plays.
-
-To check and fix it:
-
-1. Open Seerr's Radarr and Sonarr settings and confirm the entry you use for 4K is still flagged as a 4K server. The API response for that service should carry `is4k: true`.
-2. If it isn't, set it back and run a scan again. The title flips to available in HD and unknown in 4K, and the badge goes away.
-3. Seerr recommends not adding the same physical Radarr twice as separate normal and 4K servers. If you manage HD and 4K together, use two separate Radarr instances.
-
-Tracked upstream as [seerr#2953](https://github.com/seerr-team/seerr/issues/2953), with a fix in [seerr#2227](https://github.com/seerr-team/seerr/pull/2227). Worth ruling this out before filing a Moonfin issue.
+That badge is Seerr's own report, not a Moonfin mistake. The cause and the fix are on [Common Problems](Common-Problems#a-title-shows-4k---deleted-but-the-4k-file-plays-fine). Worth ruling out before filing a Moonfin issue.

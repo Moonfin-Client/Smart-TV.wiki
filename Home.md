@@ -2,21 +2,32 @@
 
 Moonfin is a premium Jellyfin and Emby client for Samsung (Tizen) and LG (webOS) TVs, built with the Enact/Sandstone framework. One shared React codebase powers both platforms, with a native video pipeline tuned for each.
 
-For downloads and a quick overview, start with the [README](https://github.com/Moonfin-Client/Smart-TV#readme). This wiki holds the deeper reference material.
+New here? Start with **Installation and Sideloading**, then **Getting Started**. The [README](https://github.com/Moonfin-Client/Smart-TV#readme) has the quick overview.
 
-## Pages
+## Using Moonfin
+
+- **[Installation and Sideloading](Installation-and-Sideloading)** the easiest way onto a Samsung or LG TV, step by step, plus the alternatives and how updates work.
+- **[Getting Started](Getting-Started)** connecting to your server, signing in (including Quick Connect), the setup wizard, and the settings worth a look on day one.
+- **[User Guide](User-Guide)** the remote inside the player, typing on a TV, finding things, themes and home rows, and parental controls.
+- **[Common Problems](Common-Problems)** plain fixes for connection, login, install, playback, sound, subtitle and Seerr trouble.
+- **[Seerr Setup](Seerr-Setup)** connecting Seerr through the Moonbase server plugin.
+- **[Collecting Logs](Collecting-Logs)** diagnostic logging, reading a report, and what to attach to an issue.
+
+## Going deeper
 
 - **[Features](Features)** the full feature list, section by section.
 - **[Playback and Codecs](Playback-and-Codecs)** the video pipelines, direct play and transcode fallback, audio passthrough, and subtitles.
-- **[Installation and Sideloading](Installation-and-Sideloading)** which release file to pick, and how to sideload on Samsung and LG.
-- **[Seerr Setup](Seerr-Setup)** connecting Seerr through the Moonfin server plugin.
-- **[Building from Source](Building-from-Source)** build scripts, the three Tizen variants, and dev servers.
-- **[Development](Development)** project structure, platform abstraction, and developer notes.
-- **[Collecting Logs](Collecting-Logs)** diagnostic logging, reading a report, and what to attach to an issue.
 - **[Screenshots](Screenshots)** the full gallery.
+
+## For developers
+
+- **[Building from Source](Building-from-Source)** from a clean computer to a package on your TV, the three Tizen variants, dev servers, and signing.
+- **[Development](Development)** project structure, platform abstraction, and developer notes.
 
 ## Getting help
 
+- [Common Problems](Common-Problems) first, it covers most questions
 - [GitHub Issues](https://github.com/Moonfin-Client/Smart-TV/issues) for bugs and feature requests
 - [GitHub Discussions](https://github.com/Moonfin-Client/Smart-TV/discussions) for questions and ideas
+- [Discord](https://discord.gg/moonfin) for community chat
 - [jellyfin.org](https://jellyfin.org) for server-related questions

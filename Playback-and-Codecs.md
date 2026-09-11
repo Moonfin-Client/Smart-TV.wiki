@@ -2,6 +2,13 @@
 
 Moonfin uses each TV's own native video pipeline rather than a single generic player, so playback is hardware accelerated on both Samsung and LG. You don't need to configure any of this, the app works it out per TV.
 
+## In plain words
+
+- **Direct play** means the file goes to the TV exactly as it is. Best quality, no work for the server.
+- **Transcoding** means the server converts the file on the fly because the TV can't play some part of it. It needs a strong server, can look softer, and stutters when the server can't keep up.
+- Moonfin direct plays whenever it can. It builds a profile of what your exact TV can decode and tells the server, so a transcode only happens when something really can't be played as is.
+- If playback looks worse than you expect, or the server gets loud when you press play, start with [Common Problems](Common-Problems#video-is-blurry-stutters-or-the-server-gets-loud). The rest of this page is the detail behind those fixes.
+
 ## Video pipelines
 
 | Platform | Pipeline |
