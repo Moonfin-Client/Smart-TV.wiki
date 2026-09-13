@@ -69,6 +69,8 @@ When your server has Seerr connected through the Moonbase plugin and you've sign
 
 With the Moonbase plugin and a game library on the server, a Games entry appears with box art, and games play right on the TV with save states synced through the server. It needs webOS 5 or Tizen 5 and newer. Setup and supported systems are on the plugin's [Retro Games](https://github.com/Moonfin-Client/Plugin/wiki/Retro-Games) page.
 
+Moonfin provides no games or BIOS files. They come from a library you assemble on your own server, and you are responsible for holding the rights to anything you put there.
+
 ## Making the app look the way you want
 
 Everything below is under Settings > **Personalization**.

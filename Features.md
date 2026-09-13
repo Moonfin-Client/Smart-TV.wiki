@@ -95,6 +95,7 @@ Sorts include date episode added, play count, and album, artist, track number, a
 - Needs webOS 5 or Tizen 5 and newer, since the emulator runs on WebAssembly.
 - **Save states sync through the server**, so you can pick a game back up on another device.
 - Box art comes from the server's Games thumbnail endpoint.
+- Moonfin provides no games or BIOS files. They come from a library you assemble on your own server. The full disclaimer is on the plugin's [Retro Games](https://github.com/Moonfin-Client/Plugin/wiki/Retro-Games) page.
 
 ## Details screen
 
