@@ -44,6 +44,14 @@ Services such as video, storage, and device profiles call `getPlatform()` and dy
 - Cross-origin cookies do not persist in either platform's webview, so API keys are used instead.
 - UI changes should be tested on real TV hardware when possible. Focus behavior, performance, and video in particular do not fully reproduce in a desktop browser.
 
+## Things that will save you some time
+
+Behaviors that have each can cause a headache. Read them before your first change.
+
+- **The oldest TVs run a 2014 browser.** The build targets Chrome 38 and Safari 7 (`packages/app/.browserslistrc`), which is what webOS 3 and the Tizen 2.4 WebKit are. Syntax gets transpiled and built-ins get polyfilled, but missing DOM features don't. `KeyboardEvent.key` doesn't exist there, which is why `utils/keys.js` reads `keyCode`. A grouped CSS rule with one selector those engines don't know, like `:focus-within`, is thrown out whole, so give such selectors a rule of their own.
+- **Themes can't use CSS variables.** The build inlines every `var(--theme-x, fallback)` to its fallback, and the old engines ignore custom properties set from JavaScript anyway. Themes reach the screen through the stylesheet that `theme/themeOverrides.js` injects at runtime, so new themed UI adds its rules there.
+- **A retail Samsung TV can still be inspected.** `sdb shell` is locked down, but with the app closed, `sdb shell 0 debug MoonfinApp.moonfin` launches it with a debug port, and `sdb forward tcp:9222 tcp:<port>` opens that to Chrome DevTools at `localhost:9222`. The port changes every launch.
+
 ## Translations
 
 Moonfin is translated through Weblate. See the [Smart-TV translation project](https://translate.moonfin.io/engage/smart-tv/) rather than editing translation files by hand.

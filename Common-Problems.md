@@ -41,8 +41,8 @@ When the TV can't play a file as it is, the server converts it on the fly. That 
 | Reason | Fix |
 |---|---|
 | Slow Wi-Fi to the TV | Use a network cable. A 4K file needs a steady, fast connection |
-| A quality limit is set | Playback & SyncPlay > Video Playback Preferences > Transcoding Limits > **Max Streaming Bitrate** should be Auto, and **Max Resolution** unlimited |
-| **Prefer Transcoding** is on | Turn it off in the same screen. **Force Direct Play** is the opposite and helps when the server is too cautious |
+| A quality limit is set | Playback & SyncPlay > Video Playback Preferences > Transcoding Limits > **Max Resolution** should be unlimited. **Max Streaming Bitrate** on Auto follows LG's published limits: 40 Mbps on a Full HD TV, 60 Mbps on a 4K TV (50 on webOS 3) and 100 Mbps on an 8K TV. A 4K remux above that gets transcoded, so pick a higher value if your network keeps up |
+| **Prefer Transcoding** is on | Turn it off in the same screen. Leave **Force Direct Play** off too. It's a debug switch that skips every check, so a file the TV can't handle gets sent anyway and fails or freezes instead of being converted |
 | The audio track is something the TV can't play | Pick another audio track before playing, or set up passthrough if you have a receiver (next section) |
 | Dual layer Dolby Vision on Samsung | Plays as HDR10 on purpose. Nothing to fix |
 | HEVC inside a .ts file on a Samsung older than Tizen 6 | Those sets can't direct play it. The server converts it |
