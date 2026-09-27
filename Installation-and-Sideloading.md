@@ -30,7 +30,7 @@ Regular and Oblong are the same app with a different launcher icon shape. Start 
 
 ### Easiest: the Homebrew Channel
 
-If your TV already has the **Homebrew Channel**, the community app store for LG TVs, Moonfin is in its catalogue and updates through it like any other app. Open the Homebrew Channel, find Moonfin under Multimedia, and press Install. No root is needed for Moonfin itself. The catalogue lists it for webOS 5.0 and newer.
+If your TV already has the **Homebrew Channel**, the community app store for LG TVs, Moonfin is in its catalog and updates through it like any other app. Open the Homebrew Channel, find Moonfin under Multimedia, and press Install. No root is needed for Moonfin itself. The catalog lists it for webOS 5.0 and newer.
 
 Don't have the Homebrew Channel? It comes with rooting an LG TV, which is a bigger step than installing one app. The next route needs no rooting.
 

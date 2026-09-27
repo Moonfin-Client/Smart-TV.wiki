@@ -8,7 +8,7 @@ For ready-made packages instead, see [Installation and Sideloading](Installation
 
 | Tool | Version | Notes |
 |---|---|---|
-| Node.js | The current LTS release (20 or newer) | Comes with npm. The builds run on `lts/*` in CI |
+| Node.js | The current LTS release (22 or newer) | Comes with npm. The builds run on `lts/*` in CI |
 | Git | Any recent version | To get the code |
 | A terminal | Terminal on macOS and Linux, PowerShell on Windows | |
 
@@ -18,7 +18,7 @@ That's the whole list. The two build tools the project needs, `@enact/cli` and `
 
 - **Windows:** download the LTS installer from [nodejs.org](https://nodejs.org/) and run it with the defaults. Then install [Git for Windows](https://git-scm.com/download/win). Open a new PowerShell window afterwards.
 - **macOS:** with Homebrew, `brew install node git`. Or use the installers from the same two sites.
-- **Linux:** your distribution's `nodejs`, `npm` and `git` packages, as long as Node is 20 or newer. `nvm` or `fnm` are the easy way to get a current LTS on older distributions.
+- **Linux:** your distribution's `nodejs`, `npm` and `git` packages, as long as Node is 22 or newer. `nvm` or `fnm` are the easy way to get a current LTS on older distributions.
 
 Check it worked:
 
@@ -107,7 +107,7 @@ npm run dev:webos   # serves packages/app with REACT_APP_PLATFORM=webos
 
 Open the address it prints in a desktop browser. The platform is selected through `REACT_APP_PLATFORM`, so the dev server exercises the same platform detection the packaged app uses. See [Development](Development) for how that abstraction works.
 
-A browser dev server is subject to CORS restrictions that packaged `.wgt` and `.ipk` builds are not, so some server requests behave differently there than on a TV. Focus behaviour, performance and video don't fully reproduce on a desktop either. Test on real hardware before calling something done.
+A browser dev server is subject to CORS restrictions that packaged `.wgt` and `.ipk` builds aren't, so some server requests behave differently there than on a TV. Focus behavior, performance and video don't fully reproduce on a desktop either. Test on real hardware before calling something done.
 
 ## Checks before a pull request
 
@@ -162,7 +162,7 @@ Missing `.pwd` files referenced by `profiles.xml` do not break signing.
 <details>
 <summary><b>Advanced:</b> the Homebrew Channel manifest</summary>
 
-`npm run build:webos` also refreshes `packages/build-webos/org.moonfin.webos.manifest.json` with the new version and the SHA-256 of the `.ipk`. That file is uploaded with every release and is what the webOS Homebrew Channel catalogue reads, so it has to be committed alongside a version bump.
+`npm run build:webos` also refreshes `packages/build-webos/org.moonfin.webos.manifest.json` with the new version and the SHA-256 of the `.ipk`. That file is uploaded with every release and is what the webOS Homebrew Channel catalog reads, so it has to be committed alongside a version bump.
 
 </details>
 

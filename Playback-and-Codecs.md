@@ -28,13 +28,20 @@ Moonfin tries the cheapest path first and falls back only when it has to:
 
 Moonfin builds an accurate per-TV codec profile from what the device actually reports it can play. That means more content direct plays and less server CPU is spent on transcodes.
 
+Moonfin never asks for a picture bigger than the screen. On a Full HD TV, video is capped at 1080p, so a 4K file gets converted down to 1080p instead of arriving in a size the TV can't play. 4K TVs are capped at 4096x2160, and 8K TVs aren't capped. This applies even when **Max Resolution** is set to **Auto**.
+
 <details>
 <summary><b>Advanced:</b> codec notes</summary>
 
 - **MPEG2** direct plays on Tizen, so DVD rips play without a transcode.
 - **HEVC in TS containers** direct plays only on Tizen 6 and newer.
-- **Dual layer Dolby Vision** falls back to HDR10 direct play on Tizen.
-- **Bare Dolby Vision files direct play on HDR10 Samsung sets.** The server reports a plain Dolby Vision range when it can't tell which base layer a file uses, and these panels play the HEVC base layer, so they no longer transcode.
+- **Dolby Vision on Samsung sets that can't decode it.** Most Samsung TVs don't show Dolby Vision, so Moonfin sends them the layer underneath when the file has one they can play:
+  - Dolby Vision over an HDR10 or HDR10+ base (profile 8.1, for example) direct plays as HDR10 or HDR10+ on any HDR10 panel.
+  - Dolby Vision over an HLG base direct plays as HLG on sets that handle HLG, and over an SDR base it direct plays anywhere.
+  - Profile 7 files with an enhancement layer only direct play on a Samsung that decodes Dolby Vision. On every other Samsung the server remuxes them with the Dolby Vision taken out, which leaves the HDR10 base, because direct playing them froze the picture after a couple of minutes.
+  - Profile 5 has no base layer to fall back on, so it needs a panel that decodes Dolby Vision, or the server converts it.
+- **Dolby Vision in MKV on LG** only direct plays on webOS 25. Older sets don't show Dolby Vision from an MKV, so on webOS 24 and earlier the server remuxes the file instead. A remux copies the video without converting it, and it's what lets a Dolby Vision LG show the picture in Dolby Vision.
+- **Dolby Vision profile 8.1 direct plays on Emby too.** Moonfin reads the Dolby Vision profile Emby reports, so these files get the same treatment as on Jellyfin.
 - **AAC 5.1 direct plays on Tizen 5.x** instead of being forced to transcode. The 5.1 restriction only applies inside HLS TS streams, where older decoders crash on it.
 - **FLAC** direct plays inside MP4 and MKV video containers on webOS 5 and up, at up to 8 channels. On Tizen, FLAC is excluded from video containers and transcodes instead.
 - **ALAC** transcodes on Tizen, with m4a and m4b constrained to AAC.
@@ -59,7 +66,7 @@ Moonfin can send DTS, DTS-HD, and Dolby TrueHD untouched (bitstreamed) to a capa
 
 ## Subtitles
 
-- **PGS image subtitles** rendered client-side.
+- **PGS image subtitles** are drawn on the TV rather than burned into the video by the server. On LG, PGS embedded in a direct played MKV is read straight from the file as it plays, so it doesn't wait for the server to pull the track out first.
 - **Styled ASS and SSA subtitles** rendered through libass, including embedded fonts.
 - Subtitles can be searched for and downloaded from inside the app.
 - Audio and subtitle tracks can be chosen before playback starts, and both picks are remembered for the rest of a series.
@@ -67,6 +74,9 @@ Moonfin can send DTS, DTS-HD, and Dolby TrueHD untouched (bitstreamed) to a capa
 <details>
 <summary><b>Advanced:</b> subtitle details</summary>
 
+- **Embedded PGS on LG.** webOS doesn't let the app see bitmap subtitle tracks inside a file, so during direct play of an MKV, Moonfin reads the PGS track itself from the file the TV is already streaming, a little ahead of the playhead, using the file's cue index. It falls back to a copy the server extracts (a `.sup` file) when the MKV has no usable cue index, the track uses a compression Moonfin can't unpack, the server doesn't answer range requests, or the TV's browser is too old to stream the file this way (webOS 3). Transcodes and other containers always use the server's copy. The server has to read the whole file to make that copy, so on a large remux the first subtitle can take a while to show up.
+- **Embedded PGS on Samsung** goes to the TV's own player during direct play. External PGS files, and PGS during a transcode, are drawn by Moonfin from the server's copy.
+- **Wait for ASS/SSA subtitles** (LG only, off by default) is under Playback & SyncPlay > Subtitle Preferences > Subtitle Rendering, and only shows while **Direct play ASS/SSA subtitles** is on. Styled subtitles take a few seconds to load on a slow TV, and without this the video starts right away and the subtitles join once they're ready, which can skip the first lines. With it on, the video waits up to 15 seconds for them.
 - **DVD and DVB bitmap subtitles** (dvdsub and dvbsub) are burned in by the server on both platforms, since there's no client renderer for them.
 - **A separate subtitle style for HDR playback**, with its own size, color, position, opacity, shadow, and background, since white subtitles read far brighter in HDR than in SDR. A transcode counts as SDR, because that's how it reaches the screen.
 - Remembered track picks are matched by what the track is rather than its position in the list, so they survive the tracks being reordered.
@@ -99,4 +109,4 @@ There is deliberately no playback speed control. These TVs hand the playback rat
 
 ## SyncPlay
 
-SyncPlay uses NTP-style clock sync against the server plus continuous drift correction, so watch-together sessions stay in step.
+SyncPlay uses NTP-style clock sync against the server plus continuous drift correction, so watch-together sessions stay in step. A TV that falls behind catches up by skipping to the group's position. It never speeds up or slows down to close the gap, because changing the playback rate froze the picture on these TVs.

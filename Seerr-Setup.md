@@ -24,8 +24,10 @@ Once enabled, Seerr shows up throughout the app:
 - Discover rows (Trending, Popular, Upcoming, My Requests, and more) that you can add to your home screen.
 - A browse experience with filters for genre, studio, network, and keyword.
 - Requesting in HD or 4K from the TV, with smart season selection for shows.
-- Your pending, approved, and available requests in one place, with your remaining request quota and live download progress.
+- Your requests in one place as a poster grid you can filter by status, each with its type, who asked and when, and a download bar while it's on its way. The request dialog shows how many requests you have left.
 - Issue reporting with full comment threads, and collection browsing.
+- Films missing from a collection you own, in release order with a badge, so you can request them from the collection's page. Turn this off with Integrations > Seerr > **Show Missing Collection Items**.
+- Season availability badges on show pages, switched by **Show Seerr Availability Badges** in the same place.
 - Approving and declining requests from the TV if your account is a Seerr admin.
 - Seerr results included in global search.
 - Optional NSFW filtering using Seerr and TMDB metadata.

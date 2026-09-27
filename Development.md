@@ -16,11 +16,14 @@ moonfin/
 │   │       ├── services/     # API and service modules
 │   │       ├── views/        # Page components
 │   │       ├── utils/        # Helpers and key handling
+│   │       ├── theme/        # Theme loading and the injected theme stylesheet
 │   │       └── styles/       # Global styles and variables
 │   ├── platform-tizen/       # Samsung AVPlay, Smart Hub, Tizen storage
 │   ├── platform-webos/       # Starfish/HTML5 video, Luna storage
 │   ├── build-tizen/          # Tizen build scripts -> .wgt
-│   └── build-webos/          # webOS build scripts -> .ipk
+│   ├── build-webos/          # webOS build scripts -> .ipk
+│   └── cli-shim/             # Forwards enact and ares-* to the CLIs in tools/
+├── tools/                    # Build CLIs, installed by postinstall (git-ignored node_modules)
 ├── package.json              # npm workspaces root
 └── .eslintrc.js              # Shared ESLint config
 ```

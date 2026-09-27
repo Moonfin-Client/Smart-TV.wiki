@@ -10,7 +10,7 @@ nothing while it's off.
 2. Turn on **Diagnostic Logging**.
 3. Make the problem happen again.
 4. Open **View Logs** and press **Send Report**.
-5. Download the report from your Jellyfin dashboard under **Logs** and attach it to your issue.
+5. Download the report from your server's dashboard under **Logs** and attach it to your issue.
 
 The rest of this page explains each step in detail.
 
@@ -26,7 +26,7 @@ There are two switches there and they do different things:
 
 - **Diagnostic Logging** records a trace on the TV that you can read and send yourself.
   This is the one you want for reporting a problem.
-- **Server Logging** pushes errors to your Jellyfin server as they happen, without you
+- **Server Logging** pushes errors to your server as they happen, without you
   sending anything. You can leave it off unless someone asks for it.
 
 Nothing is recorded retroactively, so turn **Diagnostic Logging** on first and then
@@ -52,28 +52,37 @@ or `Audio:`.
 ## Send a report
 
 From the **View Logs** screen, press **Send Report**. The app uploads the whole buffer
-to your Jellyfin server as a single text document and you will see "Report sent to the
-server".
+to your server as a single text document and you will see "Report sent to the
+server" next to the button.
 
-The document is named after the platform:
+On Jellyfin, the document is named after the platform:
 
 - `moonfin-tizen-log` on Samsung
 - `moonfin-webos-log` on LG
+
+Emby has no place of its own to take a report, so on Emby it goes through the Moonfin
+plugin. That needs the plugin installed with **Enable client log upload** turned on in
+its Diagnostics settings, which is the default. Without it the **Send Report** button
+is grayed out and the screen says "This Emby server needs the Moonfin plugin, with
+client log upload turned on." The plugin takes up to 10 reports an hour from each
+user, up to 1 MB each.
 
 Sending doesn't clear the buffer, so pressing it twice uploads a second document that
 still contains everything from the first. If you send more than once, take the newest
 document by timestamp.
 
 If you get **"The server is not accepting client logs. Enable them in the server
-dashboard."**, your server is refusing the upload. Turn client logging on in the
-Jellyfin dashboard and try again.
+dashboard."**, your Jellyfin server is refusing the upload. Turn client logging on in
+the Jellyfin dashboard and try again.
 
 ## Retrieving the report from the server
 
-1. Open the Jellyfin **Web UI**.
+1. Open your server's **Web UI**.
 2. Go to the **Dashboard** and open **Logs**.
-3. Find the `moonfin-tizen-log` or `moonfin-webos-log` document in the list and
-   download it.
+3. Find the report in the list and download it. On Jellyfin it's the
+   `moonfin-tizen-log` or `moonfin-webos-log` document. On Emby it's a file named like
+   `upload_Moonfin-for-Tizen_<version>_<time>.txt` or
+   `upload_Moonfin-for-webOS_<version>_<time>.txt`.
 
 Attach the downloaded file to your issue.
 
@@ -91,8 +100,8 @@ Model: UN32H5000FFXZA
 User Agent: Mozilla/5.0 (SMART-TV; LINUX; Tizen 8.0) ...
 Entries: 137
 ============================================================
-2026-08-31T18:42:10.123Z Debug [Network] -> GET https://jellyfin.example/Items/487a?api_key=***
-2026-08-31T18:42:10.165Z Debug [Network] <- 200 GET https://jellyfin.example/Items/487a?api_key=*** (42ms)
+2026-08-31T18:42:10.123Z Debug [Network] -> GET https://[REDACTED]/Items/487a?api_key=[REDACTED]
+2026-08-31T18:42:10.165Z Debug [Network] <- 200 GET https://[REDACTED]/Items/487a?api_key=[REDACTED] (42ms)
 2026-08-31T18:42:11.004Z Information [Playback] Subtitle: initial track chosen
     {"stream":"eng SUBRIP","index":3}
 ```
@@ -110,23 +119,26 @@ An entry that carries extra data has it on an indented line underneath as JSON.
 
 Worth knowing before you post one in public:
 
-- The full URLs the app requested, which include your **server address**.
+- The path of each request the app made, like `/Items/487a`, but not where your server
+  lives.
 - Your TV model, OS version, app version, and browser user agent.
 
-Credentials in query strings are masked. Anything named `apikey`, `api_key`, or
-`token` is replaced with `***` before it reaches the log, so an access token can't
-leak this way.
+Server addresses, IP addresses, the host part of every URL, and credentials are
+replaced with `[REDACTED]` before an entry is kept, so they never reach the report.
+Anything named like an API key, access token or authorization header loses its value
+the same way, so an access token can't leak this way.
 
 Video and image traffic isn't recorded. The log only sees requests the app makes
 itself, and the platform player and image loading don't go through it.
 
-If you would rather not post your server address publicly, send the file to a
-maintainer directly instead of attaching it to a public issue.
+Item IDs and titles from your library can still show up. If you would rather not post
+those publicly, send the file to a maintainer directly instead of attaching it to a
+public issue.
 
 <details>
 <summary><b>Advanced:</b> debug overlay</summary>
 
-The coloured buttons on the remote drive a live console overlay, in every build:
+The colored buttons on the remote drive a live console overlay, in every build:
 
 - **RED** toggles the overlay, which covers the right half of the screen and shows the
   last 200 console lines.
