@@ -85,7 +85,7 @@ per entry:
 ```
 === Moonfin for Tizen diagnostic report ===
 Generated: 2026-08-31T18:42:10.988Z
-App Version: 2.8.2
+App Version: 2.9.0
 TV Version: 8.0
 Model: UN32H5000FFXZA
 User Agent: Mozilla/5.0 (SMART-TV; LINUX; Tizen 8.0) ...

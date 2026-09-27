@@ -40,7 +40,7 @@ If the TV says **Quick Connect is disabled**, the server admin has to turn it on
 
 **Emby users** also see **Emby Connect**, which signs in with your Emby Connect email and lists the servers linked to it.
 
-Moonfin stays signed in afterwards. Settings > Account & Security > **Auto Login** chooses whether the last user signs in on launch, and **Always Authenticate** forces a password every time on a shared TV.
+Moonfin stays signed in afterward. Settings > Account & Security > **Auto Login** chooses whether the last user signs in on launch, and **Always Authenticate** forces a password every time on a shared TV.
 
 ## Step 3: Answer the setup wizard
 
@@ -51,16 +51,17 @@ Right after the first sign-in Moonfin asks how you want it to look. Every choice
 | Where should navigation go? | Top Bar or Left Sidebar |
 | How should the top of your Home screen look? | The media bar style: Moonfin, MakD, Bookshelf, Gallery, Banner, Aya, or Off |
 | How should your rows look? | Classic (compact, more rows on screen) or Modern (larger cards with titles underneath) |
-| How should a movie or show look when you open it? | Classic (everything centred) or Modern (cinematic, with tabs for cast and extras) |
-| Pick a look | A colour theme: Moonfin, Neon Pulse, Glass or 8-Bit Hero |
+| How should a movie or show look when you open it? | Classic (everything centered in one stack), Modern (cinematic, with tabs for cast and extras), Spotlight (artwork first, with cards that open what they name), Nouveau (every section stacked down one page) or Minimalist (artwork, one play button and the episodes) |
+| Pick a look | A color theme: Moonfin, Neon Pulse, Glass or 8-bit Hero |
 
 It ends with a short tour of what else is in the app.
 
 ## Step 4: Find your way around
 
 - **Home** shows Continue Watching, Next Up and the latest additions from each library, with the media bar on top.
-- **The navigation bar** holds your libraries, Search, and optional buttons for Genres, Shuffle, Favorites and Seerr. Which buttons show is under Settings > Personalization > Navigation.
+- **The navigation bar** holds your libraries, Search, and optional buttons for Genres, Shuffle, Favorites, Live TV, Seerr and messages from your server admin. Which buttons show is under Settings > Personalization > Navigation.
 - **Select a poster** to open its page. From there you can Play, pick audio and subtitle tracks before playing, mark a Favorite, watch a Trailer, and see the cast, chapters and similar titles.
+- **Hold OK on a poster** for a quick menu to play it, mark it watched, add it to your favorites, a playlist or a collection, and more.
 - **Settings** is in the navigation bar. The search box at the top of Settings finds any setting by name and jumps straight to it.
 - **Back** on the remote goes back one screen. On Samsung the Exit key leaves the app, and **Confirm Exit** under Account & Security can ask first.
 - Inside the player, Left and Right seek, Up and Down show the controls, and OK plays or pauses. The [User Guide](User-Guide#the-player-with-the-remote) has the full list.
@@ -78,7 +79,7 @@ You don't have to change any of these. They're the ones people most often want.
 | Want the skip buttons to jump a different amount | Playback & SyncPlay > Video Playback Preferences > **Skip Forward Length**, **Skip Back Length** and **Seek Step** |
 | Have a soundbar or AV receiver | Playback & SyncPlay > Audio Preferences > **Audio Passthrough**. Auto is right for most setups |
 | Want bigger or different-looking subtitles | Playback & SyncPlay > Subtitle Preferences > **Subtitle Customization** |
-| Share the TV with children | Account & Security > **PIN Code Protection** and **Parental Controls** |
+| Share the TV with children | Account & Security > **Kids Mode** for a simpler app locked with a PIN, **Blocked Ratings** to block ratings everywhere in the app, and **PIN Code Protection** for your account |
 | Have the Moonbase plugin on the server | Integrations > **Moonbase Plugin** > Enable Plugin, for settings sync, Seerr, retro games and more |
 | Have Seerr on the server | Integrations > **Seerr**, after the plugin is enabled. See [Seerr Setup](Seerr-Setup) |
 | Worry about burn-in | Personalization > **Screensaver** |
@@ -93,9 +94,10 @@ Go back to the server screen (your avatar, or **Select Server**) and choose **Ad
 
 Some features only appear once the server has the pieces they need. Ask whoever runs the server if you want them.
 
-- **The Moonbase server plugin** ([Jellyfin and Emby](https://github.com/Moonfin-Client/Plugin)) adds settings and home layout sync between devices, Seerr, retro games, on-screen messages from your admin, external home rows, and sorting by your personal ratings.
+- **The Moonbase server plugin** ([Jellyfin and Emby](https://github.com/Moonfin-Client/Plugin)) adds settings and home layout sync between devices, Seerr, retro games, messages from your admin, anime markers, upcoming air dates from Sonarr, external home rows, and sorting by your personal ratings.
 - **Seerr** is connected inside the Moonbase plugin. On the TV you only sign in. See [Seerr Setup](Seerr-Setup).
 - **Subtitle downloads** need the OpenSubtitles plugin on the server.
+- **Achievement Badges** need the third-party Achievement Badges plugin on a Jellyfin server. It isn't available on Emby, and Moonbase isn't needed for it. Once it's there, the badges show up under Settings > Integrations > **Achievement Badges**.
 
 ## What next
 
