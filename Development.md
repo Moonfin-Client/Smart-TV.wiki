@@ -1,6 +1,6 @@
 # Development
 
-The project uses **npm workspaces** and **Enact** to share a single React codebase across both platforms while keeping platform-specific code isolated.
+The project uses **npm workspaces** and **Enact** to share a single React codebase across every platform while keeping platform-specific code isolated.
 
 ## Project structure
 
@@ -20,8 +20,10 @@ moonfin/
 │   │       └── styles/       # Global styles and variables
 │   ├── platform-tizen/       # Samsung AVPlay, Smart Hub, Tizen storage
 │   ├── platform-webos/       # Starfish/HTML5 video, Luna storage
+│   ├── platform-vega/        # Fire TV WebView playback, the bridge to the React Native shell
 │   ├── build-tizen/          # Tizen build scripts -> .wgt
 │   ├── build-webos/          # webOS build scripts -> .ipk
+│   ├── build-vega/           # Vega build script and the React Native shell -> .vpkg
 │   └── cli-shim/             # Forwards enact and ares-* to the CLIs in tools/
 ├── tools/                    # Build CLIs, installed by postinstall (git-ignored node_modules)
 ├── package.json              # npm workspaces root
@@ -33,17 +35,18 @@ moonfin/
 Shared code in `packages/app/` never imports directly from `@enact/webos`, `tizen.*`, or `webapis.*`. Platform-specific behavior is reached through runtime detection instead:
 
 ```js
-import { isTizen, isWebOS, getPlatform } from './platform';
+import { isTizen, isWebOS, isVega, getPlatform } from './platform';
 ```
 
-Services such as video, storage, and device profiles call `getPlatform()` and dynamically import the correct implementation from `platform-tizen/` or `platform-webos/` at runtime. Anything that touches a native API belongs in one of those two packages, not in `packages/app/`.
+Services such as video, storage, and device profiles ask `services/platformModule.js` for their implementation, which dynamically imports it from `platform-tizen/`, `platform-webos/` or `platform-vega/` for the platform `getPlatform()` reports. Anything that touches a native API belongs in one of those packages, not in `packages/app/`.
 
 ## Developer notes
 
 - **Enact/Sandstone** provides the TV-optimized UI components and Spotlight focus navigation.
 - **Tizen** uses the AVPlay API for video and `tizen.tvinputdevice` for remote keys.
 - **webOS** uses a shared HTML5 video element with the `audioTracks` API, and Luna service calls for storage.
-- Packaged apps (`.wgt` and `.ipk`) bypass CORS restrictions that apply to the browser dev server.
+- **Vega (Fire TV)** runs the same web build inside the Vega WebView (Chromium 144), hosted by a small React Native shell in `packages/build-vega/shell/`. The shell writes what it knows about the device into `window.__MOONFIN_VEGA__` before page code runs, forwards app state and keys as `moonfin:vega` events, and the page talks back through `window.ReactNativeWebView.postMessage` (see `platform-vega/src/bridge.js`). The WebView plays H.264, HEVC, VP9 and native HLS through the webOS player code, with no AV1, Dolby or DTS decoding, so those tracks are transcoded by the server. The page lives at `file:///pkg/assets`, whose null origin cant start a Worker from a sibling file, so the build packs the subtitle workers as scripts and `build-vega/inject/worker-shim.js` starts them from blobs. A backgrounded app may keep no more than 150 MB and loses the decoder, so the player ends the session and leaves to the details page when the app goes to the background, and the shell can send the stop report itself from the session the page shares with it on every progress tick. The stick rasters on its GPU, so it keeps the `high` performance tier: Home rows, the TV keyboard and details pages all hold 60 fps there, and the whole app sits around 250 MB against Amazon's 420 MB foreground cap. A `--debug` build exposes Chrome DevTools on port 9229 (`vega exec vda forward tcp:9229 tcp:9229`), which is how those numbers were taken.
+- Packaged apps (`.wgt`, `.ipk` and `.vpkg`) bypass CORS restrictions that apply to the browser dev server, except that the Vega WebView does send a `null` origin, which stock Jellyfin and Emby accept.
 - Cross-origin cookies do not persist in either platform's webview, so API keys are used instead.
 - UI changes should be tested on real TV hardware when possible. Focus behavior, performance, and video in particular do not fully reproduce in a desktop browser.
 

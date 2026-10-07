@@ -1,6 +1,6 @@
 # Installation and Sideloading
 
-Samsung and LG don't carry Moonfin in their TV app stores, so it is installed by **sideloading**: putting the app on the TV yourself. That sounds technical, but on both brands it comes down to a few clicks with the right tool. This page gives the easiest route for each TV first, then the alternatives.
+Samsung and LG don't carry Moonfin in their TV app stores, and the Fire TV build is on its way to the Amazon Appstore, so for now it is installed by **sideloading**: putting the app on the TV yourself. That sounds technical, but on the TVs it comes down to a few clicks with the right tool. This page gives the easiest route for each device first, then the alternatives.
 
 Once it's installed, [Getting Started](Getting-Started) walks you through connecting to your server.
 
@@ -10,6 +10,7 @@ Once it's installed, [Getting Started](Getting-Started) walks you through connec
 |---|---|---|
 | **Samsung** (Tizen) | 2016 models and newer | Settings > Support > About This TV. The model year is the letter in the model code, and the Tizen version is shown in the Software Version line on newer sets |
 | **LG** (webOS) | 2016 models and newer, webOS 3.0 and up | Settings > General > About This TV (or Support > TV Information). Look for the webOS version |
+| **Fire TV** (Vega OS) | Fire TV sticks that run Vega OS: the Fire TV Stick 4K Select, the Fire TV Stick HD (2026) and the Fire TV Stick 4K (3rd generation) | Settings > My Fire TV > About. A Vega stick shows a Vega OS version there. Older sticks and Fire TV cubes run Fire OS and use the Moonfin Android TV app from the Amazon Appstore instead |
 
 Retro games need webOS 5 or Tizen 5 and newer. Everything else works on the whole range.
 
@@ -23,6 +24,7 @@ All files are on the [Releases page](https://github.com/Moonfin-Client/Smart-TV/
 | Samsung, 2017 or newer, if the Regular icon looks stretched or letterboxed on your home bar | `Moonfin_Tizen_Oblong_<version>.wgt` |
 | Samsung from 2016 (Tizen 2.4) | `Moonfin_Tizen_Legacy_<version>.wgt` |
 | LG, any supported model | `Moonfin_webOS_<version>.ipk` |
+| Fire TV stick on Vega OS | `Moonfin_Vega_<version>.vpkg` |
 
 Regular and Oblong are the same app with a different launcher icon shape. Start with Regular. Legacy is only for the 2016 sets and leaves out Smart Hub Preview.
 
@@ -78,6 +80,57 @@ Samsung Developer Mode doesn't run on a timer. Once installed, Moonfin stays.
 
 The [Tizen extension for VS Code](https://samsungtizenos.com/) (Samsung retired Tizen Studio) includes a Certificate Manager and a Device Manager that can install a `.wgt` too. It needs a Samsung account and a certificate made for your TV. That's the developer route, described on [Building from Source](Building-from-Source#putting-a-build-on-your-tv).
 
+## Fire TV (Vega OS)
+
+Until the app is in the Amazon Appstore, a Vega stick takes it the way Amazon's own developers put apps on one: the stick goes into Developer Mode and a computer installs the package over Wi-Fi with Amazon's Vega tools. It takes a free Amazon developer account and about fifteen minutes the first time.
+
+What you need:
+
+- A computer running **macOS or Ubuntu Linux**. Amazon's installer doesn't run on Windows.
+- A free [Amazon developer account](https://developer.amazon.com/). The stick's Developer Mode is unlocked by signing in to it.
+- The stick and the computer on the same network.
+
+### Install the Vega tools
+
+Follow Amazon's [Install Vega Developer Tools](https://developer.amazon.com/docs/vega/0.24/install-vega-sdk) page. The installer wants `curl`, `jq`, `tar` and Node.js 18 or newer, and about 20 GB of disk. When it's done, `vega --version` in a terminal prints a version.
+
+### Turn on Developer Mode on the stick
+
+This is done once. The stick reboots at the end, and the only way back out of Developer Mode is a factory reset, so there's no harm in leaving it on.
+
+1. On the stick, go to **Settings > My Fire TV > About** and select the line with the stick's name (Fire TV Stick 4K Select, for example).
+2. Press the **centre button** on the remote **seven times**. A "You are now a developer" notice pops up.
+3. Press **Back**. **Developer options** has appeared in the My Fire TV list. Open it, select **Developer Mode**, then **Continue**. The stick shows a 6 digit code.
+4. On the computer, sign in to your developer account:
+
+   ```bash
+   vega devmode login
+   ```
+
+   A browser window opens for the sign in. Allow the access it asks for.
+5. Enter the code from the TV:
+
+   ```bash
+   vega devmode enable-device --code <the 6 digit code>
+   ```
+
+   The stick reboots. Afterwards **Settings > My Fire TV > Developer options > Developer Mode** says Enabled.
+
+### Install Moonfin
+
+1. On the stick, go to **Settings > My Fire TV > Developer options > Connection Mode** and choose **TCP/IP**. Note the stick's IP address from **Settings > My Fire TV > About > Network**.
+2. On the computer:
+
+   ```bash
+   vega exec vda connect <stick ip>:5555
+   vega device install-app --packagePath Moonfin_Vega_<version>.vpkg
+   ```
+
+   The first command prints "connected to", the second prints "success".
+3. Moonfin shows up on the stick's home screen under your apps, and `vega device launch-app --appName org.moonfin.androidtv.main` opens it from the computer if you'd rather not hunt for the tile.
+
+If the connect step can't find the stick, check that Connection Mode is on TCP/IP, that the computer and the stick share a network, and that nothing on the computer blocks port 5555.
+
 ## After installing
 
 Open Moonfin and follow [Getting Started](Getting-Started). If your server already has the Moonbase plugin, your settings from another device come back on their own once you sign in.
@@ -87,9 +140,10 @@ Open Moonfin and follow [Getting Started](Getting-Started). If your server alrea
 - Moonfin checks GitHub once a day and shows **A new version is available** when there is one. You can turn that notice off under Settings > About > **Update Notifications**.
 - The TV app can't update itself. Download the new file and install it exactly the way you did the first time. Your servers, sign-ins and settings are kept.
 - **Homebrew Channel** installs update from inside the Homebrew Channel.
+- On a Fire TV stick, the same `vega device install-app` command installs the new version over the old one and keeps your sign-ins.
 - On LG with Developer Mode, updating is also a good moment to press **Extend**.
 
 ## Notes
 
 - Packaged apps aren't subject to the browser rules (CORS) that get in the way when running Moonfin from a plain web server, which is why the app comes as a package rather than a website.
-- Both platforms keep your settings on the TV. With the Moonbase server plugin they also sync between devices.
+- All three platforms keep your settings on the TV. With the Moonbase server plugin they also sync between devices.

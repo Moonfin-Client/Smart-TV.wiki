@@ -51,12 +51,16 @@ npm run build:tizen:legacy   # Legacy (Tizen 2.4, no Smart Hub Preview)
 
 # LG
 npm run build:webos
+
+# Fire TV (Vega OS), needs the Vega SDK on the PATH for the package step
+npm run build:vega
 ```
 
 The packages land in the project root:
 
 - Samsung: `Moonfin_Tizen_<Regular|Oblong|Legacy>_<version>.wgt`
 - LG: `Moonfin_webOS_<version>.ipk`
+- Fire TV: `Moonfin_Vega_<version>.vpkg`
 
 They are built exactly the same way as the files on the [Releases page](https://github.com/Moonfin-Client/Smart-TV/releases). The Samsung package is unsigned, which is what Apps2Samsung expects. See [Installation and Sideloading](Installation-and-Sideloading) for which variant a TV needs.
 
@@ -98,11 +102,27 @@ npm run install-tv
 
 Two things that cost people time: `tizen install -t` wants the **device name** from the third column of `sdb devices` (something like `UN32H5000FFXZA`), not the `ip:port` from the first column. And retail TVs refuse most `sdb shell` commands, so the line `successfully launched pid = N` is the only confirmation you get from the tools. Look at the TV.
 
+### Fire TV (Vega OS)
+
+The web build is done by Enact like the others, then copied into the React Native shell under `packages/build-vega/shell/` and packaged with Amazon's Vega SDK. The SDK only supports Ubuntu 20.04 to 24.04 and macOS, so on another distribution run it inside an Ubuntu container (distrobox works). Install it with `curl -fsSL https://sdk-installer.vega.labcollab.net/get_vvm.sh | bash` and `source ~/vega/env`. The virtual device cant run WebView apps on Linux, so a stick is the only way to test.
+
+1. On the stick: Settings > My Fire TV > About, press select seven times on the device name, then Developer options > Developer Mode. Run `vega devmode login` and `vega devmode enable-device --code <the six digits>`. Turning Developer Mode off again needs a factory reset.
+2. Developer Options > Connection Mode > TCP/IP, then `vega exec vda connect <stick ip>:5555` and `export VEGA_SERIAL=<stick ip>:5555`.
+3. Build, install and launch:
+
+```bash
+cd packages/build-vega
+npm run launch-tv
+```
+
+`node build.js --no-vpkg` stops once the web build is in `shell/assets/`, which is all a machine without the SDK can do. Logs come from `vega exec vda shell 'loggingctl log -v org.moonfin.androidtv -f'`, though only the shell's own console reaches it, not the page's. A Debug build (`--debug`) exposes Chrome DevTools on port 9229 through `vega exec vda forward tcp:9229 tcp:9229`, but Debug builds abort after about eight minutes on screen, so test playback on Release.
+
 ## Development servers
 
 ```bash
 npm run dev:tizen   # serves packages/app with REACT_APP_PLATFORM=tizen
 npm run dev:webos   # serves packages/app with REACT_APP_PLATFORM=webos
+npm run dev:vega    # serves packages/app with REACT_APP_PLATFORM=vega
 ```
 
 Open the address it prints in a desktop browser. The platform is selected through `REACT_APP_PLATFORM`, so the dev server exercises the same platform detection the packaged app uses. See [Development](Development) for how that abstraction works.
