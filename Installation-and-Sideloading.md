@@ -21,11 +21,11 @@ All files are on the [Releases page](https://github.com/Moonfin-Client/Smart-TV/
 
 | Your TV | File |
 |---|---|
-| Samsung, 2017 or newer | `Moonfin_Tizen_Regular_<version>.wgt` |
-| Samsung, 2017 or newer, if the Regular icon looks stretched or letterboxed on your home bar | `Moonfin_Tizen_Oblong_<version>.wgt` |
-| Samsung from 2016 (Tizen 2.4) | `Moonfin_Tizen_Legacy_<version>.wgt` |
-| LG, any supported model | `Moonfin_webOS_<version>.ipk` |
-| Fire TV stick on Vega OS | `Moonfin_Vega_<version>.vpkg` |
+| Samsung, 2017 or newer | `Moonfin_Tizen_Regular_v<version>.wgt` |
+| Samsung, 2017 or newer, if the Regular icon looks stretched or letterboxed on your home bar | `Moonfin_Tizen_Oblong_v<version>.wgt` |
+| Samsung from 2016 (Tizen 2.4) | `Moonfin_Tizen_Legacy_v<version>.wgt` |
+| LG, any supported model | `Moonfin_webOS_v<version>.ipk` |
+| Fire TV stick on Vega OS | `Moonfin_Vega_v<version>.vpkg` |
 | Xbox | From the Microsoft Store once the listing is approved. There is no Xbox file on the Releases page, see [Xbox](#xbox) |
 
 Regular and Oblong are the same app with a different launcher icon shape. Start with Regular. Legacy is only for the 2016 sets and leaves out Smart Hub Preview.
@@ -47,7 +47,7 @@ This is LG's official way to put your own apps on the TV, made painless by a fre
 3. Sign in with the developer account. Turn **Dev Mode Status** on. The TV restarts.
 4. Open Developer Mode again and turn **Key Server** on. Leave this screen open, you'll need the **IP address** and the **passphrase** it shows.
 5. **On your computer**, download [Dev Manager Desktop](https://github.com/webosbrew/dev-manager-desktop/releases) (Windows, Mac and Linux). Open it, click **Add Device**, type the TV's IP address and the passphrase, and let it fetch the key.
-6. Select the TV, open the **Apps** tab, click **Install** and choose the `Moonfin_webOS_<version>.ipk` you downloaded. Moonfin appears on the TV's home bar a few seconds later.
+6. Select the TV, open the **Apps** tab, click **Install** and choose the `Moonfin_webOS_v<version>.ipk` you downloaded. Moonfin appears on the TV's home bar a few seconds later.
 
 **The 50 hour rule.** Developer Mode runs on a timer. When it runs out the TV turns Developer Mode off and removes the apps you installed with it. Open the Developer Mode app now and then and press **Extend**, or renew it from Dev Manager Desktop. The Homebrew Channel route doesn't have this problem, which is why rooted TVs prefer it.
 
@@ -58,7 +58,7 @@ For people who like a terminal. Install [Node.js](https://nodejs.org/) first, th
 ```bash
 npm install -g @webos-tools/cli
 ares-setup-device          # answer the questions: a name like tv, the TV's IP address, the passphrase from the Developer Mode app
-ares-install --device tv Moonfin_webOS_<version>.ipk
+ares-install --device tv Moonfin_webOS_v<version>.ipk
 ```
 
 Developer Mode on the TV has to be on and Key Server enabled, as in the previous section.
@@ -125,7 +125,7 @@ This is done once. The stick reboots at the end, and the only way back out of De
 
    ```bash
    vega exec vda connect <stick ip>:5555
-   vega device install-app --packagePath Moonfin_Vega_<version>.vpkg
+   vega device install-app --packagePath Moonfin_Vega_v<version>.vpkg
    ```
 
    The first command prints "connected to", the second prints "success".
@@ -142,7 +142,7 @@ Until then an Xbox takes the app the way Microsoft's own developers put apps on 
 What you need:
 
 - A console in Developer Mode and a computer on the same network.
-- The package, `Moonfin_Xbox_<version>.msix`, and its `Dependencies` folder of five `.appx` files, from a build of your own (see [Building from Source](Building-from-Source#xbox)) or from the project if you are testing a build for us.
+- The package, `Moonfin_Xbox_v<version>.msix`, and its `Dependencies` folder of five `.appx` files, from a build of your own (see [Building from Source](Building-from-Source#xbox)) or from the project if you are testing a build for us.
 
 ### Install Moonfin
 

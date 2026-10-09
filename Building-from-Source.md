@@ -61,10 +61,10 @@ npm run build:xbox
 
 The packages land in the project root:
 
-- Samsung: `Moonfin_Tizen_<Regular|Oblong|Legacy>_<version>.wgt`
-- LG: `Moonfin_webOS_<version>.ipk`
-- Fire TV: `Moonfin_Vega_<version>.vpkg`
-- Xbox: `Moonfin_Xbox_<version>.msix`, with the dependencies a console needs under `packages/build-xbox/shell/Moonfin.Xbox/AppPackages/`
+- Samsung: `Moonfin_Tizen_<Regular|Oblong|Legacy>_v<version>.wgt`
+- LG: `Moonfin_webOS_v<version>.ipk`
+- Fire TV: `Moonfin_Vega_v<version>.vpkg`
+- Xbox: `Moonfin_Xbox_v<version>.msix`, with the dependencies a console needs under `packages/build-xbox/shell/Moonfin.Xbox/AppPackages/`
 
 They are built exactly the same way as the files on the [Releases page](https://github.com/Moonfin-Client/Smart-TV/releases). The Samsung package is unsigned, which is what Apps2Samsung expects. See [Installation and Sideloading](Installation-and-Sideloading) for which variant a TV needs.
 
@@ -86,7 +86,7 @@ npm run install-tv    # installs build/*.ipk on the device named tv
 npm run launch-tv     # starts it
 ```
 
-`npx ares-install --device tv Moonfin_webOS_<version>.ipk` from the project root does the same by hand.
+`npx ares-install --device tv Moonfin_webOS_v<version>.ipk` from the project root does the same by hand.
 
 ### Samsung
 
