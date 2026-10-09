@@ -11,6 +11,7 @@ Once it's installed, [Getting Started](Getting-Started) walks you through connec
 | **Samsung** (Tizen) | 2016 models and newer | Settings > Support > About This TV. The model year is the letter in the model code, and the Tizen version is shown in the Software Version line on newer sets |
 | **LG** (webOS) | 2016 models and newer, webOS 3.0 and up | Settings > General > About This TV (or Support > TV Information). Look for the webOS version |
 | **Fire TV** (Vega OS) | Fire TV sticks that run Vega OS: the Fire TV Stick 4K Select, the Fire TV Stick HD (2026) and the Fire TV Stick 4K (3rd generation) | Settings > My Fire TV > About. A Vega stick shows a Vega OS version there. Older sticks and Fire TV cubes run Fire OS and use the Moonfin Android TV app from the Amazon Appstore instead |
+| **Xbox** | Xbox One, One S, One X, Series S and Series X | Any current console. 4K and HDR need a One S or newer and a 4K set |
 
 Retro games need webOS 5 or Tizen 5 and newer. Everything else works on the whole range.
 
@@ -25,6 +26,7 @@ All files are on the [Releases page](https://github.com/Moonfin-Client/Smart-TV/
 | Samsung from 2016 (Tizen 2.4) | `Moonfin_Tizen_Legacy_<version>.wgt` |
 | LG, any supported model | `Moonfin_webOS_<version>.ipk` |
 | Fire TV stick on Vega OS | `Moonfin_Vega_<version>.vpkg` |
+| Xbox | From the Microsoft Store once the listing is approved. There is no Xbox file on the Releases page, see [Xbox](#xbox) |
 
 Regular and Oblong are the same app with a different launcher icon shape. Start with Regular. Legacy is only for the 2016 sets and leaves out Smart Hub Preview.
 
@@ -131,6 +133,28 @@ This is done once. The stick reboots at the end, and the only way back out of De
 
 If the connect step can't find the stick, check that Connection Mode is on TCP/IP, that the computer and the stick share a network, and that nothing on the computer blocks port 5555.
 
+## Xbox
+
+The Microsoft Store listing is in review. Once it is approved, install Moonfin from the Store like any other app and this section stops mattering.
+
+Until then an Xbox takes the app the way Microsoft's own developers put apps on one: the console goes into Developer Mode and a browser on a computer uploads the package through the console's Device Portal. Developer Mode is a retail console feature, turned on with the free Xbox Dev Mode Activation app from the Store, and it needs a Microsoft Partner Center developer account.
+
+What you need:
+
+- A console in Developer Mode and a computer on the same network.
+- The package, `Moonfin_Xbox_<version>.msix`, and its `Dependencies` folder of five `.appx` files, from a build of your own (see [Building from Source](Building-from-Source#xbox)) or from the project if you are testing a build for us.
+
+### Install Moonfin
+
+1. On the console, open **Dev Home**, go to **Remote Access** and turn on the **Device Portal**. It shows the console's address, like `https://192.168.1.20:11443`.
+2. Open that address in a browser on the computer and accept the certificate warning, which is the console's own certificate.
+3. Under **Add**, choose the `.msix`. When the portal asks for dependencies, add the five `.appx` files from the `Dependencies` folder, then start the install.
+4. Moonfin appears on the console's home screen under Games & apps. Sign in to your server as on any other TV.
+
+A later build installs the same way. The dependencies are already on the console, and your sign in and settings stay.
+
+The console draws every app's interface at 1080p and scales it to the TV, so on a 4K set text and posters look a little softer than the TV's own apps. That is how Xbox runs apps, Plex and Jellyfin look the same, and video is not affected: it goes through the console's own player at 4K and in HDR.
+
 ## After installing
 
 Open Moonfin and follow [Getting Started](Getting-Started). If your server already has the Moonbase plugin, your settings from another device come back on their own once you sign in.
@@ -146,4 +170,4 @@ Open Moonfin and follow [Getting Started](Getting-Started). If your server alrea
 ## Notes
 
 - Packaged apps aren't subject to the browser rules (CORS) that get in the way when running Moonfin from a plain web server, which is why the app comes as a package rather than a website.
-- All three platforms keep your settings on the TV. With the Moonbase server plugin they also sync between devices.
+- Every platform keeps your settings on the device. With the Moonbase server plugin they also sync between devices.

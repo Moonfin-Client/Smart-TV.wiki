@@ -90,6 +90,13 @@ Older and cheaper sets don't have much power. Under Personalization > General St
 - Black bars where there shouldn't be, or a cropped picture: Playback & SyncPlay > Video Playback Preferences > **Player Zoom Mode**.
 - The time shown in the app is wrong: Personalization > General Style > **Clock Offset**.
 
+## Xbox
+
+- Text and posters look a little soft on a 4K set: the console draws every app's interface at 1080p and scales it to the TV. Plex and Jellyfin look the same, and video is not affected, it plays at 4K and in HDR.
+- Can't sign in to a server with a self signed https certificate: use the server's http address for now. The setting that allows untrusted certificates can't be reached before sign in.
+- An HDR film looks flat and far too bright: update Moonfin. 2.10.0 marks the frames as HDR and switches the display.
+- Something plays wrong through the console's player: Playback & SyncPlay > Video Playback Preferences > Decoding & Rendering > **Console Video Player** turns it off for the next playback, and tell us which file it was.
+
 ## Home screen is empty or rows are missing
 
 - Rows can be switched off. Check Personalization > Home Screen > **Home Sections** and **Home Row Toggles**.

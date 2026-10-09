@@ -54,6 +54,9 @@ npm run build:webos
 
 # Fire TV (Vega OS), needs the Vega SDK on the PATH for the package step
 npm run build:vega
+
+# Xbox, on Windows with the Visual Studio Build Tools and their UWP workload
+npm run build:xbox
 ```
 
 The packages land in the project root:
@@ -61,6 +64,7 @@ The packages land in the project root:
 - Samsung: `Moonfin_Tizen_<Regular|Oblong|Legacy>_<version>.wgt`
 - LG: `Moonfin_webOS_<version>.ipk`
 - Fire TV: `Moonfin_Vega_<version>.vpkg`
+- Xbox: `Moonfin_Xbox_<version>.msix`, with the dependencies a console needs under `packages/build-xbox/shell/Moonfin.Xbox/AppPackages/`
 
 They are built exactly the same way as the files on the [Releases page](https://github.com/Moonfin-Client/Smart-TV/releases). The Samsung package is unsigned, which is what Apps2Samsung expects. See [Installation and Sideloading](Installation-and-Sideloading) for which variant a TV needs.
 
@@ -117,12 +121,29 @@ npm run launch-tv
 
 `node build.js --no-vpkg` stops once the web build is in `shell/assets/`, which is all a machine without the SDK can do. Logs come from `vega exec vda shell 'loggingctl log -v org.moonfin.androidtv -f'`, though only the shell's own console reaches it, not the page's. A Debug build (`--debug`) exposes Chrome DevTools on port 9229 through `vega exec vda forward tcp:9229 tcp:9229`, but Debug builds abort after about eight minutes on screen, so test playback on Release.
 
+### Xbox
+
+The web build is done by Enact like the others, then copied into the UWP host under `packages/build-xbox/shell/Moonfin.Xbox/www/`, which serves it to a WebView2 from the package, and the host is built into an `.msix` with MSBuild. That last step needs Windows with the [Visual Studio Build Tools](https://visualstudio.microsoft.com/downloads/) and their Universal Windows Platform workload. `node build.js --no-msix` stops once the web app is in place, which works on any system.
+
+The package is signed with the certificate in `MOONFIN_XBOX_PFX` (password in `MOONFIN_XBOX_PFX_PASSWORD`), or with a throwaway one the script makes and keeps in `.cert`, which is all sideloading needs.
+
+1. Put the console in Developer Mode (the Xbox Dev Mode Activation app from the Store, with a Partner Center developer account) and turn on the Device Portal under Dev Home > Remote Access. Note the address it shows.
+2. Build, install and launch in one go:
+
+```bash
+cd packages/build-xbox
+node build.js --debug --install <console ip>
+```
+
+`--debug` makes a Debug build whose version counts up on every install, so it goes on over the copy already there and the sign in survives, and it exposes the page to Edge's remote DevTools through the Device Portal. `node console.js <console ip> install|launch|close|press|screenshot` drives a console by itself. `--tester` makes the Release package to hand to testers, `--store` the upload for the Microsoft Store, and `--dev-url <url>` a Debug package that loads the app from `npm run dev:xbox` instead of the package, so changes show on the console as they are saved.
+
 ## Development servers
 
 ```bash
 npm run dev:tizen   # serves packages/app with REACT_APP_PLATFORM=tizen
 npm run dev:webos   # serves packages/app with REACT_APP_PLATFORM=webos
 npm run dev:vega    # serves packages/app with REACT_APP_PLATFORM=vega
+npm run dev:xbox    # serves packages/app with REACT_APP_PLATFORM=xbox
 ```
 
 Open the address it prints in a desktop browser. The platform is selected through `REACT_APP_PLATFORM`, so the dev server exercises the same platform detection the packaged app uses. See [Development](Development) for how that abstraction works.

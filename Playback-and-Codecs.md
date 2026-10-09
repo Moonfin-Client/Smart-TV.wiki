@@ -15,8 +15,23 @@ Moonfin uses each TV's own native video pipeline rather than a single generic pl
 |---|---|
 | Samsung (Tizen) | Samsung **AVPlay** |
 | LG (webOS) | **Starfish** through a shared HTML5 video element |
+| Fire TV (Vega OS) | The stick's **WebView**, driven by the same player code as LG |
+| Xbox | The **console's own player**, driven by the page's video element, with the WebView's player as a fallback |
 
-Both handle hardware decoding for H.264, HEVC, HDR10, HLG, and Dolby Vision where the TV supports it.
+Samsung and LG sets decode H.264, HEVC, HDR10, HLG, and Dolby Vision in hardware where the TV supports it. The Fire TV WebView decodes H.264, HEVC and VP9, with no AV1, Dolby or DTS decoding, so those tracks are transcoded by the server.
+
+### Xbox
+
+On Xbox the picture does not go through the browser engine at all. The app's interface is a see-through WebView, and the video plays underneath it in the console's own player, fed by FFmpeg, with the app's controls and subtitles drawn on top. That is what makes HEVC, 4K and HDR possible on the Series consoles, whose browser engine refuses HEVC outright.
+
+- **Video:** H.264 and HEVC, 8 and 10 bit, decode in hardware on every console from the One S up, with 4K on the One X and the Series consoles. MPEG-2, MPEG-4 and VC-1 play as they are. VP9 and AV1 are transcoded.
+- **HDR:** HDR10 files play as HDR10 and the console switches the display to HDR10 for them and back after. Dolby Vision files with an HDR10 base layer (profiles 7 and 8.1) play as HDR10. Profile 5, which most web-dls use, has no base layer and is transcoded, as is HLG.
+- **Audio:** AAC, MP3, FLAC, PCM, AC3, E-AC3, DTS, DTS-HD, TrueHD, Opus and Vorbis are all decoded by the player, so no sound format forces a transcode. The console sends on what its own audio settings say, there is no bitstream passthrough.
+- **Containers:** MP4, MKV, MOV, WebM and MPEG-TS direct play. Transcodes come as HLS through the system's own adaptive player.
+- **Subtitles:** text, ASS and PGS subtitles are drawn by the app as on the other platforms. DVD and DVB bitmap subtitles are drawn by the console player itself, out of the file it is playing, so a DVD rip with its subtitles on still direct plays.
+- The automatic bitrate limit follows the console's network link, since a console is often on Wi-Fi.
+
+**Console Video Player**, under Playback & SyncPlay > Video Playback Preferences > Decoding & Rendering, turns it off and goes back to the browser engine's player, which decodes H.264 only on the Series consoles. It is there for when something looks wrong, and the next playback uses whichever is set.
 
 ## Direct play and fallback
 
@@ -77,7 +92,7 @@ Moonfin can send DTS, DTS-HD, and Dolby TrueHD untouched (bitstreamed) to a capa
 - **Embedded PGS on LG.** webOS doesn't let the app see bitmap subtitle tracks inside a file, so during direct play of an MKV, Moonfin reads the PGS track itself from the file the TV is already streaming, a little ahead of the playhead, using the file's cue index. It falls back to a copy the server extracts (a `.sup` file) when the MKV has no usable cue index, the track uses a compression Moonfin can't unpack, the server doesn't answer range requests, or the TV's browser is too old to stream the file this way (webOS 3). Transcodes and other containers always use the server's copy. The server has to read the whole file to make that copy, so on a large remux the first subtitle can take a while to show up.
 - **Embedded PGS on Samsung** goes to the TV's own player during direct play. External PGS files, and PGS during a transcode, are drawn by Moonfin from the server's copy.
 - **Wait for ASS/SSA subtitles** (LG only, off by default) is under Playback & SyncPlay > Subtitle Preferences > Subtitle Rendering, and only shows while **Direct play ASS/SSA subtitles** is on. Styled subtitles take a few seconds to load on a slow TV, and without this the video starts right away and the subtitles join once they're ready, which can skip the first lines. With it on, the video waits up to 15 seconds for them.
-- **DVD and DVB bitmap subtitles** (dvdsub and dvbsub) are burned in by the server on both platforms, since there's no client renderer for them.
+- **DVD and DVB bitmap subtitles** (dvdsub and dvbsub) are burned in by the server on Samsung, LG and Fire TV, since there's no client renderer for them. On Xbox the console player draws them itself.
 - **A separate subtitle style for HDR playback**, with its own size, color, position, opacity, shadow, and background, since white subtitles read far brighter in HDR than in SDR. A transcode counts as SDR, because that's how it reaches the screen.
 - Remembered track picks are matched by what the track is rather than its position in the list, so they survive the tracks being reordered.
 
@@ -89,6 +104,8 @@ Moonfin can send DTS, DTS-HD, and Dolby TrueHD untouched (bitstreamed) to a capa
 |---|---|
 | Samsung (Tizen) | 2016 models (Tizen 2.4) through the latest |
 | LG (webOS) | 2016 models (webOS 3.0) and newer |
+| Fire TV (Vega OS) | Fire TV sticks on Vega OS, the Fire TV Stick 4K Select and newer |
+| Xbox | Xbox One, One S, One X, Series S and Series X |
 
 Tizen 2.4 sets use the **Legacy** build, which has no Smart Hub Preview. See [Installation and Sideloading](Installation-and-Sideloading) for which file to pick.
 
