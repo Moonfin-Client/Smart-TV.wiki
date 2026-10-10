@@ -26,7 +26,7 @@ All files are on the [Releases page](https://github.com/Moonfin-Client/Smart-TV/
 | Samsung from 2016 (Tizen 2.4) | `Moonfin_Tizen_Legacy_v<version>.wgt` |
 | LG, any supported model | `Moonfin_webOS_v<version>.ipk` |
 | Fire TV stick on Vega OS | `Moonfin_Vega_v<version>.vpkg` |
-| Xbox | From the Microsoft Store once the listing is approved. There is no Xbox file on the Releases page, see [Xbox](#xbox) |
+| Xbox | `Moonfin_Xbox_v<version>.zip`, the package with the dependencies a console needs. From the Microsoft Store once the listing is approved |
 
 Regular and Oblong are the same app with a different launcher icon shape. Start with Regular. Legacy is only for the 2016 sets and leaves out Smart Hub Preview.
 
@@ -142,7 +142,7 @@ Until then an Xbox takes the app the way Microsoft's own developers put apps on 
 What you need:
 
 - A console in Developer Mode and a computer on the same network.
-- The package, `Moonfin_Xbox_v<version>.msix`, and its `Dependencies` folder of five `.appx` files, from a build of your own (see [Building from Source](Building-from-Source#xbox)) or from the project if you are testing a build for us.
+- `Moonfin_Xbox_v<version>.zip` from the Releases page, unpacked. It holds the package, `Moonfin_Xbox_v<version>.msix`, and a `Dependencies` folder with the five `.appx` files a console needs the first time.
 
 ### Install Moonfin
 
