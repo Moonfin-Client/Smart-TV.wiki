@@ -1,6 +1,6 @@
 # Installation and Sideloading
 
-Samsung and LG don't carry Moonfin in their TV app stores, and the Fire TV build is on its way to the Amazon Appstore, so for now it is installed by **sideloading**: putting the app on the TV yourself. That sounds technical, but on the TVs it comes down to a few clicks with the right tool. This page gives the easiest route for each device first, then the alternatives.
+Fire TV sticks running Vega OS get Moonfin from the [Amazon Appstore](https://www.amazon.com/Moonfin/dp/B0H76BG3DW). Samsung and LG don't carry it in their TV app stores, so there it is installed by **sideloading**: putting the app on the TV yourself. That sounds technical, but on the TVs it comes down to a few clicks with the right tool. This page gives the easiest route for each device first, then the alternatives.
 
 Once it's installed, [Getting Started](Getting-Started) walks you through connecting to your server.
 
@@ -10,7 +10,7 @@ Once it's installed, [Getting Started](Getting-Started) walks you through connec
 |---|---|---|
 | **Samsung** (Tizen) | 2016 models and newer | Settings > Support > About This TV. The model year is the letter in the model code, and the Tizen version is shown in the Software Version line on newer sets |
 | **LG** (webOS) | 2016 models and newer, webOS 3.0 and up | Settings > General > About This TV (or Support > TV Information). Look for the webOS version |
-| **Fire TV** (Vega OS) | Fire TV sticks that run Vega OS: the Fire TV Stick 4K Select, the Fire TV Stick HD (2026) and the Fire TV Stick 4K (3rd generation) | Settings > My Fire TV > About. A Vega stick shows a Vega OS version there. Older sticks and Fire TV cubes run Fire OS and use the Moonfin Android TV app from the Amazon Appstore instead |
+| **Fire TV** (Vega OS) | Fire TV sticks that run Vega OS: the Fire TV Stick 4K Select, the Fire TV Stick HD (2026) and the Fire TV Stick 4K (3rd generation) | Settings > My Fire TV > About. A Vega stick shows a Vega OS version there. Older sticks and Fire TV cubes run Fire OS and get the Moonfin Android TV app from the same Amazon Appstore listing instead |
 | **Xbox** | Xbox One, One S, One X, Series S and Series X | Any current console. 4K and HDR need a One S or newer and a 4K set |
 
 Retro games need webOS 5 or Tizen 5 and newer. Everything else works on the whole range.
@@ -84,7 +84,9 @@ The [Tizen extension for VS Code](https://samsungtizenos.com/) (Samsung retired 
 
 ## Fire TV (Vega OS)
 
-Until the app is in the Amazon Appstore, a Vega stick takes it the way Amazon's own developers put apps on one: the stick goes into Developer Mode and a computer installs the package over Wi-Fi with Amazon's Vega tools. It takes a free Amazon developer account and about fifteen minutes the first time.
+Moonfin is in the [Amazon Appstore](https://www.amazon.com/Moonfin/dp/B0H76BG3DW), so on the stick you can search for it and install it like any other app.
+
+The rest of this section is for sideloading the `.vpkg` from the Releases page instead. A Vega stick takes it the way Amazon's own developers put apps on one: the stick goes into Developer Mode and a computer installs the package over Wi-Fi with Amazon's Vega tools. It takes a free Amazon developer account and about fifteen minutes the first time.
 
 What you need:
 
@@ -164,7 +166,7 @@ Open Moonfin and follow [Getting Started](Getting-Started). If your server alrea
 - Moonfin checks GitHub once a day and shows **A new version is available** when there is one. You can turn that notice off under Settings > About > **Update Notifications**.
 - The TV app can't update itself. Download the new file and install it exactly the way you did the first time. Your servers, sign-ins and settings are kept.
 - **Homebrew Channel** installs update from inside the Homebrew Channel.
-- On a Fire TV stick, the same `vega device install-app` command installs the new version over the old one and keeps your sign-ins.
+- On a Fire TV stick, an Appstore install updates through the Appstore. A sideloaded one updates with the same `vega device install-app` command, which installs the new version over the old one and keeps your sign-ins.
 - On LG with Developer Mode, updating is also a good moment to press **Extend**.
 
 ## Notes
