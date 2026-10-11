@@ -152,7 +152,7 @@ What you need:
 2. Open that address in a browser on the computer and accept the certificate warning, which is the console's own certificate.
 3. On the portal's Home page, under **My games & apps**, click **Add** and choose the `.msix`.
 4. Tick **Allow me to select framework packages** and click **Next**. Without the tick the portal never asks for the dependencies and the install fails with error `0x80073cf3`, saying the package depends on a framework that was not found.
-5. Choose all five `.appx` files from the `Dependencies` folder together, click **Next**, then **Start**. The install takes about a minute.
+5. The page now says **Choose any necessary dependencies**. Click **Choose File** and pick the five `.appx` files from the `Dependencies` folder, together or one at a time, or drag them onto the dashed box. Each one you add is listed above it. Then click **Start**. The install takes about a minute.
 6. Moonfin appears on the console's home screen under Games & apps. Sign in to your server as on any other TV.
 
 A later build installs the same way. The dependencies are already on the console, so the tick in step 4 isn't needed again, and your sign in and settings stay.
