@@ -150,10 +150,12 @@ What you need:
 
 1. On the console, open **Dev Home**, go to **Remote Access** and turn on the **Device Portal**. It shows the console's address, like `https://192.168.1.20:11443`.
 2. Open that address in a browser on the computer and accept the certificate warning, which is the console's own certificate.
-3. Under **Add**, choose the `.msix`. When the portal asks for dependencies, add the five `.appx` files from the `Dependencies` folder, then start the install.
-4. Moonfin appears on the console's home screen under Games & apps. Sign in to your server as on any other TV.
+3. On the portal's Home page, under **My games & apps**, click **Add** and choose the `.msix`.
+4. Tick **Allow me to select framework packages** and click **Next**. Without the tick the portal never asks for the dependencies and the install fails with error `0x80073cf3`, saying the package depends on a framework that was not found.
+5. Choose all five `.appx` files from the `Dependencies` folder together, click **Next**, then **Start**. The install takes about a minute.
+6. Moonfin appears on the console's home screen under Games & apps. Sign in to your server as on any other TV.
 
-A later build installs the same way. The dependencies are already on the console, and your sign in and settings stay.
+A later build installs the same way. The dependencies are already on the console, so the tick in step 4 isn't needed again, and your sign in and settings stay.
 
 The console draws every app's interface at 1080p and scales it to the TV, so on a 4K set text and posters look a little softer than the TV's own apps. That is how Xbox runs apps, Plex and Jellyfin look the same, and video is not affected: it goes through the console's own player at 4K and in HDR.
 
