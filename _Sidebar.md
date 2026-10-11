@@ -13,7 +13,6 @@
 **Going deeper**
 - [Features](Features)
 - [Playback and Codecs](Playback-and-Codecs)
-- [Screenshots](Screenshots)
 
 **For developers**
 - [Building from Source](Building-from-Source)

@@ -17,7 +17,6 @@ New here? Start with **Installation and Sideloading**, then **Getting Started**.
 
 - **[Features](Features)** the full feature list, section by section.
 - **[Playback and Codecs](Playback-and-Codecs)** the video pipelines, direct play and transcode fallback, audio passthrough, and subtitles.
-- **[Screenshots](Screenshots)** the full gallery.
 
 ## For developers
 
