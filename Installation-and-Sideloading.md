@@ -155,6 +155,8 @@ What you need:
 5. The page now says **Choose any necessary dependencies**. Click **Choose File** and pick the five `.appx` files from the `Dependencies` folder, together or one at a time, or drag them onto the dashed box. Each one you add is listed above it. Then click **Start**. The install takes about a minute.
 6. Moonfin appears on the console's home screen under Games & apps. Sign in to your server as on any other TV.
 
+If the portal answers with error `0x80073cf3` even though the five `.appx` files were added, install `Dependencies/Microsoft.UI.Xaml.2.8.appx` on its own first (Add, choose it as the package, Next, Start) and then install Moonfin again. See [Common Problems](Common-Problems#xbox).
+
 A later build installs the same way. The dependencies are already on the console, so the tick in step 4 isn't needed again, and your sign in and settings stay.
 
 The console draws every app's interface at 1080p and scales it to the TV, so on a 4K set text and posters look a little softer than the TV's own apps. That is how Xbox runs apps, Plex and Jellyfin look the same, and video is not affected: it goes through the console's own player at 4K and in HDR.

@@ -93,6 +93,7 @@ Older and cheaper sets don't have much power. Under Personalization > General St
 ## Xbox
 
 - The Device Portal refuses the install with error `0x80073cf3`, saying the package depends on a framework such as `Microsoft.UI.Xaml.2.8` that was not found: the five `.appx` files from the `Dependencies` folder weren't added. Run the install again, tick **Allow me to select framework packages** before clicking Next, and choose all five. See [Installation and Sideloading](Installation-and-Sideloading#xbox).
+- The same error with all five `.appx` files added: the console most likely already has an older copy of that framework from another sideloaded app, and the portal keeps the old copy instead of taking the newer one from the dependency list. Install the framework on its own first, with **Add** and `Dependencies/Microsoft.UI.Xaml.2.8.appx` chosen as the package (no box to tick), **Next**, then **Start**. Repeat for any other framework the error names, then install Moonfin again.
 - Text and posters look a little soft on a 4K set: the console draws every app's interface at 1080p and scales it to the TV. Plex and Jellyfin look the same, and video is not affected, it plays at 4K and in HDR.
 - Can't sign in to a server with a self signed https certificate: use the server's http address for now. The setting that allows untrusted certificates can't be reached before sign in.
 - An HDR film looks flat and far too bright: update Moonfin. 2.10.0 marks the frames as HDR and switches the display.
