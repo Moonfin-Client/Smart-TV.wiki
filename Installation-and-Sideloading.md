@@ -1,6 +1,6 @@
 # Installation and Sideloading
 
-Fire TV sticks running Vega OS get Moonfin from the [Amazon Appstore](https://www.amazon.com/Moonfin/dp/B0H76BG3DW). Samsung and LG don't carry it in their TV app stores, so there it is installed by **sideloading**: putting the app on the TV yourself. That sounds technical, but on the TVs it comes down to a few clicks with the right tool. This page gives the easiest route for each device first, then the alternatives.
+Fire TV sticks running Vega OS get Moonfin from the [Amazon Appstore](https://www.amazon.com/Moonfin/dp/B0H76BG3DW), and Xbox consoles from the [Microsoft Store](https://apps.microsoft.com/detail/9plb327dd51d). Samsung and LG don't carry it in their TV app stores, so there it is installed by **sideloading**: putting the app on the TV yourself. That sounds technical, but on the TVs it comes down to a few clicks with the right tool. This page gives the easiest route for each device first, then the alternatives.
 
 Once it's installed, [Getting Started](Getting-Started) walks you through connecting to your server.
 
@@ -26,7 +26,7 @@ All files are on the [Releases page](https://github.com/Moonfin-Client/Smart-TV/
 | Samsung from 2016 (Tizen 2.4) | `Moonfin_Tizen_Legacy_v<version>.wgt` |
 | LG, any supported model | `Moonfin_webOS_v<version>.ipk` |
 | Fire TV stick on Vega OS | `Moonfin_Vega_v<version>.vpkg` |
-| Xbox | `Moonfin_Xbox_v<version>.zip`, the package with the dependencies a console needs. From the Microsoft Store once the listing is approved |
+| Xbox | `Moonfin_Xbox_v<version>.zip`, the package with the dependencies a console needs. Most people get it from the [Microsoft Store](https://apps.microsoft.com/detail/9plb327dd51d) instead |
 
 Regular and Oblong are the same app with a different launcher icon shape. Start with Regular. Legacy is only for the 2016 sets and leaves out Smart Hub Preview.
 
@@ -137,9 +137,9 @@ If the connect step can't find the stick, check that Connection Mode is on TCP/I
 
 ## Xbox
 
-The Microsoft Store listing is in review. Once it is approved, install Moonfin from the Store like any other app and this section stops mattering.
+Moonfin is in the [Microsoft Store](https://apps.microsoft.com/detail/9plb327dd51d), so on the console you can search for it and install it like any other app.
 
-Until then an Xbox takes the app the way Microsoft's own developers put apps on one: the console goes into Developer Mode and a browser on a computer uploads the package through the console's Device Portal. Developer Mode is a retail console feature, turned on with the free Xbox Dev Mode Activation app from the Store, and it needs a Microsoft Partner Center developer account.
+The rest of this section is for sideloading the `.zip` from the Releases page instead. An Xbox takes the app the way Microsoft's own developers put apps on one: the console goes into Developer Mode and a browser on a computer uploads the package through the console's Device Portal. Developer Mode is a retail console feature, turned on with the free Xbox Dev Mode Activation app from the Store, and it needs a Microsoft Partner Center developer account.
 
 What you need:
 
