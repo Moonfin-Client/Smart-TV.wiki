@@ -46,7 +46,7 @@ npm run build:tizen:all
 
 # Or one at a time
 npm run build:tizen          # Regular
-npm run build:tizen:oblong   # Oblong (512x423 launcher icon)
+npm run build:tizen:oblong   # Oblong (1920x1080 launcher icon)
 npm run build:tizen:legacy   # Legacy (Tizen 2.4, no Smart Hub Preview)
 
 # LG
