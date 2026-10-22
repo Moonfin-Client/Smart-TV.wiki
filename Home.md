@@ -1,6 +1,6 @@
 # Moonfin for Smart TVs Wiki
 
-Moonfin is a premium Jellyfin and Emby client for Samsung (Tizen) and LG (webOS) TVs, Fire TV sticks on Vega OS and Xbox consoles, built with the Enact/Sandstone framework. One shared React codebase powers every platform, with a native video pipeline tuned for each.
+Moonfin is a premium Jellyfin and Emby client for Samsung (Tizen) and LG (webOS) TVs, Fire TV sticks on Vega OS and Xbox consoles. One shared React codebase powers every platform, with Enact's Spotlight for remote navigation and a native video pipeline tuned for each.
 
 New here? Start with **Installation and Sideloading**, then **Getting Started**. The [README](https://github.com/Moonfin-Client/Smart-TV#readme) has the quick overview.
 

@@ -150,7 +150,7 @@ Both are under Settings > Account & Security.
 
 ## UI and theming
 
-- **Built with Enact/Sandstone**, a React-based framework optimized for TV, with Spotlight navigation.
+- **Built with React**, with Enact's Spotlight driving remote and D-pad navigation.
 - **A setup wizard on first run** covering navigation position, media bar style, home rows style, and detail screen style, each with a live preview built from your own library artwork, and ending with a theme pick. It skips anything already decided, is fully skippable, and can be replayed from Settings.
 - **Themes**: four built-in looks (Moonfin, Neon Pulse, Glass, and 8-bit Hero), a Theme Store for community themes, a custom theme menu, and per-device persistence. Glass is a dark frosted look, and its blur only applies while Glass is selected.
 - **Media bar styles** with six options (Moonfin, MakD, Gallery, Banner, Bookshelf, and Aya), each with auto-advance and smooth transitions. Aya is a rounded hero frame that floats in the page and keeps the backdrop alive behind it.
