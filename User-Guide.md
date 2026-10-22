@@ -106,7 +106,7 @@ Everything below is under Settings > **Personalization**.
 |---|---|
 | Colors and overall look | General Style > **App Theme**, the **Theme Store** for community themes, **Custom themes**, **Focus Border Color**, and **OLED Mode** for true blacks |
 | How big everything is | General Style > **UI Scaling** |
-| Blur, backdrops and the focus animation (also the knobs that make older TVs faster) | General Style > **Browsing Background Blur**, **Background Backdrops**, **Focus Expansion Animation**, and **Performance Mode** |
+| Blur, backdrops and the focus animation (also the knobs that make older TVs faster) | General Style > **Browsing Background Blur**, **Home Screen Backdrop**, **Details Screen Backdrop**, **Library Backdrops**, **Focus Expansion Animation**, and **Performance Mode** |
 | Where the navigation bar sits and what's on it | **Navigation**: Top Bar or Left Sidebar, color and opacity, and which buttons show |
 | The big banner at the top of Home | **Media Bar**: six styles or off, which libraries and collections feed it, auto advance, trailer previews |
 | Which rows are on Home and in what order | Home Screen > **Home Sections**, plus Home Row Toggles and the image type per row |

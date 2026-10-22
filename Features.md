@@ -45,7 +45,7 @@ Moonfin is the first smart TV client with native Seerr support. Setup goes throu
 - **Group into Collections** (off by default) folds movies and series into their collections when you browse libraries and genres. It's under Settings > Personalization > Libraries.
 - **In-library search** that matches sort names, so "Matrix, The" answers to "matrix".
 - **Liked and Disliked filters** driven by your own ratings.
-- **Show Media Details** and **Hide Backdrops while Browsing** toggles, with library pages showing a crossfading backdrop of the focused item.
+- **Show Media Details** and **Library Backdrops** toggles, with library pages showing a crossfading backdrop of the focused item.
 
 <details>
 <summary><b>Advanced:</b> the full set of sorts and filters</summary>

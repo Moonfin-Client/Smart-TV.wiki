@@ -79,7 +79,7 @@ To see what happened: turn on logging (Settings > About > Diagnostics & Logging)
 Older and cheaper sets don't have much power. Under Personalization > General Style:
 
 - Set **Performance Mode** to **Performance**.
-- Turn **Browsing Background Blur** off and **Background Backdrops** off.
+- Turn **Browsing Background Blur** off, and turn off **Home Screen Backdrop**, **Details Screen Backdrop** and **Library Backdrops**.
 - Turn **Focus Expansion Animation** off.
 - Under Personalization > Media Bar, turn off trailer previews or the whole media bar.
 
