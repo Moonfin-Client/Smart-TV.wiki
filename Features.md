@@ -35,12 +35,16 @@ Moonfin is the first smart TV client with native Seerr support. Setup goes throu
 - **Long press any card** for a quick menu with Play or Resume, Mark as Watched or Unwatched, Hide from Continue Watching, Hide from Next Up, favorites, Add to Collection, and Add to Playlist. Episodes add Go to Series, a collection's own page adds Remove from Collection, and admins on Jellyfin also get Refresh Metadata, Identify, and Change Artwork.
 - **A Favorites Home View** with a tab for each kind of favorite (Movies, Series, Episodes, Collections, People, Music Videos, Artists, Albums, and Songs) and a line of details over the focused item's backdrop. The older grid is still there as Library View, under **View style** in the Favorites settings.
 - Dynamic library buttons that populate from your own libraries, so any library or collection is one click away.
-- Folder view with breadcrumb navigation, plus a built-in photo and comic viewer.
+- Folder view with breadcrumb navigation, switched on per library in Sort & Filter, plus a built-in photo and comic viewer.
 - **Samsung Smart Hub Preview** lets you jump straight into content from deep-linked cards on the TV's home screen.
 
 ## Libraries
 
-- **Group a library into rows** by Genre, Parental Rating, Decade, or Studio, set per library. Rating groups run mildest to strongest, and decades run newest first.
+- **Group By** splits a movie or TV library by Decade, Genres, Parental Rating, or Studio, set per library. A vertical library gets a tab for each category over its grid, and a horizontal one gets a row for each. Rating groups run mildest to strongest, and decades run newest first.
+- **Show Alphabet** in Sort & Filter adds a letter bar that jumps to a letter while the library is sorted by name.
+- **Filters stay with each library**, so leaving and coming back keeps what you picked.
+- **A Display dialog** for the scroll direction, Poster, Thumbnail, or Banner cards, and the poster size. Poster sizes sync through Moonbase, one for libraries and one for playlists.
+- **Titles Under Posters** under Settings > Personalization > Libraries hides the names under library cards, synced through Moonbase.
 - **The playlist library groups by what each playlist holds**, splitting into Video, Music Video, Audio, Audiobook, Book, Photo, and Mixed rows.
 - **Group into Collections** (off by default) folds movies and series into their collections when you browse libraries and genres. It's under Settings > Personalization > Libraries.
 - **In-library search** that matches sort names, so "Matrix, The" answers to "matrix".

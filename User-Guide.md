@@ -70,8 +70,9 @@ Hold OK on a movie, show, season, episode, song, album or collection card for a 
 
 - **Search** groups results into tabs by type, offers your last ten searches as chips, and includes Seerr results and games when those are set up.
 - **Genres** browses everything by genre in one place. **Shuffle** opens something random, filtered to movies, shows or both. Both buttons can be shown or hidden under Personalization > Navigation.
-- Inside a library, the **filter and sort** controls only list what that library actually holds. Group a library into rows by genre, rating, decade or studio from the same place.
-- **Folder view** with breadcrumbs is available per library under Personalization > Navigation > Enable Folder View.
+- Inside a library, **Sort & Filter** only lists what that library actually holds, and the filters you pick stay with that library. **Group By** splits a movie or TV library by decade, genre, parental rating or studio.
+- **Folder View** lists a library one folder at a time, with breadcrumbs. It's in the library's Sort & Filter, right under Show Alphabet, and Home Videos and libraries with no type start in it.
+- **Display** in a library picks the scroll direction, Poster, Thumbnail or Banner cards, and the poster size. **Titles Under Posters** is under Personalization > Libraries.
 - **Live TV** has a program guide with a filter rail (movies, sports, kids and so on), a date picker, and recording straight from the guide. Recordings have their own view. More on it under [Live TV](#live-tv) below.
 
 ## Live TV
