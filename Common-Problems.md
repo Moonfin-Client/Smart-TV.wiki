@@ -7,8 +7,8 @@ Plain fixes for the things people ask about most on Samsung and LG TVs. Try the 
 1. **Open the address in a web browser on your phone, on the same Wi-Fi as the TV.** If the browser can't reach it either, the address or the network is the problem, not the TV.
 2. **Check the port.** Moonfin tries 8096 and 8920 by itself. If the server uses another port, type it after the address, like `mynas:8000`.
 3. **Is the TV on the same network as the server?** Addresses like `192.168.x.x` or a plain name only work at home. A TV on a guest network can't see the rest of the house.
-4. **Home-made (self-signed) certificate on an https address:** on LG, turn on Settings > Account & Security > Connection > **Allow Untrusted Certificates**. On either brand, the plain `http://` address works at home.
-5. **Old LG TV and a Let's Encrypt certificate:** older webOS models don't trust modern certificates. Moonfin carries its own up-to-date certificate list for the app's own requests, so this usually works. If it still fails, **Allow Untrusted Certificates** is the switch to try.
+4. **Home-made (self-signed) certificate on an https address:** on LG, Fire TV and Xbox, turn on Settings > Account > **Allow Self-Signed Certificates**. On any device, the plain `http://` address works at home.
+5. **Old LG TV and a Let's Encrypt certificate:** older webOS models don't trust modern certificates. Moonfin carries its own up-to-date certificate list for the app's own requests, so this usually works. If it still fails, **Allow Self-Signed Certificates** is the switch to try.
 6. **Server version is not supported. Minimum: 10.9.0.** Your Jellyfin is too old for this app. Update the server.
 7. **Is the server actually running?** Restart it, and check its firewall allows the port.
 
@@ -20,9 +20,11 @@ Moonfin only shows this screen when it really can't reach your server. The TV sa
 
 - Usernames and passwords are case sensitive, and the TV keyboard makes it easy to hit the wrong page of symbols. Check what you typed, or sign in with Quick Connect instead.
 - After several wrong attempts the server locks the account for a while. An admin can unlock it.
+- **This account can't sign in right now:** the server refused the account itself, not the password. It's outside its allowed hours, locked or disabled, and only the server admin can change that. If the allowed hours end while you're watching, a **Time's up** screen says when the account can be used next.
 - **Quick Connect is disabled** means an admin has to turn it on under the Jellyfin Dashboard > General. Codes expire after a few minutes, so ask for a new one if it sat on the screen.
 - **Emby Connect** needs the server to be linked to your Emby Connect account on the Emby side.
-- **Too many attempts. Try again in...** after a wrong PIN: PIN Code Protection and Kids Mode make you wait after five wrong tries, longer with each one, up to 15 minutes. Wait it out and try again.
+- **Too many attempts. Try again in...** after a wrong PIN: the sign-in PIN and Kids Mode make you wait after five wrong tries, longer with each one, up to 15 minutes. Wait it out and try again. If you've forgotten the sign-in PIN, **Forgot PIN?** on the PIN screen clears it once you sign in again with your password or Quick Connect.
+- **Plex:** if the code on the TV expires before you approve it at plex.tv/link, go back and start again for a new one. Plex Home users each need their own PIN.
 
 ## Installing fails, or the app vanished
 
@@ -46,49 +48,52 @@ When the TV can't play a file as it is, the server converts it on the fly. That 
 | Reason | Fix |
 |---|---|
 | Slow Wi-Fi to the TV | Use a network cable. A 4K file needs a steady, fast connection |
-| A quality limit is set | Playback & SyncPlay > Video Playback Preferences > Transcoding Limits > **Max Resolution** should be **Auto**. **Max Streaming Bitrate** on Auto follows LG's published limits: 40 Mbps on a Full HD TV, 60 Mbps on a 4K TV (50 on webOS 3) and 100 Mbps on an 8K TV. A 4K remux above that gets transcoded, so pick a higher value if your network keeps up |
+| A quality limit is set | Playback > Quality & Decoding > **Max Resolution** should be **Auto**. **Max Streaming Bitrate** on Auto follows LG's published limits: 40 Mbps on a Full HD TV, 60 Mbps on a 4K TV (50 on webOS 3) and 100 Mbps on an 8K TV. A 4K remux above that gets transcoded, so pick a higher value if your network keeps up |
 | **Prefer Transcoding** is on | Turn it off in the same screen. Leave **Force Direct Play** off too. It's a debug switch that skips every check, so a file the TV can't handle gets sent anyway and fails or freezes instead of being converted |
 | The audio track is something the TV can't play | Pick another audio track before playing, or set up passthrough if you have a receiver (next section) |
 | A 4K file on a Full HD TV | The TV can't show 4K, so Moonfin asks for 1080p and the server converts it. That's expected |
 | Dolby Vision profile 7 on a Samsung without Dolby Vision | The server remuxes it with the Dolby Vision taken out, which leaves the HDR10 picture. A remux only repackages the file, so it's easy on the server, and it's on purpose. Nothing to fix |
 | Dolby Vision in an MKV on an LG older than webOS 25 | Those sets don't show Dolby Vision from an MKV, so the server remuxes it. Nothing to fix |
-| HEVC inside a .ts file on a Samsung older than Tizen 6 | Those sets can't direct play it. The server converts it |
+| HEVC inside a .ts file on a Samsung older than Tizen 6 | Those sets can't direct play it, so the server repackages it. 2018 and newer sets keep the HEVC video, which is easy on the server |
+| You picked audio codecs under **Transcode Audio Codecs** | The server converts those on purpose. Playback > Audio lists them |
 | DVD or DVB picture subtitles | The server has to burn them in. Choose a text subtitle track instead |
 
 To see what happened: turn on logging (Settings > About > Diagnostics & Logging), play the item again, and the report names who declined direct play and why. See [Collecting Logs](Collecting-Logs).
 
 ## No sound, or no sound on some movies
 
-- **Playing through the TV's own speakers:** TVs can't play DTS or TrueHD. Go to Playback & SyncPlay > Audio Preferences and set **Audio Passthrough** to **Auto**. If a film is still silent, set **Downmix to Stereo** on for that TV.
-- **A soundbar or AV receiver over HDMI ARC or eARC:** set Audio Passthrough to **Auto**. If the receiver supports more than Auto detects, open **Passthrough Settings** and allow the formats it handles. **Force TrueHD / Atmos Passthrough** exists for sets that misreport what they're connected to.
+- **Playing through the TV's own speakers:** TVs can't play DTS or TrueHD. Go to Playback > Audio and set **Passthrough** to **Auto**. If a film is still silent, set **Downmix to Stereo** on for that TV.
+- **A soundbar or AV receiver over HDMI ARC or eARC:** set Passthrough to **Auto**. If the receiver supports more than Auto detects, open **Passthrough Settings** and allow the formats it handles. **Force TrueHD / Atmos Passthrough** exists for sets that misreport what they're connected to.
 - **On LG**, TrueHD passthrough is marked experimental. If a film has no sound with it on, turn that one format off.
+- **A 2018 to 2020 Samsung is silent on some films:** update Moonfin. Sets older than Tizen 6 play E-AC3 silently when the server copies it into a stream, and current versions ask for AC3 instead.
+- **On Xbox the receiver only ever shows PCM:** that's the default, the console decodes the sound itself. Turn on **Passthrough (Experimental)** under Playback > Audio, and **Allow passthrough** in the console's Settings > General > Volume & audio output.
 - **Sound out of sync:** the player has an audio delay control. Small offsets are normally the TV's picture processing, try the TV's game or PC picture mode.
 
 ## Subtitles missing, wrong, or ugly
 
 - Pick the track on the movie or episode page before playing, or from the player's Subtitles button.
-- When subtitles load on their own is decided by Playback & SyncPlay > Subtitle Preferences > **Subtitle Mode**, together with the default language there.
+- When subtitles load on their own is decided by Playback > Subtitles > **Subtitle Mode**, together with the default language there.
 - Size, position, colors and background are under **Subtitle Customization**. HDR films use the separate HDR style if it's on.
-- Picture subtitles (PGS) and styled subtitles (ASS/SSA) render on the TV when the **Direct play** toggles under Subtitle Rendering are on. If one type looks wrong, turn its toggle off and the server takes over.
-- **On LG, the first styled (ASS/SSA) lines are missing** when a film starts or resumes: they take a few seconds to load on a slower TV. Turn on Subtitle Preferences > Subtitle Rendering > **Wait for ASS/SSA subtitles** and the video waits up to 15 seconds for them.
+- Picture subtitles (PGS) and styled subtitles (ASS/SSA) render on the TV when **PGS Direct Play** and **ASS/SSA Direct Play** under Playback > Subtitles are on. If one type looks wrong, turn its toggle off and the server takes over.
+- **On LG, the first styled (ASS/SSA) lines are missing** when a film starts or resumes: they take a few seconds to load on a slower TV. Turn on Playback > Subtitles > **Wait for ASS/SSA subtitles** and the video waits up to 15 seconds for them.
 - **On LG, picture (PGS) subtitles take a long time to appear:** PGS inside an MKV that direct plays is read straight from the file, so it shows from the start. Anything else, like a transcode or an MP4, waits for the server to pull the subtitle track out of the whole file first, which can take minutes on a big remux. If an MKV still waits, it's one Moonfin can't read this way, and it falls back to the server's copy.
-- No suitable track? The details page can download one, if the server has the OpenSubtitles plugin.
+- No suitable track? The details page can download one, if the server has the OpenSubtitles plugin. The search uses your **Default Subtitle Language**, or the languages picked under **Subtitle Download Languages**.
 
 ## The menus are slow or the picture stutters while browsing
 
-Older and cheaper sets don't have much power. Under Personalization > General Style:
+Older and cheaper sets don't have much power. In Settings:
 
-- Set **Performance Mode** to **Performance**.
-- Turn **Browsing Background Blur** off, and turn off **Home Screen Backdrop**, **Details Screen Backdrop** and **Library Backdrops**.
-- Turn **Focus Expansion Animation** off.
-- Under Personalization > Media Bar, turn off trailer previews or the whole media bar.
+- Set General > **Performance** to **Performance**.
+- Under Appearance, turn **Browsing Background Blur** off, and turn off **Home Screen Backdrop** (Home Screen), **Details Screen Backdrop** (Details Page) and **Library Backdrops** (Libraries).
+- Turn Appearance > **Focus Expansion Animation** off.
+- Under Appearance > Home Screen, set **Media Preview** to Off, and under its **Media Bar** turn off trailer previews or the whole media bar.
 
 ## The picture is wrong (colors, HDR, zoom)
 
 - Colors off in Dolby Vision or HDR: check the TV's HDMI input mode if the server is on a box, and the TV's picture mode. Most Samsung TVs can't show Dolby Vision, so Dolby Vision files play their HDR10, HDR10+ or HLG layer there by design.
 - A Dolby Vision film freezes a couple of minutes in on a Samsung: update Moonfin. On a Samsung that can't decode Dolby Vision, current versions have the server remux profile 7 files with the Dolby Vision taken out, which is what stops the freeze.
-- Black bars where there shouldn't be, or a cropped picture: Playback & SyncPlay > Video Playback Preferences > **Player Zoom Mode**.
-- The time shown in the app is wrong: Personalization > General Style > **Clock Offset**.
+- Black bars where there shouldn't be, or a cropped picture: Playback > Player > **Player Zoom Mode**. **Zoom to Fill** fills the screen by cutting off the edges, it doesn't look for black bars.
+- The time shown in the app is wrong: General > **Clock Offset**.
 
 ## Xbox
 
@@ -97,20 +102,20 @@ Older and cheaper sets don't have much power. Under Personalization > General St
 - Text and posters look a little soft on a 4K set: the console draws every app's interface at 1080p and scales it to the TV. Plex and Jellyfin look the same, and video is not affected, it plays at 4K and in HDR.
 - Can't sign in to a server with a self signed https certificate: use the server's http address for now. The setting that allows untrusted certificates can't be reached before sign in.
 - An HDR film looks flat and far too bright: update Moonfin. 2.10.0 marks the frames as HDR and switches the display.
-- Something plays wrong through the console's player: Playback & SyncPlay > Video Playback Preferences > Decoding & Rendering > **Console Video Player** turns it off for the next playback, and tell us which file it was.
+- Something plays wrong through the console's player: Playback > Quality & Decoding > **Console Video Player** turns it off for the next playback, and tell us which file it was.
 
 ## Home screen is empty or rows are missing
 
-- Rows can be switched off. Check Personalization > Home Screen > **Home Sections** and **Home Row Toggles**.
+- Rows can be switched off. Check Appearance > Home Screen > **Rows**, where the rows that are off sit under the headers below the ones that are on.
 - Settings only shows **Exit Kids Mode**: Kids Mode is on, and it keeps only My Media, Recently Added and one Continue Watching and Next Up row on Home. Exit it with its PIN.
-- Some titles are missing everywhere, not just on Home: check Account & Security > **Blocked Ratings**. Blocking a rating also hides everything rated stronger.
-- A library can be hidden under Personalization > Libraries > **Library Visibility**.
-- Rows from Seerr, IMDb, TMDB and calendars need the Moonbase plugin enabled under Integrations.
+- Some titles are missing everywhere, not just on Home: check Account > **Parental Controls**. Blocking a rating also hides everything rated stronger.
+- A library can be hidden under Appearance > Libraries > **Library Visibility**.
+- Rows from Seerr, IMDb, TMDB and calendars need the Moonbase plugin enabled under Account > Settings Sync > **Moonbase**. They aren't available on Plex servers.
 - If a whole server's rows are gone, go to the server screen and check it's still connected.
 
 ## Seerr buttons don't appear, or requests fail
 
-- Integrations > **Moonbase Plugin** must say the plugin is detected and **Enable Plugin** must be on. If it says the server doesn't have the plugin, it has to be installed on the Jellyfin or Emby server first.
+- Account > Settings Sync > **Moonbase** must be on. If the server doesn't have the plugin, it has to be installed on the Jellyfin or Emby server first. Seerr isn't available on Plex servers.
 - Then sign in under Integrations > **Seerr**. Nothing else is entered on the TV, the Seerr address lives in the plugin's settings on the server.
 - Browsing works but requests fail: recheck the Seerr URL in the plugin's configuration on the server.
 - Behind a reverse proxy, the `/Moonfin/` paths must be forwarded. See the plugin's [Reverse Proxy and Seerr](https://github.com/Moonfin-Client/Plugin/wiki/Reverse-Proxy-and-Seerr) page.
@@ -122,8 +127,8 @@ Moonfin shows what Seerr reports, and Seerr tracks HD and 4K as two separate sta
 ## The remote does something odd
 
 - A red console pane appeared on the right: you pressed the **Red** button, which opens the debugging overlay. Press Red again to close it.
-- The app closes when you press Back on the home screen: that's how Back works at the top level. Account & Security > **Confirm Exit** adds a yes or no first.
-- Fast forward does nothing during Live TV: seeking isn't available on live channels.
+- The app closes when you press Back on the home screen: that's how Back works at the top level. General > **Confirm Exit** adds a yes or no first.
+- Fast forward does nothing during Live TV: you can only seek inside what the stream has held so far, never past live, and a channel only rewinds once its stream holds at least a minute. Live TS streams on Samsung can't rewind at all.
 - A strip of channels slides up during Live TV: pressing Up there opens the channel changer. Down or Back closes it.
 - A game controller doesn't work in games: see the plugin's [Retro Games](https://github.com/Moonfin-Client/Plugin/wiki/Retro-Games) page.
 
