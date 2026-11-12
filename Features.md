@@ -7,32 +7,53 @@ Moonfin builds on the foundation of Jellyfin with targeted improvements for the 
 Sign in to more than one server and browse everything as one library.
 
 - **Emby server support**, including sign-in through Emby Connect.
-- **Plex server support.** Sign in with the code at plex.tv/link, a QR code for a phone that's signed in to Plex, or your Plex password. Plex Home users switch in with their PIN, servers come from your Plex account and are found on your network, and Moonfin picks the best address for each one, local first and relay last. Direct play, transcodes, subtitles, trickplay, theme music, and Live TV from the server's tuners and Plex's free channels all work. Plex keeps no trailer links, so trailers come from a YouTube search. SyncPlay, Seerr and personal ratings aren't available on Plex servers. Of the Moonbase plugin features, only Smart Search, the MDBList Watching Now row and Watch Parties work there, through Moonbase for Plex, the companion service that runs next to Plex Media Server.
+- **Plex server support.** Sign in with the code at plex.tv/link, a QR code for a phone that's signed in to Plex, or your Plex password. Plex Home users switch in with their PIN, servers come from your Plex account and are found on your network, and Moonfin picks the best address for each one, local first and relay last. Direct play, transcodes, subtitles, trickplay, theme music, and Live TV from the server's tuners and Plex's free channels all work. Plex keeps no trailer links, so trailers come from a YouTube search. SyncPlay and personal ratings aren't available on Plex servers. The Moonbase features come from Moonbase for Plex, a companion service that runs next to Plex Media Server: Seerr, sign-in PINs, log uploads, similar items, custom and chart rows, anime markers, games, smart search, Watching on MDBList, poster labels, the seasonal row, the Calendar and Watch Parties. Moonfin looks for it on port 32500 of the Plex server's host, and **Moonbase Address** under Settings > Account > Settings Sync points it somewhere else.
 - **Multi-Server Libraries** combines content from all connected Jellyfin servers into a single view, with server badges showing where content came from.
 - Browse, search, favorites, and genres aggregate results from every connected server, and progress is tracked correctly per server.
-- **Add Server** asks how you'd like to connect (a server address, Plex or Emby Connect), and shows the server it found with its version before you sign in.
+- **Add Server** asks how you'd like to connect (a Jellyfin, Emby or Silo address, Plex or Emby Connect), and shows the server it found with its version before you sign in.
 - **Quick Connect with a QR code** on Jellyfin 10.9 and newer, so a phone that's signed in approves the code with one tap, plus fast user switching from your avatar, auto-login and last-server memory.
 - **A Time's up screen** when a Jellyfin user's access schedule ends. Playback stops and the screen says when the account can be used next, with a Switch User button. A refused sign in says the account can't sign in right now instead of calling it a wrong password.
+
+## Silo
+
+Moonfin talks to Silo servers through Silo's own API.
+
+- **Add a Silo server by its address**, or pick it from the servers Moonfin finds on your network, where it looks on ports 8080 and 8090. If the server's API doesn't match this version of Moonfin, it says whether to update Moonfin or Silo.
+- **Sign in with a password or a code.** Quick Connect shows Silo's 8-digit code and a QR code for its approval page, and replaces a code that runs out. A temporary password asks you to choose a new one, and a rate limit or a busy server says how long to wait.
+- **Household profiles.** Every profile on the account is saved as a user, and Switch User opens after sign-in so the household can pick. Profile PINs are Silo's own, and Settings > Account > **PIN Code** sets, changes or removes them on the primary profile or as an admin. Untick **Remember PIN on this device** and the profile asks for its PIN at every start, return and switch.
+- Libraries come in the profile's order with Silo's sorts and filters, and Continue Watching, Next Up, Latest and Recently Released come from Silo. Silo's own Home sections, like Recommended for you, can be added in the Rows editor, and the seasonal row is Silo's Seasonal Picks.
+- Silo plans each stream. Skip markers, seek previews, chapters and theme music all work, a series' audio and subtitle picks sync with Silo, and Shuffle uses Silo's own shuffle.
+- Favorites, watched state, ratings, hides and personal collections save to Silo. A like is five stars and a dislike is one.
+- **Requests** use Silo's own requests, with no Seerr needed, and the Upcoming rows read Silo's calendar.
+- **Moonbase for Silo**, the Moonbase plugin installed in Silo, brings settings sync, server messages, themes, ratings, studio logos, reviews and log uploads.
+- **Silo's own Watch Party** takes SyncPlay's place, with no Moonbase needed. See [Watch Parties](#watch-parties).
+- Silo admins get Identify, Refresh Metadata and Change Artwork on movies, shows, seasons and episodes.
+- Sign Out on any Silo profile signs the whole Silo account out.
+- Live TV, music, playlists, SyncPlay and retro games aren't available on Silo, and other apps can't control the TV through it. Live updates and the Watch Party on LG and Samsung need a recent Silo build.
 
 ## Seerr integration
 
 Moonfin is the first smart TV client with native Seerr support. Setup goes through the Moonfin server plugin, see [Seerr Setup](Seerr-Setup).
 
-- Browse trending, popular, and recommended movies and shows, filtered by genre, studio, network, or keyword. Discover draws Modern rows when your Home rows are Modern.
+- Browse trending, popular, and recommended movies and shows, filtered by genre, studio, network, or keyword. Discover and Browse follow Moonfin-Core's TV layout, with status dots on posters, and Discover draws Modern rows when your Home rows are Modern.
 - Add Seerr discover rows (Trending, Popular, Upcoming, My Requests, and more) to your home screen, including the custom Discover sliders a Seerr admin adds.
 - **One request sheet** with Request and Request 4K, season pills with All Seasons, ticks on seasons you already have, your remaining requests, and the advanced options for server, quality profile and root folder. Deleted and blocklisted seasons can be requested again.
-- Request, cancel, report an issue, and add to your watchlist right on the normal detail screen, with round buttons on the poster, a status badge, live download progress, and per-season availability. Season and episode pages get the same actions, and Report Issue starts on that season and episode. **Show Seerr Availability Badges** (on by default) turns the season badges on or off.
+- Request, cancel, report an issue, and add to your watchlist right on the normal detail screen, with round buttons on the poster, a status badge, live download progress, and per-season availability. Season and episode pages get the same actions, and Report Issue starts on that season and episode. **Show Seerr Availability Badges** (on by default) turns the status on posters and seasons on or off, and **Badge Style** shows it as a corner badge or a banner across the poster.
 - **Streaming on** lists the subscription services Seerr has for the title in your region, in every detail style. **Streaming services** under Settings > Appearance > Details Page > Sections hides it.
 - Seerr's Recommendations and Similar titles on the detail screen, and a Trailer button on titles that are only on Seerr.
 - **Show Missing Collection Items** (on by default) adds the films a collection is missing, taken from Seerr, in release order with a badge. Selecting one opens its request page. Both toggles are under Settings > Integrations > Seerr.
 - View all your pending, approved, and available requests as a poster grid with the type, status, requester, and date, plus a download bar that counts up (like 1.6 GB of 4.4 GB) and then shows Importing. Your remaining request quota is there too.
+- **See why a download is stuck.** The download bar says Stalled, Queued, Download failed, Paused or Downloaded, waiting for import. With Moonbase it reads the Radarr or Sonarr queue and shows the reason, like Import blocked or Not found yet, and admins get **Get a different release**.
+- **Notifications** under Settings > Integrations > Seerr pick New Request Notifications (for request managers), Request Updates, Issue Updates and New Media Added.
+- **A Watchlist tab** in Favorites lists your Seerr watchlist, or Silo's, and opens each title's request page.
+- **Seerr on Plex** works through Moonbase for Plex and signs in with your Plex account. On Silo, the same screens use Silo's own requests.
 - A Seerr shortcuts row on the home screen with Discover, Movies, Series, Requests, and Issues tiles.
 - Report issues and follow their comment threads, browse collections, and approve or decline requests as an admin.
 - Optional NSFW content filtering, and Seerr results in global search.
 
 ## Calendar
 
-A calendar of what's coming up in Sonarr and Radarr and what aired recently, with what's already in your library marked. Your server admin connects Sonarr and Radarr through the Moonfin server plugin first, see [Calendar](https://github.com/Moonfin-Client/Plugin/wiki/Calendar) on the plugin wiki. It isn't available on Plex servers.
+A calendar of what's coming up in Sonarr and Radarr and what aired recently, with what's already in your library marked. Your server admin connects Sonarr and Radarr through the Moonfin server plugin first, see [Calendar](https://github.com/Moonfin-Client/Plugin/wiki/Calendar) on the plugin wiki. It needs Moonbase 3.1.0 with Seerr set up, or Moonbase for Plex.
 
 - A **Calendar** button sits next to Seerr in the navigation bar or sidebar.
 - Two styles. **Agenda** splits the screen in half, with the list of days on the left and a preview of the focused entry on the right. **Countdown** leads with a timer to the next thing to air, over rows of what's coming up this week and what's ready to watch.
@@ -40,19 +61,22 @@ A calendar of what's coming up in Sonarr and Radarr and what aired recently, wit
 - Tags for series premieres, new seasons and finales, plus **In library**, and **Missing** for anything that aired but isn't on the server.
 - Play what's on the server, open the series or movie, or open the Seerr page of anything you don't have, with an optional **Request** button.
 - Filters for episodes, movies, specials, cinema, digital and physical releases, libraries and unmonitored titles, and **My shows** for the series you favorited or started. **Spoiler safe** hides episode titles and stills for shows you're behind on.
-- The Upcoming rows on the home screen can end with a **See all** card that opens the month, and the end of an episode can say when the next one airs.
+- The Upcoming rows on the home screen can end with a **See All** card that opens the month, and the end of an episode can say when the next one airs.
+- **Date Format** under Settings > General > Clock switches dates between Locale Default, Month / Day and Day / Month.
 
 ## Navigation
 
-- **An in-app on-screen keyboard** in four styles under Settings > General > **Keyboard Style**: Docked (the default, along the bottom of the screen), Glass, Classic, and Native, which hands over to the TV's own keyboard. QWERTY, AZERTY, and QWERTZ layouts are chosen by your language, with symbol and number pages, a phone-style pad for PINs and ports, long press for accented characters, a movable cursor, and a paste key. It suggests recent servers, usernames, and searches. On Xbox the controller has the Xbox keyboard's shortcuts.
-- **Sign-in that finds your server**, scanning your network for Jellyfin, Emby and Plex instead of only offering servers you typed in, and keeping saved users listed even when the server is unreachable.
+- **An in-app on-screen keyboard** in four styles under Settings > General > **Keyboard Style**: Docked (the default, along the bottom of the screen), Glass, Classic, and Native, which hands over to the TV's own keyboard. QWERTY, AZERTY, and QWERTZ layouts are chosen by your language, with symbol and number pages, a phone-style pad for PINs and ports, long press for accented characters, a movable cursor, and a paste key. It suggests recent servers, usernames, and searches, and a **Show password** chip above the keys shows or hides what you've typed in a password field. On Xbox the controller has the Xbox keyboard's shortcuts.
+- **Sign-in that finds your server**, scanning your network for Jellyfin, Emby, Plex and Silo instead of only offering servers you typed in, and keeping saved users listed even when the server is unreachable.
+- **Who's watching and Switch User are a carousel.** Left and Right move through the faces, and a line under each says whether it's signed in on this device or needs a password or PIN.
 - **Holding a direction moves on every repeat of the remote**, and focus stops as soon as you let go. On LG, resting the Magic Remote pointer near the edge of a row or page scrolls it.
 - Search results grouped into tabs by media type, with your last ten searches offered as chips and game results included.
 - A shuffle button for instant random discovery, and a genres menu to browse all media by genre in one place.
-- **Long press any card** for a quick menu with Play or Resume, Mark as Watched or Unwatched, Hide from Continue Watching, Hide from Next Up, favorites, Add to Collection, and Add to Playlist. Episodes add Go to Series, a collection's own page adds Remove from Collection, and admins on Jellyfin also get Refresh Metadata, Identify, and Change Artwork. On Emby, hiding from Continue Watching keeps your progress.
-- **A Favorites Home View** with a tab for each kind of favorite (Movies, Series, Episodes, Collections, People, Music Videos, Artists, Albums, and Songs) and a line of details over the focused item's backdrop. The older grid is still there as Library View, under **View style** in the Favorites settings.
+- **Long press any card** for a quick menu with Play or Resume, Mark as Watched or Unwatched, Hide from Continue Watching, Hide from Next Up, favorites, Add to Collection, and Add to Playlist. Episodes add Go to Series, and Remove from Collection and Remove from Playlist show up whenever the item is in one. Admins on Jellyfin also get Refresh Metadata, Identify, and Change Artwork, and so do Silo admins on movies, shows, seasons and episodes. On Emby, hiding from Continue Watching keeps your progress.
+- **A Favorites Home View** with a tab for each kind of favorite (Movies, Series, Episodes, Collections, People, Music Videos, Artists, Albums, and Songs), a **Watchlist** tab for your Seerr or Silo watchlist, and a line of details over the focused item's backdrop. The older grid is still there as Library View, under **View style** in the Favorites settings.
 - Dynamic library buttons that populate from your own libraries, so any library or collection is one click away. **Show Libraries Individually** under Settings > Appearance > Navigation Bar gives each library its own button on the top bar or sidebar, with an icon for its type.
 - Folder view with breadcrumb navigation, switched on per library in Sort & Filter, plus a built-in photo viewer. Leaving a video or photo opened from a folder goes back to that folder.
+- **A photo and video slideshow.** OK on a photo shows a Slideshow button. Photos crossfade, and videos in the folder play in full. **Slideshow Interval**, **Play Videos in Slideshow** and **Video Sound in Slideshow** are under Settings > Appearance > Libraries > Photos.
 - **Samsung Smart Hub Preview** lets you jump straight into content from deep-linked cards on the TV's home screen.
 
 ## Libraries
@@ -69,6 +93,7 @@ A calendar of what's coming up in Sonarr and Radarr and what aired recently, wit
 - **In-library search** that matches sort names, so "Matrix, The" answers to "matrix".
 - **Liked and Disliked filters** driven by your own ratings.
 - **Show Media Details** and **Library Backdrops** toggles, with library pages showing a crossfading backdrop of the focused item.
+- **Videos in a library grid get a play badge** with their length, so home video clips don't look like photos.
 
 <details>
 <summary><b>Advanced:</b> the full set of sorts and filters</summary>
@@ -89,18 +114,23 @@ Sorts include date episode added, play count, and album, artist, track number, a
 - **Comics** in CBZ and CBT remember their page and load pages as they're needed, with right to left reading, an invert button and a switch to keep the controls up.
 - **CBR, CB7 and PDF** open on newer TVs, and older TVs say the format needs a newer TV. The PDF reader has an Invert Colors switch that only inverts the page.
 - **Book Library Style** under Settings > Appearance > Libraries: Classic is shelves under a featured title, Reading Room leads with what you're reading on large cards, and Bookstore, the default, browses the whole library in a grid.
+- **A page for each book series**, with the first unread book's details and the series' books listed. Turn on **Treat Book Folders as Series** under Settings > Appearance > Libraries if your series are folders. Book libraries get a **Folders** entry, and a book in a series gets **Go to Series**.
 
 ## Home screen
 
 - **Home layout sync** through the server plugin, so your rows follow you across devices. Picked collections, genres and playlists are rows in that layout, named the same way as on Moonfin-Core and Roku.
-- **The Rows editor** under Settings > Appearance > Home Screen > **Rows** lists the rows you have on at the top in Home's order, and the rest grouped under General, Collections, Favorites, Genres and Studios, Playlists, Seerr and External Lists. Live TV rows hide when the server has no channels.
+- **The Rows editor** under Settings > Appearance > Home Screen > **Rows** lists the rows you have on at the top in Home's order, and the rest grouped under General, Collections, Favorites, Genres and Studios, Playlists, Seerr and External Lists. Live TV rows hide when the server has no channels. IMDb, TMDB, Watching on MDBList and Upcoming rows have no switches of their own and are listed whenever Moonbase can fill them.
 - **Media Preview** under Settings > Appearance > Home Screen picks Off, Media Preview, a short clip of the focused card after about a second, or Trailer Preview, the whole trailer on the card. It's off by default, has Preview Audio and Preview Volume, and isn't offered on Tizen 3.0 and older, webOS 4 and older, or with Performance set to Performance.
 - **Peek Home Rows** (off by default) shows the top half of the first row along the bottom of the media bar. It's under Home Screen > Media Bar.
+- **Poster labels** a Moonbase admin sets up, like 4K, HDR or Atmos, show on movie and episode posters on Jellyfin, Emby and Plex. **Poster Labels** under Settings > Appearance > Display turns them off.
+- **A Watching on MDBList row** shows what MDBList users are watching right now, with live viewer counts, and refreshes every 5 minutes. Titles in your library open there, and the rest open in Seerr. It needs an MDBList key.
+- **See All cards** at the end of each library's Latest row, every Moonbase collection row and the Upcoming rows.
+- **Hide Watch Progress** and **Hide Unwatched Count** under Home Screen > Looks take the progress bar and the unwatched badge off Home row posters, and **Hide Watched** under Row Options > Recently Added and Released takes watched titles out of those rows and the matching media bar sources.
 - **Home Screen Backdrop** is Off, Full Screen (the default), Corner, which fades from the top right, or Top, which fades from the top toward the middle.
 - **Since You Watched rows**, up to five of them. Their **Recommendation Source** picks Moonfin Recommends (scores your own library), Jellyfin Recommends (the server's own picks), TMDb Similarity (TMDB data through the plugin or Seerr), or Hybrid (the server's picks, topped up from your library). It's under Settings > Appearance > Home Screen > Row Options.
 - **Rewatch, Recently Released and On Now rows** alongside Recently Added. On Now lists up to twenty programs airing right now and tunes the one you pick.
 - **Playlists rows** with sortable ordering, plus Music Artists, Music Albums, Music Playlists, and Continue Listening.
-- **Recordings and Live TV rows**, 13 TMDB chart rows, IMDb list rows, and Radarr and Sonarr calendar rows. IMDb, TMDB and Seerr rows can be sorted by list order, name, release date, rating, popularity or shuffle, and custom rows come back in your interface language.
+- **Recordings and Live TV rows**, 13 TMDB chart rows, IMDb list rows, and the Upcoming rows from Radarr and Sonarr, which need Moonbase 3.1.0 and skip what's already on the server unless you turn that off under Upcoming Calendars. IMDb, TMDB and Seerr rows can be sorted by list order, name, release date, rating, popularity or shuffle, and custom rows come back in your interface language.
 - **Continue Watching and Next Up** have a synced **Default Action** (Go to Details or Play immediately), synced hide filters, and a max day limit for Next Up.
 - **Separate ratings settings** for Home rows and the media bar, apart from the details page's.
 - **Card Size** from Small to Grandparents, and **Row Padding** for how close the rows sit.
@@ -108,7 +138,7 @@ Sorts include date episode added, play count, and album, artist, track number, a
 <details>
 <summary><b>Advanced:</b> how the home screen loads and dedupes</summary>
 
-- **Progressive loading** renders local rows immediately while slower rows fill in behind them, and all media server traffic shares one request queue with a concurrency cap. Collection, genre and playlist rows below the first eight load as focus comes near them.
+- **Progressive loading** renders local rows immediately while slower rows fill in behind them, and all media server traffic shares one request queue with a concurrency cap. Collection, genre and playlist rows below the first eight load as focus comes near them, and every row loads 15 more cards as focus nears its end, up to 100.
 - **Home stays loaded** behind Details and libraries, so Back is instant and lands on the card you opened.
 - **Merge Recent Rows by Type** folds the per-library Recently Added and Recently Released rows into one row per type, deduplicated and sorted by date.
 - **A Playlist Order sort** for the playlist and collection rows, so a curated order is honored instead of being re-sorted alphabetically.
@@ -121,17 +151,20 @@ Sorts include date episode added, play count, and album, artist, track number, a
 - **Pre-playback track selection**, with your audio and subtitle picks remembered for that title and for the rest of a series.
 - **Trickplay preview** thumbnails while scrubbing, loaded ahead so they're ready when you start to seek, and **media segment skipping** for intros and credits, with a Skip prompt that shows over the player controls too.
 - **Pause While Scrubbing** (on by default, needs trickplay) pauses playback while you seek and carries on from the new spot when you press play. **Chapter Marks** (off by default) marks where each chapter starts on the seek bar. Both are under Settings > Playback > Player. Holding Left or Right speeds seeking up to 30, 60 and then 180 seconds a step, and Channel Up and Down jump between chapters.
+- **Hide Controls After** under Settings > Playback > Player keeps the controls up for 1, 3 or 5 seconds after your last press (5 by default), and **Dim Controls in HDR** dims them by up to 70% while HDR plays.
 - **An episode browser in the player.** The Episodes button opens the season that's playing, with season tabs and anime markers, and plays the episode you pick from where you left off.
-- **Next episode countdown** in the last seconds of an episode, a **still watching prompt**, **cinema mode pre-rolls** with an optional Skip button, and a **sleep timer**.
+- **Next episode countdown** in the last seconds of an episode, a **still watching prompt**, **cinema mode pre-rolls** with an optional Skip button, and a **sleep timer**. The player controls also have a **Favorite** button, which favorites the channel during Live TV, and chapters show as a row of chapter cards with the server's chapter images.
 - **Multi-part movies** play their parts one after another.
 - **Theme music playback** for shows and movies, with volume control.
 - **Subtitle downloads** and **in-app trailers** without leaving the app. Subtitle search results show the provider, rating, and download count, with badges for AI Translated, Machine Translated, SDH, Forced, and Perfect match, and **Subtitle Download Languages** searches up to five languages at once. Trailers play in up to 1080p and keep the original soundtrack instead of YouTube's automatic dubs, a title with more than one trailer gets a picker, and **Trailer Volume** sets how loud they play.
 - **Dual subtitles.** With **Secondary Subtitles** on, a second SRT or WebVTT track stacks above the first with its own size, offset and color.
 - **Prefer text subtitles** and **Prefer external subtitles** rank SRT and VTT above picture subtitles, and files next to the video above embedded tracks.
 - **A separate subtitle style for HDR**, since white subtitles read far brighter in HDR than in SDR.
-- **A full subtitle color palette** of 15 colors for the text, shadow, and background, in both the SDR and HDR styles. Transparent is offered for the shadow and background but not for the text.
+- **A full subtitle color palette** of 15 colors for the text, text stroke, and background, in both the SDR and HDR styles. Transparent is offered for the stroke and background but not for the text.
+- **More subtitle styling** under Settings > Playback > Subtitles > Subtitle Customization: **Text Stroke Width**, **Bold Text**, a **Text Shadow** with its own intensity, offset and blur, and a **Font** from 10 Google Fonts, downloaded the first time you pick one. The player's Subtitle Appearance has the same controls.
 - **A subtitle offset strip** at the top of the screen that lays the cues out on a 10 second ruler while you adjust the offset of a text subtitle.
 - **PGS subtitles on LG** in a direct played MKV are read straight from the file, so they don't wait for the server to extract them first.
+- **Read embedded text subtitles from the file** on LG (off by default) shows SRT tracks inside an MKV without waiting for the server to extract them, even on servers that can't extract at all. It's under Settings > Playback > Subtitles > Subtitle Rendering.
 - **Wait for ASS/SSA subtitles** on LG (off by default) holds the video until styled subtitles are ready, so the first lines show. It's under Settings > Playback > Subtitles while ASS/SSA Direct Play is on.
 - **Transcode Audio Codecs** under Settings > Playback > Audio has the server convert the audio codecs you pick while the video plays untouched.
 - **A Playback Information dialog** that says in plain words why a file is transcoding, how the audio is delivered, what was converted from what, and how many frames were dropped.
@@ -139,28 +172,30 @@ Sorts include date episode added, play count, and album, artist, track number, a
 - **The title logo during playback**, with the season and episode under it for shows.
 - **Remote media keys** for play, pause, fast-forward, rewind, and stop.
 - **Remote control from other Jellyfin apps**, covering play, pause, stop, seek, next, previous, the TV's volume and mute, messages, the d-pad, audio and subtitle tracks, repeat, shuffle, and Play Now, Play Next, and Add to Queue. A phone remote can open Search on the TV and type into it as you go.
-- **SyncPlay** on Jellyfin, for watching together with people on other Jellyfin apps. While you're in a group, detail screens show a **Watch with group** button, and the SyncPlay dialog has **Watch now**. Moonfin's own way to watch together is [Watch Parties](#watch-parties).
-- **OLED burn-in protection** through a screensaver that starts after a set time in the menus or while playback is paused. Settings > Appearance > Screensaver picks the backdrop (Library Art, Black, Moonfin, Calm, Neon Pulse, or Aurora) and a component on top of it (Moonfin Logo, Clock, Runner, or None), with its movement from Static to Ultra, its size from Thumbnail to Large, and one of nine positions when it's static. Library Art can be limited by content type, libraries, collections, and excluded genres. A live preview shows each change, and the settings sync through Moonbase.
+- **SyncPlay** on Jellyfin, for watching together with people on other Jellyfin apps. While you're in a group, detail screens show a **Watch with group** button, and the SyncPlay dialog has **Watch now**. The SyncPlay screen shows the participants' avatars and the groups available, and backing out of a group's player opens the group's dialog again. Moonfin's own way to watch together is [Watch Parties](#watch-parties).
+- **OLED burn-in protection** through a screensaver that starts after a set time in the menus or while playback is paused. Settings > Appearance > Screensaver picks the backdrop (Library Art, Black, Moonfin, Calm, Neon Pulse, or Aurora) and a component on top of it (Moonfin Logo, Clock, Runner, or None), with its movement from Static to Ultra, its size from Thumbnail to Large, and one of nine positions when it's static. Library Art can be limited by content type, libraries, collections, and excluded genres. A live preview shows each change, and the settings sync through Moonbase. **Show During Music and Audiobooks** lets it start while audio plays, and on LG and Samsung **Let TV Sleep After** closes Moonfin after 15 minutes to 2 hours without a button press, so the TV's own screensaver and sleep take over. Anything paused is stopped first, so it keeps its resume point.
 - **A clock offset setting** from -12 to +12 hours for TVs that report the wrong time.
 
 ## Watch Parties
 
-Watch a movie or episode with other people on your server, each on their own device, with everyone kept in step. The rooms are hosted by the Moonbase plugin on Jellyfin and Emby, and by Moonbase for Plex. The server side is on [Watch Parties](https://github.com/Moonfin-Client/Plugin/wiki/Watch-Parties) on the plugin wiki.
+Watch a movie or episode with other people on your server, each on their own device, with everyone kept in step. The rooms are hosted by the Moonbase plugin, 3.1.0 or newer, on Jellyfin and Emby, and by Moonbase for Plex. Silo has a Watch Party of its own. The server side is on [Watch Parties](https://github.com/Moonfin-Client/Plugin/wiki/Watch-Parties) on the plugin wiki.
 
 - **A Watch Parties screen**, from the **Watch Parties** button in the navigation bar or Settings > Playback > Watch Parties, with **Start a watch party**, **Join with a code** (it takes an invite link too), and a tile for each party you can watch. On Jellyfin, SyncPlay groups show there as well, each labeled.
 - **A Watch Parties row** leads Home while parties are running, ending with a **Start a watch party** card.
-- **A lobby** with the room code, a QR code that gets the invite link onto your phone, everyone shown as Ready or Joining, and a vote on what to watch. The host picks a title with **Watch with group** on its page.
+- **A lobby** with the room code, a QR code that gets the invite link onto your phone, everyone shown as Ready or Joining, and a vote on what to watch. The host picks a title with **Watch with group** on its page, where a series or season stands for its next episode.
 - **A shared start** that waits for everyone's player, 10 seconds at most, then counts down 3, 2, 1.
 - **In the player**, notes name whoever paused, resumed or skipped, the last three chat messages show over the video for a few seconds, and reactions float up. **Chat** in the player controls has six reactions, quick replies and **Type**, and **Your watch party** lists everyone's status.
 - **Host controls**: **Make host**, **Remove**, **Everyone can control playback**, **Room PIN** and **End for everyone**.
 - **Party alerts**, off by default, show a banner when someone on your server starts a party you can watch. It never takes focus.
 - You only see, and can only join, parties for something you're allowed to play.
 - On Jellyfin, **Start parties with** picks whether you start a watch party or a SyncPlay group. Without the Moonbase plugin, Jellyfin uses SyncPlay alone, and Emby and Plex have no watch parties.
+- **On Silo**, Watch Parties opens Silo's own rooms, with no Moonbase needed. Start one or join with a code, and the host can resume where anyone left off. **Room settings** let guests play and pause and let everyone vote on movies, and with Moonbase for Silo, **Subtitles for everyone** picks the subtitles for the room. The room plays the version the host picked.
 
 ## Live TV and recordings
 
 - **An Electronic Program Guide** with a hero band that shows the focused program's artwork, genre tinted cells, ended programs faded out, and episode titles with their numbering. It has a filter rail for movies, series, sports, news, kids, premieres, and favorites, channel sorting that's saved and synced, a date picker, and Now, Earlier, and Later controls. Fast-forward and rewind page through the channel rows.
-- **The guide opens on the channel you last watched**, and Back returns there first before it leaves the guide.
+- **The guide opens on the channel you last watched**, and Back returns there first, then moves up to the filters, and leaves the guide from there.
+- **Remote buttons on Samsung.** Guide opens the guide, and Caption, MTS and Record open the subtitle, audio and record choices. Channel List opens Recordings, since Samsung remotes have no Recordings button.
 - **A quick channel changer** during live playback. Press Up, or the Channels button in the player, for a carousel of channels in guide order that wraps around at both ends. If a channel fails to tune, the one you were watching comes back, and the carousel closes after 2 minutes without a key press.
 - **Rewind live TV.** Once a stream holds at least a minute, the seek bar runs from the start of that window to live, and **Jump to Live** takes you back. Live TS streams on Samsung can't rewind.
 - **A Live TV button** in the top bar or sidebar when the server has Live TV. **Show Live TV Button** under Settings > Appearance > Navigation Bar is on by default, and Live TV leaves the Libraries list while the button is showing.
@@ -186,10 +221,14 @@ Watch a movie or episode with other people on your server, each on their own dev
 
 ## Details screen
 
-- **Five detail screen styles** under Settings > Appearance > Details Page > **Details Screen Style**, all of them offered in the setup wizard. Modern is the default, a cinematic layout with Read More collapsible descriptions and focusable tabs. Classic is the original layout with everything centered in one stack. Person pages open in whichever style you pick.
+- **Nine detail screen styles** under Settings > Appearance > Details Page > **Details Screen Style**, all of them offered in the setup wizard. Frost is the default, and a TV that never picked a style moves to it. Modern is a cinematic layout with Read More collapsible descriptions and focusable tabs. Classic is the original layout with everything centered in one stack. Person pages open in whichever style you pick, except that Stage, Premiere and Frost open people, albums and collections in Modern.
 - **Spotlight** puts the artwork first, with Play and a few actions up front and the rest under More Actions. A band of summary cards with counts, for things like seasons and episodes, cast, crew and studios, chapters and extras, More Like This, collections, and the file details, opens each one as a pop-up grid. Extras are sorted into Behind the Scenes, Deleted Scenes, Featurettes, Interviews, Scenes, and Shorts, and a version badge shows next to the title when there's more than one version.
 - **Nouveau** scrolls the whole screen as one page, with every section stacked as a row. It opens on the season you're up to, selecting an episode's artwork plays it, a rail shows each collection a movie or show is in, and a footer holds the studios, the Seerr details, and the file information.
 - **Minimalist** is the artwork, one row of buttons, and the episodes with season tabs, plus an Extras button on movies. It covers movies, series, seasons, episodes, and videos, and anything else opens in Spotlight.
+- **Stage** puts the poster on the left with the buttons under it, and the title, ratings, tracks and episodes beside it.
+- **Premiere** centers the title over a full screen backdrop, with the buttons and ratings under it and framed sections further down.
+- **Quick Look** opens a drawer down the right of the screen you were on, and **Open full page** opens the title in Modern.
+- **Frost** puts the title in a glass window over its blurred art, with a toolbar of buttons and a bar of tabs. It follows your theme's colors, and its Details tab shows the file name.
 - **Sections** under Details Page hides the parts of the details screen you don't want, from the version badge to Reviews and Streaming services.
 - **Reviews** from TMDB through Moonbase, as cards you open to read in full.
 - **File Information** in Modern's Details tab shows the file size, the date added, the audio and subtitle tracks, and a direct play check that explains in plain words why a file won't direct play, with hints.
@@ -219,8 +258,8 @@ Both are under Settings > Account.
 ## UI and theming
 
 - **Built with React**, with Enact's Spotlight driving remote and D-pad navigation.
-- **Settings laid out like Moonfin-Core's**, under Account, General, Appearance, Playback, Storage, Integrations and About, so a setting sits in the same place on every client. **Settings Sync** under Account picks which Moonbase profile this TV syncs with.
-- **A setup wizard on first run** covering navigation position, media bar style, home rows style, and detail screen style, each with a live preview built from your own library artwork, and ending with a theme pick. It skips anything already decided, is fully skippable, and can be replayed from Settings.
+- **Settings laid out like Moonfin-Core's**, under Account, General, Appearance, Playback, Storage, Integrations and About, so a setting sits in the same place on every client. Settings opens full screen with the categories in a pill across the top, and a live preview beside it shows the screen the focused setting changes: Home, the details page, the player, search, the calendar or a library. Press Right to switch scenes, and picker choices show in the preview before they're saved. **Settings Sync** under Account picks which Moonbase profile this TV syncs with.
+- **A setup wizard on first run** covering navigation position, media bar style, home rows style, and detail screen style, each with a live preview built from your own library artwork, and ending with a theme pick and your audio and subtitle languages. When the server doesn't have Moonbase, that last step explains what it adds, and Jellyfin admins can install it and restart the server right there. It skips anything already decided, is fully skippable, and can be replayed from Settings.
 - **Themes**: four built-in looks (Moonfin, Neon Pulse, Glass, and 8-bit Hero), a Theme Store for community themes, a custom theme menu, and per-device persistence. Glass is a dark frosted look, and its blur only applies while Glass is selected.
 - **Media bar styles** with six options (Moonfin, MakD, Gallery, Banner, Bookshelf, and Aya), each with auto-advance and smooth transitions. Aya is a rounded hero frame that floats in the page and keeps the backdrop alive behind it. The media bar can draw from libraries, collections and external lists, and pressing Home while you're on Home brings up fresh titles.
 - **Button customization** for the details row and player controls, synced through the server.
@@ -233,9 +272,15 @@ Both are under Settings > Account.
 - **Messages from your server admin** through the Moonbase plugin. Turn on **Show Messages Button** under Settings > Appearance > Navigation Bar (off by default) for a Messages list with an unread count, Mark all as read, and links shown as a QR code. Popup messages open by themselves, but never during playback, and messages you've received stay readable offline. It needs a Moonbase version that supports messages.
 - **A diagnostics log viewer** that can send reports to the server, on Emby too when the Moonbase plugin has client log upload turned on.
 
+## After Hours
+
+- Press OK on **Version** under Settings > About seven times to unlock After Hours, five small games made from Moonfin itself: Buffer Run, Fast Forward, Cable Crawl, Case Stack and Pixel Purge.
+- Each game keeps a top 3 for the server with Moonbase 3.1.0, or for the TV otherwise.
+
 ## Performance
 
 - **Automatic performance tuning** detects how capable your TV is and dials the heaviest visual effects up or down, so older sets stay responsive while newer ones keep the full look.
 - **Performance** under Settings > General lets you choose the tradeoff yourself: Auto, High Quality, Balanced, or Performance.
+- **Smooth Scrolling** under Settings > General > Performance glides rows and library grids to the focused card, and Home rows keep the focused card at the left edge. It's on by default whatever the Performance setting, and it's kept on the TV rather than synced. Card art decodes off the main thread, so a poster arriving mid-scroll doesn't stall it.
 - **Background blur is drawn by your server.** Jellyfin and Emby send the artwork already blurred and smaller, so every TV gets the blur you picked without the cost of drawing it.
 - Library grids reuse their tiles and move their own focus, so a held arrow stays smooth, and the details screen's shading is a small stretched image instead of full screen gradients.

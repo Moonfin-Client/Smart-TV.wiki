@@ -1,16 +1,16 @@
 # Moonfin for Smart TVs Wiki
 
-Moonfin is a premium Jellyfin, Emby and Plex client for Samsung (Tizen) and LG (webOS) TVs, Fire TV sticks on Vega OS and Xbox consoles. One shared React codebase powers every platform, with Enact's Spotlight for remote navigation and a native video pipeline tuned for each.
+Moonfin is a premium Jellyfin, Emby, Plex and Silo client for Samsung (Tizen) and LG (webOS) TVs, Fire TV sticks on Vega OS and Xbox consoles. One shared React codebase powers every platform, with Enact's Spotlight for remote navigation and a native video pipeline tuned for each.
 
 New here? Start with **Installation and Sideloading**, then **Getting Started**. The [README](https://github.com/Moonfin-Client/Smart-TV#readme) has the quick overview.
 
 ## Using Moonfin
 
 - **[Installation and Sideloading](Installation-and-Sideloading)** the easiest way onto a Samsung or LG TV, a Fire TV stick or an Xbox, step by step, plus the alternatives and how updates work.
-- **[Getting Started](Getting-Started)** connecting to your server, signing in (including Quick Connect and Plex), the setup wizard, and the settings worth a look on day one.
+- **[Getting Started](Getting-Started)** connecting to your server, signing in (including Quick Connect, Plex and Silo), the setup wizard, and the settings worth a look on day one.
 - **[User Guide](User-Guide)** the remote inside the player, typing on a TV, finding things, themes and home rows, and parental controls.
 - **[Common Problems](Common-Problems)** plain fixes for connection, login, install, playback, sound, subtitle and Seerr trouble.
-- **[Seerr Setup](Seerr-Setup)** connecting Seerr through the Moonbase server plugin.
+- **[Seerr Setup](Seerr-Setup)** connecting Seerr through the Moonbase server plugin or Moonbase for Plex, and how requests work on Silo.
 - **[Collecting Logs](Collecting-Logs)** diagnostic logging, reading a report, and what to attach to an issue.
 
 ## Going deeper

@@ -6,7 +6,7 @@ nothing while it's off.
 
 ## The short version
 
-1. Open **Settings > About > About** and scroll to **Diagnostics & Logging**.
+1. Open **Settings > About** and select **Diagnostics & Logging**.
 2. Turn on **Diagnostic Logging**.
 3. Make the problem happen again.
 4. Open **View Logs** and press **Send Report**.
@@ -19,8 +19,8 @@ If the problem is one of the usual ones (can't connect, no sound, transcoding, a
 ## Turn on logging
 
 1. Open **Settings**.
-2. Open **About**, then **About**.
-3. Scroll to the **Diagnostics & Logging** section.
+2. Open **About**.
+3. Select **Diagnostics & Logging**.
 
 There are two switches there and they do different things:
 
@@ -40,8 +40,8 @@ and restarting the app clears the lot.
 Still under **Diagnostics & Logging**, open **View Logs**. Entries are listed newest
 first. You can:
 
-- Filter by category: **All**, **Network**, **Playback**, **Application**, **Auth**,
-  or **Navigation**.
+- Filter by category: **All**, **Network**, **Playback**, **SyncPlay**, **Application**,
+  **Auth**, or **Navigation**.
 - Use **Show More** to load the next 50 entries.
 - Use **Clear** to wipe the log.
 
@@ -67,6 +67,12 @@ is grayed out and the screen says "This Emby server needs the Moonfin plugin, wi
 client log upload turned on." The plugin takes up to 10 reports an hour from each
 user, up to 1 MB each.
 
+Plex and Silo have nowhere to take a report either, so there it goes to Moonbase:
+Moonbase for Plex next to the Plex server, or the Moonbase plugin installed in Silo,
+which writes it into its own log. That needs client log upload turned on in Moonbase.
+Without it the **Send Report** button is grayed out and the screen says "This server
+needs Moonbase, with client log upload turned on."
+
 Sending doesn't clear the buffer, so pressing it twice uploads a second document that
 still contains everything from the first. If you send more than once, take the newest
 document by timestamp.
@@ -83,6 +89,9 @@ the Jellyfin dashboard and try again.
    `moonfin-tizen-log` or `moonfin-webos-log` document. On Emby it's a file named like
    `upload_Moonfin-for-Tizen_<version>_<time>.txt` or
    `upload_Moonfin-for-webOS_<version>_<time>.txt`.
+
+On Plex and Silo the report is in Moonbase's own log rather than the server's
+dashboard, so ask whoever runs Moonbase for it.
 
 Attach the downloaded file to your issue.
 
@@ -135,28 +144,12 @@ Item IDs and titles from your library can still show up. If you would rather not
 those publicly, send the file to a maintainer directly instead of attaching it to a
 public issue.
 
-<details>
-<summary><b>Advanced:</b> debug overlay</summary>
-
-The colored buttons on the remote drive a live console overlay, in every build:
-
-- **RED** toggles the overlay, which covers the right half of the screen and shows the
-  last 200 console lines.
-- **GREEN** clears it.
-- **YELLOW** saves the current buffer to browser storage under `moonfin_debug_log`.
-
-This is a quick way to watch errors as they happen while you reproduce something. It's
-separate from the log above and isn't needed for the normal "file an issue" path.
-
-</details>
-
 ## Filing an issue
 
 When you open an issue on
 [GitHub](https://github.com/Moonfin-Client/Smart-TV/issues), include:
 
-- Your TV model and OS version, from **Settings**, **About**, **About**, under
-  **Device**.
+- Your TV model and OS version, from **Settings**, **About**, under **Device**.
 - The **App Version**, from the **APP INFO** section on that same screen.
 - The steps that reproduce the problem.
 - The report you downloaded from the server, or a photo of the **View Logs** screen if

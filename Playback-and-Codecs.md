@@ -25,6 +25,9 @@ Samsung and LG sets decode H.264, HEVC, HDR10, HLG, and Dolby Vision in hardware
 - HEVC direct plays up to 120 Mbps, and **Max Streaming Bitrate** on Auto asks the server for up to 120 Mbps, so a high bitrate remux isn't re-encoded down.
 - On demand transcodes play through hls.js with 2 second segments and small buffers, because the stick's own HLS player runs out of memory on high bitrate streams. PCM audio in MKV direct plays.
 - The stick's player always plays a file's first audio track, so picking another track has the server remux the stream with that one.
+- The Fire TV Stick 4K and the 4K Select direct play 4K with their output set to 1080p, since they decode 4K and scale it down themselves, instead of the server re-encoding every 4K title.
+- Dolby Vision profile 7 direct plays as its HDR10 base layer instead of being transcoded.
+- The Fire TV Stick HD is sent H.264 at a level it can decode.
 - Trailers play at 1080p, with the picture and the original soundtrack kept in sync side by side.
 
 ### Xbox
@@ -53,12 +56,17 @@ Moonfin builds an accurate per-TV codec profile from what the device actually re
 
 **Playback Information** in the player says in plain words why a file is transcoding, for example a codec the TV can't play or a bitrate over the streaming limit, along with how the audio is delivered and what was converted from what.
 
-Moonfin never asks for a picture bigger than the screen. On a Full HD TV, video is capped at 1080p, so a 4K file gets converted down to 1080p instead of arriving in a size the TV can't play. 4K TVs are capped at 4096x2160, and 8K TVs aren't capped. This applies even when **Max Resolution** is set to **Auto**.
+Moonfin never asks for a picture bigger than the screen. On a Full HD TV, video is capped at 1080p, so a 4K file gets converted down to 1080p instead of arriving in a size the TV can't play. 4K TVs are capped at 4096x2160, and 8K TVs aren't capped. This applies even when **Max Resolution** is set to **Auto**. The Fire TV Stick 4K and 4K Select count as 4K even with their output set to 1080p.
 
 <details>
 <summary><b>Advanced:</b> codec notes</summary>
 
-- **MPEG2** direct plays on Tizen, so DVD rips play without a transcode.
+- **MPEG-2** direct plays on Tizen when the server approves it, so DVD rips play without a transcode.
+- **MP4 files Jellyfin labels as mov** direct play on Tizen, with HEVC, AV1 and VP9 inside them too, instead of being remuxed.
+- **16-bit stereo PCM** direct plays on Tizen at up to 48 kHz, Plex's PCM included.
+- **1080p H.264 at Level 5.0 or 5.1 on a UHD Samsung** is re-encoded to a level the set plays. Samsung only specifies those levels for 4K sources, and AVPlay failed to start when the server copied the video.
+- **Anamorphic H.264** direct plays on Tizen 6 and newer, which show non-square pixels at the right shape. Older sets have the server convert it.
+- **A stream AVPlay turns down while preparing** falls back to the server instead of failing with "stream preparation failed".
 - **HEVC in TS containers** direct plays only on Tizen 6 and newer. On 2018 to 2020 sets the server repackages those files into its own TS stream with the HEVC video copied, and does the same for anything else that needs a remux, instead of encoding H.264.
 - **Dolby Vision on Samsung sets that can't decode it.** Most Samsung TVs don't show Dolby Vision, so Moonfin sends them the layer underneath when the file has one they can play:
   - Dolby Vision over an HDR10 or HDR10+ base (profile 8.1, for example) direct plays as HDR10 or HDR10+ on any HDR10 panel.
@@ -91,7 +99,8 @@ Moonfin can send DTS, DTS-HD, and Dolby TrueHD untouched (bitstreamed) to a capa
 - Passthrough capability is rechecked live when you switch audio outputs, so plugging in a receiver mid-session is handled.
 - **Experimental TrueHD Attempt** on Samsung, under Settings > Playback > Audio while passthrough is on, offers TrueHD to the receiver. It's meant for eARC receivers only.
 - On Xbox, see the [Xbox](#xbox) section above.
-- **No TrueHD on LG.** webOS only sends TrueHD to a receiver when it comes from a device on one of the TV's HDMI inputs, never from an app, and LG's format lists leave it out entirely. Moonfin plays another track in the same language when the file has one the TV can play, and otherwise the server converts the TrueHD track. Atmos still reaches the receiver from Dolby Digital Plus (E-AC3) Atmos tracks. For TrueHD Atmos, use an external player on one of the TV's HDMI inputs.
+- **No TrueHD on LG.** webOS only sends TrueHD to a receiver when it comes from a device on one of the TV's HDMI inputs, never from an app, and LG's format lists leave it out entirely. Moonfin plays another track in the same language when the file has one the TV can play, and otherwise the server converts the TrueHD track. Atmos still reaches the receiver from Dolby Digital Plus (E-AC3) Atmos tracks. For TrueHD Atmos, use an external player on one of the TV's HDMI inputs. The old Force TrueHD / Atmos Passthrough setting is gone, since there's nothing it could force.
+- **DTS on LG** is only offered when the TV says it plays it. webOS 23 and newer sets that hide what they're connected to used to get DTS with no sound, and now the server converts it for them.
 - Passthrough is **experimental on webOS**.
 
 </details>
@@ -110,6 +119,7 @@ Moonfin can send DTS, DTS-HD, and Dolby TrueHD untouched (bitstreamed) to a capa
 
 - **Embedded PGS on LG.** webOS doesn't let the app see bitmap subtitle tracks inside a file, so during direct play of an MKV, Moonfin reads the PGS track itself from the file the TV is already streaming, a little ahead of the playhead, using the file's cue index. It falls back to a copy the server extracts (a `.sup` file) when the MKV has no usable cue index, the track uses a compression Moonfin can't unpack, the server doesn't answer range requests, or the TV's browser is too old to stream the file this way (webOS 3). Transcodes and other containers always use the server's copy. The server has to read the whole file to make that copy, so on a large remux the first subtitle can take a while to show up.
 - **Embedded PGS on Samsung** goes to the TV's own player during direct play. External PGS files, and PGS during a transcode, are drawn by Moonfin from the server's copy.
+- **Embedded SRT on LG.** With **Read embedded text subtitles from the file** on (LG only, off by default, under Settings > Playback > Subtitles > Subtitle Rendering), SRT tracks inside an MKV are read from the file itself, so they show without waiting for the server to extract them. That works on servers that can't extract at all, too.
 - **Wait for ASS/SSA subtitles** (LG only, off by default) is under Settings > Playback > Subtitles, and only shows while **ASS/SSA Direct Play** is on. Styled subtitles take a few seconds to load on a slow TV, and without this the video starts right away and the subtitles join once they're ready, which can skip the first lines. With it on, the video waits up to 15 seconds for them.
 - **DVD and DVB bitmap subtitles** (dvdsub and dvbsub) are burned in by the server on Samsung, LG and Fire TV, since there's no client renderer for them. On Xbox the console player draws them itself.
 - **A separate subtitle style for HDR playback**, with its own size, color, position, opacity, shadow, and background, since white subtitles read far brighter in HDR than in SDR. A transcode counts as SDR, because that's how it reaches the screen.
@@ -120,6 +130,10 @@ Moonfin can send DTS, DTS-HD, and Dolby TrueHD untouched (bitstreamed) to a capa
 ## Plex servers
 
 Plex servers play through the same pipelines. Moonfin asks Plex for direct play or a transcode based on the same device profile it builds for Jellyfin, and Plex makes those calls itself. Embedded and external subtitles work, with picture subtitles the TV can't draw burned in, and so do trickplay, theme music and the connection speed test.
+
+## Silo servers
+
+Silo plans each stream itself. LG and Samsung TVs report their panel's HDR to Silo, so it stops tone mapping HDR and Dolby Vision down to SDR. On LG, Silo's copies play through hls.js, which keeps Dolby Vision, starts in the right spot and stays seekable. A remux that starts partway in keeps the title's own timeline, so seeking past what's ready asks Silo for a new stream from there. A stream that loses its connection reconnects for about two minutes.
 
 ## Device support
 
@@ -151,4 +165,4 @@ There is deliberately no playback speed control. These TVs hand the playback rat
 
 SyncPlay uses NTP-style clock sync against the server plus continuous drift correction, so watch-together sessions stay in step. A TV that falls behind catches up by skipping to the group's position. It never speeds up or slows down to close the gap, because changing the playback rate froze the picture on these TVs.
 
-Watch Parties keep TVs in step the same way, against the room's clock on the Moonbase plugin, and never change the playback rate either. A TV that falls behind seeks to where the room is. A Samsung TV's seek lands on the next keyframe, which can be seconds past the spot, so a Samsung TV that ends up ahead of the room holds back by the gap instead of seeking back. LG TVs seek to the exact spot.
+Watch Parties keep TVs in step the same way, against the room's clock on the Moonbase plugin, and never change the playback rate either. A TV that falls behind seeks to where the room is. A Samsung TV's seek lands on the next keyframe, which can be seconds past the spot, so a Samsung TV that ends up ahead of the room holds back by the gap instead of seeking back. LG TVs seek to the exact spot. On Silo the room is Silo's own Watch Party, and LG TVs learn how long they take to start so they stay in step.

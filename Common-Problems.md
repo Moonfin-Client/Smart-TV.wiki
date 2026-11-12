@@ -5,7 +5,7 @@ Plain fixes for the things people ask about most on Samsung and LG TVs. Try the 
 ## Can't connect to the server
 
 1. **Open the address in a web browser on your phone, on the same Wi-Fi as the TV.** If the browser can't reach it either, the address or the network is the problem, not the TV.
-2. **Check the port.** Moonfin tries 8096 and 8920 by itself. If the server uses another port, type it after the address, like `mynas:8000`.
+2. **Check the port.** For an IP address or a plain name, Moonfin tries 8096 by itself. If the server uses another port, type it after the address, like `mynas:8000`. A Silo server usually needs `:8090`, or `:8080` outside Docker.
 3. **Is the TV on the same network as the server?** Addresses like `192.168.x.x` or a plain name only work at home. A TV on a guest network can't see the rest of the house.
 4. **Home-made (self-signed) certificate on an https address:** on LG, Fire TV and Xbox, turn on Settings > Account > **Allow Self-Signed Certificates**. On any device, the plain `http://` address works at home.
 5. **Old LG TV and a Let's Encrypt certificate:** older webOS models don't trust modern certificates. Moonfin carries its own up-to-date certificate list for the app's own requests, so this usually works. If it still fails, **Allow Self-Signed Certificates** is the switch to try.
@@ -25,6 +25,7 @@ Moonfin only shows this screen when it really can't reach your server. The TV sa
 - **Emby Connect** needs the server to be linked to your Emby Connect account on the Emby side.
 - **Too many attempts. Try again in...** after a wrong PIN: the sign-in PIN and Kids Mode make you wait after five wrong tries, longer with each one, up to 15 minutes. Wait it out and try again. If you've forgotten the sign-in PIN, **Forgot PIN?** on the PIN screen clears it once you sign in again with your password or Quick Connect.
 - **Plex:** if the code on the TV expires before you approve it at plex.tv/link, go back and start again for a new one. Plex Home users each need their own PIN.
+- **Silo:** a temporary password asks you to choose a new one, and if Moonfin says the password has to be changed in Silo's web app, do that first. When it says the Silo server needs a newer version of Moonfin, or is too old for this one, update whichever it names. A Silo profile with **Remember PIN on this device** unticked asks for its PIN every time, which is on purpose.
 
 ## Installing fails, or the app vanished
 
@@ -65,6 +66,7 @@ To see what happened: turn on logging (Settings > About > Diagnostics & Logging)
 - **Playing through the TV's own speakers:** TVs can't play DTS or TrueHD. Go to Playback > Audio and set **Passthrough** to **Auto**. If a film is still silent, set **Downmix to Stereo** on for that TV.
 - **A soundbar or AV receiver over HDMI ARC or eARC:** set Passthrough to **Auto**. If the receiver supports more than Auto detects, open **Passthrough Settings** and allow the formats it handles.
 - **On LG**, TrueHD never reaches the receiver from an app, only from a device on one of the TV's HDMI inputs. Moonfin plays another track in the same language when the file has one, or has the server convert the TrueHD track. Atmos still comes through on Dolby Digital Plus (E-AC3) Atmos tracks.
+- **An LG on webOS 23 or newer is silent on DTS films:** update Moonfin. DTS is now only offered when the TV says it can play it, so the server converts it for sets that can't.
 - **A 2018 to 2020 Samsung is silent on some films:** update Moonfin. Sets older than Tizen 6 play E-AC3 silently when the server copies it into a stream, and current versions ask for AC3 instead.
 - **On Xbox the receiver only ever shows PCM:** that's the default, the console decodes the sound itself. Turn on **Passthrough (Experimental)** under Playback > Audio, and **Allow passthrough** in the console's Settings > General > Volume & audio output.
 - **Sound out of sync:** the player has an audio delay control. Small offsets are normally the TV's picture processing, try the TV's game or PC picture mode.
@@ -77,6 +79,7 @@ To see what happened: turn on logging (Settings > About > Diagnostics & Logging)
 - Picture subtitles (PGS) and styled subtitles (ASS/SSA) render on the TV when **PGS Direct Play** and **ASS/SSA Direct Play** under Playback > Subtitles are on. If one type looks wrong, turn its toggle off and the server takes over.
 - **On LG, the first styled (ASS/SSA) lines are missing** when a film starts or resumes: they take a few seconds to load on a slower TV. Turn on Playback > Subtitles > **Wait for ASS/SSA subtitles** and the video waits up to 15 seconds for them.
 - **On LG, picture (PGS) subtitles take a long time to appear:** PGS inside an MKV that direct plays is read straight from the file, so it shows from the start. Anything else, like a transcode or an MP4, waits for the server to pull the subtitle track out of the whole file first, which can take minutes on a big remux. If an MKV still waits, it's one Moonfin can't read this way, and it falls back to the server's copy.
+- **On LG, embedded SRT subtitles take a while to appear, or never do:** turn on Playback > Subtitles > **Read embedded text subtitles from the file**. SRT tracks inside an MKV then show without waiting for the server to extract them, even on a server that can't extract at all.
 - No suitable track? The details page can download one, if the server has the OpenSubtitles plugin. The search uses your **Default Subtitle Language**, or the languages picked under **Subtitle Download Languages**.
 
 ## The menus are slow or the picture stutters while browsing
@@ -86,6 +89,7 @@ Older and cheaper sets don't have much power. In Settings:
 - Set General > **Performance** to **Performance**.
 - Under Appearance, turn **Browsing Background Blur** off, and turn off **Home Screen Backdrop** (Home Screen), **Details Screen Backdrop** (Details Page) and **Library Backdrops** (Libraries).
 - Turn Appearance > **Focus Expansion Animation** off.
+- If rows stutter as they glide to the focused card, turn off General > **Smooth Scrolling**, in the Performance section.
 - Under Appearance > Home Screen, set **Media Preview** to Off, and under its **Media Bar** turn off trailer previews or the whole media bar.
 
 ## The picture is wrong (colors, HDR, zoom)
@@ -110,14 +114,23 @@ Older and cheaper sets don't have much power. In Settings:
 - Settings only shows **Exit Kids Mode**: Kids Mode is on, and it keeps only My Media, Recently Added and one Continue Watching and Next Up row on Home. Exit it with its PIN.
 - Some titles are missing everywhere, not just on Home: check Account > **Parental Controls**. Blocking a rating also hides everything rated stronger.
 - A library can be hidden under Appearance > Libraries > **Library Visibility**.
-- Rows from Seerr, IMDb, TMDB and calendars need the Moonbase plugin enabled under Account > Settings Sync > **Moonbase**. They aren't available on Plex servers.
+- Rows from Seerr, IMDb, TMDB and calendars need the Moonbase plugin enabled under Account > Settings Sync > **Moonbase**, and on Plex they need Moonbase for Plex. These rows have no switches of their own, and they're listed under Rows only while Moonbase can fill them.
+- **The Upcoming Movies and Upcoming Series rows are gone since 3.1.0:** they now need Moonbase 3.1.0 on the server, like the Calendar. They come back once the server plugin is updated.
 - If a whole server's rows are gone, go to the server screen and check it's still connected.
+
+## Watch Parties, the Calendar or smart search don't show up
+
+- **Watch Parties need Moonbase.** On Jellyfin and Emby that's the Moonbase plugin 3.1.0 or newer, and on Plex it's Moonbase for Plex. Without it, Settings > Playback > Watch Parties says Watch Parties need Moonbase on this server, and on Jellyfin the button opens SyncPlay instead. If it says Watch Parties are turned off on this server, the server admin switched them off.
+- Silo has its own Watch Party and needs no Moonbase, but on LG and Samsung it needs a recent Silo build.
+- **No Calendar button:** the Calendar needs Moonbase 3.1.0 with Seerr set up, or Moonbase for Plex, and **Show Calendar Button** under Appearance > Navigation Bar has to be on.
+- **No Smart Search rows:** a server admin has to turn smart search on in Moonbase, and the search needs two or more words.
 
 ## Seerr buttons don't appear, or requests fail
 
-- Account > Settings Sync > **Moonbase** must be on. If the server doesn't have the plugin, it has to be installed on the Jellyfin or Emby server first. Seerr isn't available on Plex servers.
+- Account > Settings Sync > **Moonbase** must be on. If the server doesn't have the plugin, it has to be installed on the Jellyfin or Emby server first. On Plex, Seerr comes from Moonbase for Plex, and under Integrations > Seerr you pick **Plex Account**. On Silo, the request screens use Silo's own requests, so there's no Seerr to set up.
 - Then sign in under Integrations > **Seerr**. Nothing else is entered on the TV, the Seerr address lives in the plugin's settings on the server.
 - Browsing works but requests fail: recheck the Seerr URL in the plugin's configuration on the server.
+- A request is stuck downloading: the download bar says why, like Stalled, Queued or Download failed. With Moonbase it shows the Radarr or Sonarr reason too, like Import blocked or Not found yet, and admins get **Get a different release**.
 - Behind a reverse proxy, the `/Moonfin/` paths must be forwarded. See the plugin's [Reverse Proxy and Seerr](https://github.com/Moonfin-Client/Plugin/wiki/Reverse-Proxy-and-Seerr) page.
 
 ### A title shows "4K - Deleted" but the 4K file plays fine
@@ -126,7 +139,6 @@ Moonfin shows what Seerr reports, and Seerr tracks HD and 4K as two separate sta
 
 ## The remote does something odd
 
-- A red console pane appeared on the right: you pressed the **Red** button, which opens the debugging overlay. Press Red again to close it.
 - The app closes when you press Back on the home screen: that's how Back works at the top level. General > **Confirm Exit** adds a yes or no first.
 - Fast forward does nothing during Live TV: you can only seek inside what the stream has held so far, never past live, and a channel only rewinds once its stream holds at least a minute. Live TS streams on Samsung can't rewind at all.
 - A strip of channels slides up during Live TV: pressing Up there opens the channel changer. Down or Back closes it.
