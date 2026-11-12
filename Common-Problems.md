@@ -63,8 +63,8 @@ To see what happened: turn on logging (Settings > About > Diagnostics & Logging)
 ## No sound, or no sound on some movies
 
 - **Playing through the TV's own speakers:** TVs can't play DTS or TrueHD. Go to Playback > Audio and set **Passthrough** to **Auto**. If a film is still silent, set **Downmix to Stereo** on for that TV.
-- **A soundbar or AV receiver over HDMI ARC or eARC:** set Passthrough to **Auto**. If the receiver supports more than Auto detects, open **Passthrough Settings** and allow the formats it handles. **Force TrueHD / Atmos Passthrough** exists for sets that misreport what they're connected to.
-- **On LG**, TrueHD passthrough is marked experimental. If a film has no sound with it on, turn that one format off.
+- **A soundbar or AV receiver over HDMI ARC or eARC:** set Passthrough to **Auto**. If the receiver supports more than Auto detects, open **Passthrough Settings** and allow the formats it handles.
+- **On LG**, TrueHD never reaches the receiver from an app, only from a device on one of the TV's HDMI inputs. Moonfin plays another track in the same language when the file has one, or has the server convert the TrueHD track. Atmos still comes through on Dolby Digital Plus (E-AC3) Atmos tracks.
 - **A 2018 to 2020 Samsung is silent on some films:** update Moonfin. Sets older than Tizen 6 play E-AC3 silently when the server copies it into a stream, and current versions ask for AC3 instead.
 - **On Xbox the receiver only ever shows PCM:** that's the default, the console decodes the sound itself. Turn on **Passthrough (Experimental)** under Playback > Audio, and **Allow passthrough** in the console's Settings > General > Volume & audio output.
 - **Sound out of sync:** the player has an audio delay control. Small offsets are normally the TV's picture processing, try the TV's game or PC picture mode.

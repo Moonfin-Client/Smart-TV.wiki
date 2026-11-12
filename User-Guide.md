@@ -107,6 +107,14 @@ Press **Up** during live playback, or the **Channels** button in the player, to 
 
 When your server has Seerr connected through the Moonbase plugin and you've signed in under Integrations > Seerr, titles you don't own open the same details page with a **Request** button (and 4K when offered), a status badge, live download progress, and the streaming services that carry the title in your region. Requesting opens one sheet with Request and Request 4K, the seasons to pick, and how many requests you have left. The Requests view shows your requests as a poster grid you can filter by status, with the type, who asked and when, and a download bar while a title is on its way. Setup steps are on [Seerr Setup](Seerr-Setup).
 
+## The calendar
+
+When your server has Sonarr and Radarr connected through the Moonbase plugin, a **Calendar** button sits next to Seerr in the navigation. It opens in the style picked under Settings > Integrations > **Calendar** > **Calendar style**.
+
+In **Agenda**, the tabs at the top switch between **Upcoming** and **Recently aired**, and the right half of the screen previews whatever you're on, with **Play** when it's on the server, **Go to Series** or **Movie details**, and **Request** for titles you don't have. Press Right to reach those buttons and Left to go back to the list. OK on a row opens it, or plays it if **Selecting an item** is set to **Play when in library**. **Full calendar**, at the right end of the tabs, shows the whole month. Move to a day to see what's on it, and press OK on a day with entries to move into them. Moving onto one of the greyed days from the month before or after switches to that month.
+
+Everything else, like which entries show, **Spoiler safe**, **My shows** and the first day of the week, is under Settings > Integrations > **Calendar**, and it syncs to your other TVs. **Show Calendar Button** is under Settings > Appearance > Navigation Bar. The **See All card** is under Settings > Appearance > Home Screen > Upcoming Calendars, and **Next air date at the end** is under Settings > Playback > Skipping & Autoplay.
+
 ## Retro games
 
 With the Moonbase plugin and a game library on the server, a Games entry appears with box art, and games play right on the TV with save states and battery saves synced through the server. If the plugin is set up with RomM, Settings > Integrations > RomM > **Link Account** shows a code to approve on your phone, and then you play your own RomM games with your saves going to RomM. It needs webOS 5 or Tizen 5 and newer. Setup and supported systems are on the plugin's [Retro Games](https://github.com/Moonfin-Client/Plugin/wiki/Retro-Games) page.
@@ -155,7 +163,7 @@ The list is kept on the TV for each server and user, and it doesn't sync to your
 Open Account > **Kids Mode** and choose a four-digit PIN. You pick a new PIN every time you turn it on, and it's cleared when you turn Kids Mode off. While it's on:
 
 - Settings shrinks to **Exit Kids Mode**, where the PIN brings the full app back. Settings search is hidden too.
-- Libraries, Live TV, Seerr and SyncPlay leave the navigation bar, and the Live TV, Recordings and Seerr screens send you back Home.
+- Libraries, Live TV, Seerr and Watch Parties leave the navigation bar, and the Live TV, Recordings and Seerr screens send you back Home.
 - Home keeps only My Media, Recently Added and one combined Continue Watching and Next Up row.
 - Search leaves out Seerr results.
 - Movie and show pages use the Minimalist style with just the play buttons, **Shuffle** and **Favorite**, and no description or technical details.
@@ -169,11 +177,56 @@ Add servers from the server screen and turn on Appearance > Libraries > **Multi-
 
 ## Watching together
 
-SyncPlay keeps a group in step across devices on the same server. It's on by default under Playback > **SyncPlay**, and **SyncPlay Button** under Appearance > Navigation Bar puts a SyncPlay button in the navigation bar. SyncPlay isn't available on Plex servers. That button opens the SyncPlay dialog, where you create or join a group.
+A watch party plays the same movie or episode for everyone in it, each on their own device, and keeps you all in step. Your server needs the Moonbase plugin, or Moonbase for Plex. On a Jellyfin server without it, the same button opens SyncPlay instead.
 
-- While you're in a group, details pages get a **Watch with group** button that starts the title for everyone in the group.
+Watch Parties are on by default under Settings > Playback > **Watch Parties**, where **Open Watch Parties** opens the Watch Parties screen. **Watch Parties Button** under Appearance > Navigation Bar puts a **Watch Parties** button in the navigation bar that opens it too.
+
+### Starting a party
+
+1. Open the Watch Parties screen and pick **Start a watch party**. Or open a movie or show and pick **Watch with group**, which starts a party with it. A show or season stands for its next episode.
+2. To pick or change what everyone watches, open a title and pick **Watch with group**.
+3. Invite people. The lobby shows the room code, like `K7Q 29M`, and a QR code under **Send the invite**. Scan it with your phone to get the invite link, then send the link from your phone, or just share the code.
+4. When everyone shows **Ready**, pick **Start for everyone**. Playback waits for everyone's player, 10 seconds at most, then counts down 3, 2, 1.
+
+To let the room choose, set **Let everyone vote on movies** to On in the lobby. Add movies with **Search movies**, or with **Watch with group** on a movie's page. Everyone votes, and the host plays the one they want.
+
+### Joining a party
+
+- **From the list.** The Watch Parties screen has a tile for each party on your server that you can watch. Press OK on one to join, and enter the room PIN if it asks. On Jellyfin, SyncPlay groups show in the same list, each labeled **Watch Party** or **SyncPlay**.
+- **From Home.** While parties are running, a **Watch Parties** row leads Home, ending with a **Start a watch party** card.
+- **With a code.** Type it into **Join with a code** and pick **Join**. A whole invite link works there too.
+
+You only see, and can only join, parties for something you're allowed to play.
+
+### During the party
+
+- A note at the top names whoever paused, resumed, skipped, joined or left.
+- The last three chat messages show over the video and fade after a few seconds. **Show chat over the video** under Settings > Playback > Watch Parties turns that off.
+- **Chat**, in the player controls, opens a bar with the people in the party, six reactions (Love, Haha, Wow, Sad, Fire and Popcorn), the quick replies **Haha**, **No way**, **Pause please**, **Brb** and **Again!**, and **Type** for your own message.
+- **Your watch party**, next to it, lists everyone with their status: **In sync**, **Catching up**, **Buffering** or **Not watching**. **Leave** is there too.
+- Only the host can play, pause and skip, unless the host lets everyone. A guest who tries sees "Only the host can control playback."
+
+### Host controls
+
+In the lobby or under **Your watch party** in the player, the host can:
+
+- pick a person, then **Make host** or **Remove**
+- turn on **Everyone can control playback**
+- set a **Room PIN** of 4 to 8 digits for anyone who joins
+- **Leave**, which hands the room to the person who joined earliest, or **End for everyone**
+
+### Party alerts
+
+Turn on **Party alerts** under Settings > Playback > Watch Parties to see a banner when someone on your server starts a party you can watch. It shows while Home is up, never takes focus, goes away after 8 seconds, and the party moves to the front of the Watch Parties row.
+
+### SyncPlay on Jellyfin
+
+On Jellyfin, **Start parties with** under Settings > Playback > Watch Parties picks whether **Start a watch party** makes a **Watch Party** or a **SyncPlay** group. You can join rooms of both kinds either way. SyncPlay isn't available on Emby or Plex.
+
+- While you're in a SyncPlay group, details pages get a **Watch with group** button that starts the title for everyone in the group.
 - When the group is already watching something you aren't, the SyncPlay dialog shows what's playing with a **Watch now** button that takes you straight into it.
-- A TV that drifts out of step catches up by jumping to the group's position. It never changes speed to close the gap. **SyncPlay Extra Offset** in the same screen adds a fixed offset for a TV whose picture lags behind the others.
+
+A TV that drifts out of step catches up by jumping to where the others are. It never changes speed to close the gap. **Extra offset**, on the Watch Parties settings page, adds a fixed offset for a TV whose picture lags behind the others.
 
 ## Controlling the TV from another app
 

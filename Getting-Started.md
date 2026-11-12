@@ -101,7 +101,7 @@ Go back to the server screen (your avatar, or **Select Server**) and choose **Ad
 
 Some features only appear once the server has the pieces they need. Ask whoever runs the server if you want them.
 
-- **The Moonbase server plugin** ([Jellyfin and Emby](https://github.com/Moonfin-Client/Plugin)) adds settings and home layout sync between devices, a sign in PIN that works on every device, Seerr, retro games and RomM account linking, messages from your admin, anime markers, reviews, upcoming air dates from Sonarr, external home rows, and sorting by your personal ratings. It isn't available on Plex servers.
+- **The Moonbase server plugin** ([Jellyfin and Emby](https://github.com/Moonfin-Client/Plugin)) adds settings and home layout sync between devices, a sign in PIN that works on every device, Seerr, retro games and RomM account linking, messages from your admin, anime markers, reviews, upcoming air dates from Sonarr, external home rows, sorting by your personal ratings, and Watch Parties. On Plex, Moonbase for Plex, a companion service that runs next to Plex Media Server, adds Smart Search, the MDBList Watching Now row and Watch Parties, and the rest isn't available.
 - **Seerr** is connected inside the Moonbase plugin. On the TV you only sign in. See [Seerr Setup](Seerr-Setup).
 - **Subtitle downloads** need the OpenSubtitles plugin on the server.
 - **Achievement Badges** need the third-party Achievement Badges plugin on a Jellyfin server. It isn't available on Emby, and Moonbase isn't needed for it. Once it's there, the badges show up under Settings > Integrations > **Achievement Badges**.

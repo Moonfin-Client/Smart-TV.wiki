@@ -7,7 +7,7 @@ Moonfin builds on the foundation of Jellyfin with targeted improvements for the 
 Sign in to more than one server and browse everything as one library.
 
 - **Emby server support**, including sign-in through Emby Connect.
-- **Plex server support.** Sign in with the code at plex.tv/link, a QR code for a phone that's signed in to Plex, or your Plex password. Plex Home users switch in with their PIN, servers come from your Plex account and are found on your network, and Moonfin picks the best address for each one, local first and relay last. Direct play, transcodes, subtitles, trickplay, theme music, and Live TV from the server's tuners and Plex's free channels all work. Plex keeps no trailer links, so trailers come from a YouTube search. SyncPlay, Seerr, the Moonbase plugin features and personal ratings aren't available on Plex servers.
+- **Plex server support.** Sign in with the code at plex.tv/link, a QR code for a phone that's signed in to Plex, or your Plex password. Plex Home users switch in with their PIN, servers come from your Plex account and are found on your network, and Moonfin picks the best address for each one, local first and relay last. Direct play, transcodes, subtitles, trickplay, theme music, and Live TV from the server's tuners and Plex's free channels all work. Plex keeps no trailer links, so trailers come from a YouTube search. SyncPlay, Seerr and personal ratings aren't available on Plex servers. Of the Moonbase plugin features, only Smart Search, the MDBList Watching Now row and Watch Parties work there, through Moonbase for Plex, the companion service that runs next to Plex Media Server.
 - **Multi-Server Libraries** combines content from all connected Jellyfin servers into a single view, with server badges showing where content came from.
 - Browse, search, favorites, and genres aggregate results from every connected server, and progress is tracked correctly per server.
 - **Add Server** asks how you'd like to connect (a server address, Plex or Emby Connect), and shows the server it found with its version before you sign in.
@@ -29,6 +29,18 @@ Moonfin is the first smart TV client with native Seerr support. Setup goes throu
 - A Seerr shortcuts row on the home screen with Discover, Movies, Series, Requests, and Issues tiles.
 - Report issues and follow their comment threads, browse collections, and approve or decline requests as an admin.
 - Optional NSFW content filtering, and Seerr results in global search.
+
+## Calendar
+
+A calendar of what's coming up in Sonarr and Radarr and what aired recently, with what's already in your library marked. Your server admin connects Sonarr and Radarr through the Moonfin server plugin first, see [Calendar](https://github.com/Moonfin-Client/Plugin/wiki/Calendar) on the plugin wiki. It isn't available on Plex servers.
+
+- A **Calendar** button sits next to Seerr in the navigation bar or sidebar.
+- Two styles. **Agenda** splits the screen in half, with the list of days on the left and a preview of the focused entry on the right. **Countdown** leads with a timer to the next thing to air, over rows of what's coming up this week and what's ready to watch.
+- **Full calendar** opens a month grid with the picked day's entries beside it.
+- Tags for series premieres, new seasons and finales, plus **In library**, and **Missing** for anything that aired but isn't on the server.
+- Play what's on the server, open the series or movie, or open the Seerr page of anything you don't have, with an optional **Request** button.
+- Filters for episodes, movies, specials, cinema, digital and physical releases, libraries and unmonitored titles, and **My shows** for the series you favorited or started. **Spoiler safe** hides episode titles and stills for shows you're behind on.
+- The Upcoming rows on the home screen can end with a **See all** card that opens the month, and the end of an episode can say when the next one airs.
 
 ## Navigation
 
@@ -127,9 +139,23 @@ Sorts include date episode added, play count, and album, artist, track number, a
 - **The title logo during playback**, with the season and episode under it for shows.
 - **Remote media keys** for play, pause, fast-forward, rewind, and stop.
 - **Remote control from other Jellyfin apps**, covering play, pause, stop, seek, next, previous, the TV's volume and mute, messages, the d-pad, audio and subtitle tracks, repeat, shuffle, and Play Now, Play Next, and Add to Queue. A phone remote can open Search on the TV and type into it as you go.
-- **SyncPlay** for synchronized watch-together playback. While you're in a group, detail screens show a **Watch with group** button, and the SyncPlay dialog has **Watch now**.
+- **SyncPlay** on Jellyfin, for watching together with people on other Jellyfin apps. While you're in a group, detail screens show a **Watch with group** button, and the SyncPlay dialog has **Watch now**. Moonfin's own way to watch together is [Watch Parties](#watch-parties).
 - **OLED burn-in protection** through a screensaver that starts after a set time in the menus or while playback is paused. Settings > Appearance > Screensaver picks the backdrop (Library Art, Black, Moonfin, Calm, Neon Pulse, or Aurora) and a component on top of it (Moonfin Logo, Clock, Runner, or None), with its movement from Static to Ultra, its size from Thumbnail to Large, and one of nine positions when it's static. Library Art can be limited by content type, libraries, collections, and excluded genres. A live preview shows each change, and the settings sync through Moonbase.
 - **A clock offset setting** from -12 to +12 hours for TVs that report the wrong time.
+
+## Watch Parties
+
+Watch a movie or episode with other people on your server, each on their own device, with everyone kept in step. The rooms are hosted by the Moonbase plugin on Jellyfin and Emby, and by Moonbase for Plex. The server side is on [Watch Parties](https://github.com/Moonfin-Client/Plugin/wiki/Watch-Parties) on the plugin wiki.
+
+- **A Watch Parties screen**, from the **Watch Parties** button in the navigation bar or Settings > Playback > Watch Parties, with **Start a watch party**, **Join with a code** (it takes an invite link too), and a tile for each party you can watch. On Jellyfin, SyncPlay groups show there as well, each labeled.
+- **A Watch Parties row** leads Home while parties are running, ending with a **Start a watch party** card.
+- **A lobby** with the room code, a QR code that gets the invite link onto your phone, everyone shown as Ready or Joining, and a vote on what to watch. The host picks a title with **Watch with group** on its page.
+- **A shared start** that waits for everyone's player, 10 seconds at most, then counts down 3, 2, 1.
+- **In the player**, notes name whoever paused, resumed or skipped, the last three chat messages show over the video for a few seconds, and reactions float up. **Chat** in the player controls has six reactions, quick replies and **Type**, and **Your watch party** lists everyone's status.
+- **Host controls**: **Make host**, **Remove**, **Everyone can control playback**, **Room PIN** and **End for everyone**.
+- **Party alerts**, off by default, show a banner when someone on your server starts a party you can watch. It never takes focus.
+- You only see, and can only join, parties for something you're allowed to play.
+- On Jellyfin, **Start parties with** picks whether you start a watch party or a SyncPlay group. Without the Moonbase plugin, Jellyfin uses SyncPlay alone, and Emby and Plex have no watch parties.
 
 ## Live TV and recordings
 
@@ -185,7 +211,7 @@ Sorts include date episode added, play count, and album, artist, track number, a
 
 Both are under Settings > Account.
 
-- **Kids Mode** strips the app back for a child and locks the way out with a new 4-digit PIN each time you turn it on. Settings shrinks to a single Exit Kids Mode entry. Libraries, Live TV, Seerr, and SyncPlay leave the navigation, and anything that would open Live TV, Recordings, or Seerr goes Home instead. Home keeps the My Media tiles, Recently Added, and one combined Continue Watching and Next Up row, and search leaves Seerr out. Detail screens always use Minimalist with only Play, Shuffle, and Favorite, and no description or technical details. It's off by default, stays on that TV instead of syncing, and your own layout comes back when you exit.
+- **Kids Mode** strips the app back for a child and locks the way out with a new 4-digit PIN each time you turn it on. Settings shrinks to a single Exit Kids Mode entry. Libraries, Live TV, Seerr, and Watch Parties leave the navigation, and anything that would open Live TV, Recordings, or Seerr goes Home instead. Home keeps the My Media tiles, Recently Added, and one combined Continue Watching and Next Up row, and search leaves Seerr out. Detail screens always use Minimalist with only Play, Shuffle, and Favorite, and no description or technical details. It's off by default, stays on that TV instead of syncing, and your own layout comes back when you exit.
 - **Blocked Ratings**, under **Parental Controls**, apply everywhere: home, search, suggestions, favorites, libraries, genres, people, detail screens, and playback, including SyncPlay and the next episode. A blocked title shows a padlock and "This isn't available", and it won't play. Blocking a rating also blocks everything stronger than it, and ratings that can't be ranked are listed under Only blocks itself. Episodes without a rating use the series rating, and unrated titles always pass. Blocked ratings are kept per server and per user, and they don't sync.
 - **A sign-in PIN for each account** under **PIN Code**. With the Moonbase plugin the PIN is kept on the server, so it's the same on every device, and the TV's copy is the fallback when the server can't be reached. **Forgot PIN?** clears it once you sign in again with your password or Quick Connect.
 - **Wrong PINs lock you out for a while.** After five wrong tries at the Kids Mode PIN or the sign-in PIN, each new try waits longer, up to 15 minutes.

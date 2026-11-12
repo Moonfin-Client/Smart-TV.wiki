@@ -83,7 +83,7 @@ Moonfin never asks for a picture bigger than the screen. On a Full HD TV, video 
 
 ## Audio
 
-Moonfin can send DTS, DTS-HD, and Dolby TrueHD untouched (bitstreamed) to a capable receiver, so lossless tracks stay lossless.
+Moonfin can send DTS, DTS-HD, and Dolby TrueHD untouched (bitstreamed) to a capable receiver, so lossless tracks stay lossless. LG TVs can't do this for TrueHD, see the details below.
 
 <details>
 <summary><b>Advanced:</b> passthrough details</summary>
@@ -91,7 +91,7 @@ Moonfin can send DTS, DTS-HD, and Dolby TrueHD untouched (bitstreamed) to a capa
 - Passthrough capability is rechecked live when you switch audio outputs, so plugging in a receiver mid-session is handled.
 - **Experimental TrueHD Attempt** on Samsung, under Settings > Playback > Audio while passthrough is on, offers TrueHD to the receiver. It's meant for eARC receivers only.
 - On Xbox, see the [Xbox](#xbox) section above.
-- **TrueHD with Atmos bitstreams to an ARC or eARC receiver on webOS** rather than being remuxed down to E-AC3. Receiver detection reads the documented settings service and recognizes eARC, and there is a **Force TrueHD and Atmos Passthrough** setting for sets that misreport what they are connected to.
+- **No TrueHD on LG.** webOS only sends TrueHD to a receiver when it comes from a device on one of the TV's HDMI inputs, never from an app, and LG's format lists leave it out entirely. Moonfin plays another track in the same language when the file has one the TV can play, and otherwise the server converts the TrueHD track. Atmos still reaches the receiver from Dolby Digital Plus (E-AC3) Atmos tracks. For TrueHD Atmos, use an external player on one of the TV's HDMI inputs.
 - Passthrough is **experimental on webOS**.
 
 </details>
@@ -147,6 +147,8 @@ Player controls are built for remote navigation rather than adapted from a point
 
 There is deliberately no playback speed control. These TVs hand the playback rate to a native pipeline that can't stretch audio and drops it instead, so every speed other than 1x played silent.
 
-## SyncPlay
+## SyncPlay and Watch Parties
 
 SyncPlay uses NTP-style clock sync against the server plus continuous drift correction, so watch-together sessions stay in step. A TV that falls behind catches up by skipping to the group's position. It never speeds up or slows down to close the gap, because changing the playback rate froze the picture on these TVs.
+
+Watch Parties keep TVs in step the same way, against the room's clock on the Moonbase plugin, and never change the playback rate either. A TV that falls behind seeks to where the room is. A Samsung TV's seek lands on the next keyframe, which can be seconds past the spot, so a Samsung TV that ends up ahead of the room holds back by the gap instead of seeking back. LG TVs seek to the exact spot.
