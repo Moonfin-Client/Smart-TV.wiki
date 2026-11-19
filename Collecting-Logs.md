@@ -134,8 +134,9 @@ Worth knowing before you post one in public:
 
 Server addresses, IP addresses, the host part of every URL, and credentials are
 replaced with `[REDACTED]` before an entry is kept, so they never reach the report.
-Anything named like an API key, access token or authorization header loses its value
-the same way, so an access token can't leak this way.
+Anything named like an API key, token, password, secret, signature or authorization
+header loses its value the same way, so an access token can't leak this way. Email
+addresses are replaced too.
 
 Video and image traffic isn't recorded. The log only sees requests the app makes
 itself, and the platform player and image loading don't go through it.

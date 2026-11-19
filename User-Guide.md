@@ -43,7 +43,7 @@ Under Playback > **Skipping & Autoplay**:
 - **Autoplay Next Episode**, the **Next Up Display** and its countdown style, **Next Up Timeout**, and the **Still Watching Prompt**. The Next Up card shows for the last Next Up Timeout seconds, and the next episode starts when the file ends.
 - **Cinema Mode** plays trailers or pre-rolls before a film, and optionally before episodes. **Cinema Mode Skip Button** shows a Skip button for the first ten seconds of each pre-roll.
 
-The player's own controls include a **Sleep timer**, a **Favorite** button (on Live TV it favorites the channel), chapters as a row of chapter cards, and on a show an **Episodes** button that opens the season that's playing so you can pick another episode. Under Playback > Player, **Show Description on Pause** dims the video and shows the overview while paused, **Trick Play** shows preview thumbnails while seeking, and **Player Zoom Mode** fits the picture or fills the screen with **Zoom to Fill**.
+The player's own controls include a **Sleep timer**, a **Favorite** button (on Live TV it favorites the channel), chapters as a row of chapter cards, and on a show an **Episodes** button that opens the season that's playing so you can pick another episode. Under Playback > Player, **Show Description on Pause** dims the video and shows up to 8 lines of the overview as soon as you pause, **Trick Play** shows preview thumbnails while seeking, and **Player Zoom Mode** fits the picture or fills the screen with **Zoom to Fill**.
 
 ### Rearranging the player and the details page
 
@@ -134,14 +134,15 @@ Everything below is under Settings > **Appearance**, unless it says otherwise.
 | How big everything is | **UI Scaling** |
 | Blur, backdrops and the focus animation (also the knobs that make older TVs faster) | **Browsing Background Blur** and **Focus Expansion Animation**, **Home Screen Backdrop** under Home Screen (Off, Full Screen, Corner or Top), **Details Screen Backdrop** under Details Page, **Library Backdrops** under Libraries, and Settings > General > **Performance**, where **Smooth Scrolling** can be turned off if scrolling stutters |
 | Where the navigation bar sits and what's on it | **Navigation Bar**: Top Bar or Left Sidebar, color and opacity, which buttons show, and whether each library gets its own button |
-| The big banner at the top of Home | Home Screen > **Media Bar**: six styles or off, which libraries, collections and external lists feed it, auto advance, trailer previews and their volume, its own ratings, and **Peek Home Rows** to show the first row along its bottom |
+| The big banner at the top of Home | Home Screen > **Media Bar**: six styles or off, which libraries, collections and external lists feed it, auto advance, trailer previews (off by default) and their volume, its own ratings, and **Peek Home Rows** to show the first row along its bottom |
+| How Home's rows look | Home Screen > Looks > **Row Type**: Carousel (the default), with the focused title's details in a panel under the row, Modern or Classic |
 | Which rows are on Home and in what order | Home Screen > **Rows**, with the rows you have on at the top and the rest grouped by kind below. **Row Options** has the per-row settings, like Continue Watching's **Default Action** |
 | What the focused card does | Home Screen > **Media Preview**: Off, Media Preview for a short clip, or Trailer Preview for the whole trailer |
 | How a movie or show page is laid out | **Details Page**: **Details Screen Style** picks Frost (the default), Modern, Spotlight, Nouveau, Minimalist, Stage, Premiere, Quick Look or Classic. Also background opacity, **Metadata Row** for which details show and in what order, **Sections** to hide parts like Reviews or Streaming services, and the spoiler toggles that hide descriptions and use series artwork instead of episode stills |
 | Which libraries show up at all | Libraries > **Library Visibility** |
 | A screensaver for burn-in, with your own artwork | **Screensaver**: timeout, dimming, what it shows and which libraries it draws from, and **Show During Music and Audiobooks** |
 | Let the TV's own screensaver and sleep take over | Screensaver > **Let TV Sleep After**, on LG and Samsung. It closes Moonfin after 15 minutes to 2 hours without a button press, and stops anything paused first so it keeps its resume point |
-| Labels like 4K or HDR on posters, and progress bars on Home | **Poster Labels** under Display, when a Moonbase admin set some up, and Home Screen > Looks > **Hide Watch Progress** and **Hide Unwatched Count** |
+| Labels like 4K or HDR on posters, and progress bars on Home and in libraries | **Poster Labels** under Display, when a Moonbase admin set some up, and **Hide Watch Progress** and **Hide Unwatched Count**, under Home Screen > Looks for Home and under Libraries for library pages |
 | Theme music on detail pages, seasonal decorations | **Theme Music** under Details Page, and **Seasonal Effects**, where **Focus Follower** turns off the holiday sprite that follows focus on Home |
 
 With the Moonbase plugin these choices sync between your devices.
@@ -179,6 +180,8 @@ Kids Mode is off by default and stays on the TV you turned it on for rather than
 ## More than one server
 
 Add servers from the server screen and turn on Appearance > Libraries > **Multi-Server Libraries** to browse them as one. Content carries a badge for the server it came from, and watch progress is tracked on the right server. Account > **Sort Servers By** orders the list.
+
+With Multi-Server Libraries on, **Merge Libraries by Type** on the same screen shows every server's movie libraries as one Movies library and their show libraries as one TV Shows library. A title on several servers is listed once with a badge for how many have it, and opening it asks which server's copy to use.
 
 ## Silo servers
 

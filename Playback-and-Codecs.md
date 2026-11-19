@@ -35,7 +35,8 @@ Samsung and LG sets decode H.264, HEVC, HDR10, HLG, and Dolby Vision in hardware
 On Xbox the picture does not go through the browser engine at all. The app's interface is a see-through WebView, and the video plays underneath it in the console's own player, fed by FFmpeg, with the app's controls and subtitles drawn on top. That is what makes HEVC, 4K and HDR possible on the Series consoles, whose browser engine refuses HEVC outright.
 
 - **Video:** H.264 and HEVC, 8 and 10 bit, decode in hardware on every console from the One S up, with 4K on the One X and the Series consoles. MPEG-2, MPEG-4 and VC-1 play as they are. VP9 and AV1 are transcoded.
-- **HDR:** HDR10 files play as HDR10 and the console switches the display to HDR10 for them and back after. Dolby Vision files with an HDR10 base layer (profiles 7 and 8.1) play as HDR10. Profile 5, which most web-dls use, has no base layer and is transcoded, as is HLG.
+- **HDR:** HDR10 files play as HDR10 and the console switches the display to HDR10 for them and back after. HLG is transcoded.
+- **Dolby Vision:** when the console and the TV both support it, Dolby Vision profiles 5, 7, 8.1, 8.2 and 8.4 direct play in Dolby Vision, and passthrough still works with it. **Dolby Vision** under Settings > Playback > Quality & Decoding (on by default, and only offered where it works) turns it off. With it off, or without Dolby Vision on the console or TV, files with an HDR10 base layer (profiles 7 and 8.1) play as HDR10, and profile 5, which most web-dls use, has no base layer and is transcoded.
 - **Audio:** AAC, MP3, FLAC, PCM, AC3, E-AC3, DTS, DTS-HD, TrueHD, Opus and Vorbis are all decoded by the player, so no sound format forces a transcode, and the console sends the decoded sound on as PCM.
 - **Passthrough (Experimental)**, under Settings > Playback > Audio, sends TrueHD, DTS and Dolby Digital tracks to the receiver as they are, by opening the file with the system's own reader instead of FFmpeg. It needs **Allow passthrough** on in the console's Settings > General > Volume & audio output, and takes effect on the next video. If the system reader can't open a file, FFmpeg takes over. 7.1 transcodes come in fMP4 segments, since MPEG-TS can't carry 7.1 AAC, and Playback Information shows what's sent to the console.
 - **Containers:** MP4, MKV, MOV, WebM and MPEG-TS direct play, Emby's MPEG-TS live channels included. Transcodes come as HLS through the system's own adaptive player, and keep the HEVC video when only the audio needs converting.
@@ -113,6 +114,7 @@ Moonfin can send DTS, DTS-HD, and Dolby TrueHD untouched (bitstreamed) to a capa
 - Audio and subtitle tracks can be chosen before playback starts, and both picks are remembered for that title and for the rest of a series.
 - **Dual subtitles.** With **Secondary Subtitles** on under Settings > Playback > Subtitles, a second SRT or WebVTT track stacks above the first, with its own size, offset and color.
 - **Prefer text subtitles** and **Prefer external subtitles** rank SRT and VTT above picture subtitles, and files next to the video above embedded tracks. A forced track never outranks a full one.
+- **Japanese text subtitles** are drawn in a bundled Noto Sans JP, so kanji keep their Japanese forms on LG TVs, whose own fallback font is a Chinese one.
 
 <details>
 <summary><b>Advanced:</b> subtitle details</summary>

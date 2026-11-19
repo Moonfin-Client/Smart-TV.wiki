@@ -49,7 +49,7 @@ This is LG's official way to put your own apps on the TV, made painless by a fre
 5. **On your computer**, download [Dev Manager Desktop](https://github.com/webosbrew/dev-manager-desktop/releases) (Windows, Mac and Linux). Open it, click **Add Device**, type the TV's IP address and the passphrase, and let it fetch the key.
 6. Select the TV, open the **Apps** tab, click **Install** and choose the `Moonfin_webOS_v<version>.ipk` you downloaded. Moonfin appears on the TV's home bar a few seconds later.
 
-**The 50 hour rule.** Developer Mode runs on a timer. When it runs out the TV turns Developer Mode off and removes the apps you installed with it. Open the Developer Mode app now and then and press **Extend**, or renew it from Dev Manager Desktop. The Homebrew Channel route doesn't have this problem, which is why rooted TVs prefer it.
+**Developer Mode runs on a timer.** The Developer Mode app shows what's left under **Remain Session**. When it runs out, the TV turns Developer Mode off and removes the apps you installed with it, and an expired session can't be extended. Moonfin renews the session every time you open it while the TV is online (Settings > Account > **Keep Developer Mode Active**, on by default), so it stays as long as you open Moonfin before the timer runs out. If the TV will sit unused longer than that, press **Extend** in the Developer Mode app or renew it from Dev Manager Desktop. The Homebrew Channel route doesn't have this problem, which is why rooted TVs prefer it.
 
 ### Command line: the webOS CLI
 
@@ -167,11 +167,12 @@ Open Moonfin and follow [Getting Started](Getting-Started). If your server alrea
 
 ## Updating
 
-- Moonfin checks GitHub once a day and shows **A new version is available** when there is one. You can turn that notice off under Settings > About > **Update Notifications**.
-- The TV app can't update itself. Download the new file and install it exactly the way you did the first time. Your servers, sign-ins and settings are kept.
-- **Homebrew Channel** installs update from inside the Homebrew Channel.
+- Moonfin checks GitHub once a day and shows the new version when there is one. You can turn that notice off under Settings > About > **Update Notifications**, and Settings > About > **Check for Updates** looks right away.
+- **Samsung and LG** update from inside Moonfin. The new version panel offers **Download Update**, shows the progress, then changes to **Restart to Update**. Moonfin closes and opens again on the new version, with your servers, sign-ins and settings kept. Every update is signed, and the TV checks it before using it.
+- To stay on the version you have, close the panel. It won't ask again about that version, and **Check for Updates** brings it back if you change your mind. To go back to an older version, install that version's file from the Releases page the way you did the first time.
+- Some releases change parts of the app that an in-app update can't replace. For those the panel only offers the release notes, and you install the new file the way you did the first time. The same goes for moving to the first version with in-app updates, and for Samsung TVs from 2016 (the Legacy file).
+- **Homebrew Channel** installs can also update from inside the Homebrew Channel.
 - On a Fire TV stick, an Appstore install updates through the Appstore. A sideloaded one updates with the same `vega device install-app` command, which installs the new version over the old one and keeps your sign-ins.
-- On LG with Developer Mode, updating is also a good moment to press **Extend**.
 
 ## Notes
 

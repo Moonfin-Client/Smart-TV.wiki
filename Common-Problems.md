@@ -37,7 +37,7 @@ Moonfin only shows this screen when it really can't reach your server. The TV sa
 
 **LG**
 
-- The app disappeared after a couple of days: Developer Mode's timer ran out and the TV removed the apps installed with it. Turn Developer Mode on again, install Moonfin again, and press **Extend** in the Developer Mode app now and then. The Homebrew Channel route doesn't expire.
+- The app disappeared: Developer Mode's timer ran out and the TV removed the apps installed with it. Moonfin renews the timer each time you open it (Settings > Account > **Keep Developer Mode Active**), so this happens when the TV sat unused or offline for longer than the timer. Turn Developer Mode on again and install Moonfin again. If the TV will go unused for a long time, press **Extend** in the Developer Mode app first. The Homebrew Channel route doesn't expire.
 - Dev Manager Desktop or `ares-setup-device` can't connect: Key Server must be on in the Developer Mode app, and the passphrase changes each time the TV restarts. Re-enter it.
 
 Full steps for both are on [Installation and Sideloading](Installation-and-Sideloading).
@@ -69,6 +69,7 @@ To see what happened: turn on logging (Settings > About > Diagnostics & Logging)
 - **An LG on webOS 23 or newer is silent on DTS films:** update Moonfin. DTS is now only offered when the TV says it can play it, so the server converts it for sets that can't.
 - **A 2018 to 2020 Samsung is silent on some films:** update Moonfin. Sets older than Tizen 6 play E-AC3 silently when the server copies it into a stream, and current versions ask for AC3 instead.
 - **On Xbox the receiver only ever shows PCM:** that's the default, the console decodes the sound itself. Turn on **Passthrough (Experimental)** under Playback > Audio, and **Allow passthrough** in the console's Settings > General > Volume & audio output.
+- Typing silent, silence or no sound into the Settings search finds **Passthrough**.
 - **Sound out of sync:** the player has an audio delay control. Small offsets are normally the TV's picture processing, try the TV's game or PC picture mode.
 
 ## Subtitles missing, wrong, or ugly
@@ -114,7 +115,7 @@ Older and cheaper sets don't have much power. In Settings:
 - Settings only shows **Exit Kids Mode**: Kids Mode is on, and it keeps only My Media, Recently Added and one Continue Watching and Next Up row on Home. Exit it with its PIN.
 - Some titles are missing everywhere, not just on Home: check Account > **Parental Controls**. Blocking a rating also hides everything rated stronger.
 - A library can be hidden under Appearance > Libraries > **Library Visibility**.
-- Rows from Seerr, IMDb, TMDB and calendars need the Moonbase plugin enabled under Account > Settings Sync > **Moonbase**, and on Plex they need Moonbase for Plex. These rows have no switches of their own, and they're listed under Rows only while Moonbase can fill them.
+- Rows from Seerr, IMDb, TMDB, MDBList, JustWatch and calendars need the Moonbase plugin enabled under Account > Settings Sync > **Moonbase**, and on Plex they need Moonbase for Plex. These rows have no switches of their own, and they're listed under Rows only while Moonbase can fill them. The JustWatch rows, the newer TMDB and Streaming Services rows other than Trending All (Daily), and game library rows need Moonbase 3.1.1.
 - **The Upcoming Movies and Upcoming Series rows are gone since 3.1.0:** they now need Moonbase 3.1.0 on the server, like the Calendar. They come back once the server plugin is updated.
 - If a whole server's rows are gone, go to the server screen and check it's still connected.
 
@@ -146,7 +147,7 @@ Moonfin shows what Seerr reports, and Seerr tracks HD and 4K as two separate sta
 
 ## The app says a new version is available
 
-Moonfin checks GitHub once a day. It can't update itself. Download the new file and install it the same way as the first time. See [Updating](Installation-and-Sideloading#updating). The notice can be turned off under Settings > About > **Update Notifications**.
+Moonfin checks GitHub once a day. On Samsung and LG, choose **Download Update** and then **Restart to Update**. If the panel only offers the release notes, that release needs the new file installed the same way as the first time. **Download Failed, Try Again** means the TV couldn't reach GitHub or the download didn't check out, so try again once the TV is online. Fire TV and Xbox update through their stores or by installing the new file. See [Updating](Installation-and-Sideloading#updating). The notice can be turned off under Settings > About > **Update Notifications**.
 
 ## Still stuck
 

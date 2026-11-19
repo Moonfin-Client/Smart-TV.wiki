@@ -207,6 +207,17 @@ Missing `.pwd` files referenced by `profiles.xml` do not break signing.
 
 </details>
 
+<details>
+<summary><b>Advanced:</b> in-app updates</summary>
+
+Samsung and LG builds get the in-app update loader when two variables are set: `MOONFIN_OTA_URL`, where the release files are downloaded from (the release tag goes after it), and `MOONFIN_OTA_PUBLIC_KEY`, the PEM file the TV checks updates against. With `MOONFIN_OTA_SIGNING_KEY` set to the matching private key, the build also writes `moonfin-ota-tizen.json` and `.bin`, or the webOS pair, to the project root. Without the variables, or without the public key file, a build comes out without the loader. The Legacy Samsung build never gets it, since Tizen 2.4 can't check the signature.
+
+The release workflow sets the URL to the repository's release downloads and the public key to `scripts/ota/public.pem`, and on tagged builds it signs with the `MOONFIN_OTA_SIGNING_KEY` secret and attaches the update files to the draft release. TVs only see an update once the release is published.
+
+An update replaces the app's code only. A TV takes it only when everything else in its package, such as permissions, services, fonts and images, is the same as in the release that made it. Anything else needs the new file installed. `node --test scripts/ota/index.test.js` tests the build side.
+
+</details>
+
 ## Troubleshooting
 
 **`ClassNotFoundException: org.tizen.ncli.ide.shell.Main`, or a path containing `\\..\..\..\sdk.info`**

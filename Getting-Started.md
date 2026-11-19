@@ -60,7 +60,7 @@ Right after the first sign-in Moonfin asks how you want it to look. Every choice
 |---|---|
 | Where should navigation go? | Top Bar or Left Sidebar |
 | How should the top of your Home screen look? | The media bar style: Moonfin, MakD, Bookshelf, Gallery, Banner, Aya, or Off |
-| How should your rows look? | Classic (compact, more rows on screen) or Modern (larger cards with titles underneath) |
+| How should your rows look? | Carousel (the default, larger cards over a panel with the focused title's details), Classic (compact, more rows on screen) or Modern (larger cards with titles underneath) |
 | How should a movie or show look when you open it? | Frost (the default, the title in a glass window over its blurred art), Classic (everything centered in one stack), Modern (cinematic, with tabs for cast and extras), Spotlight (artwork first, with cards that open what they name), Nouveau (every section stacked down one page), Minimalist (artwork, one play button and the episodes), Stage (the poster up front with the details beside it), Premiere (the title centered over a full screen backdrop) or Quick Look (a drawer over the screen you were on, with the full page a press away) |
 | Pick a look | A color theme: Moonfin, Neon Pulse, Glass or 8-bit Hero |
 
