@@ -1,6 +1,6 @@
 # Moonfin for Smart TVs Wiki
 
-Moonfin is a premium Jellyfin, Emby, Plex and Silo client for Samsung (Tizen) and LG (webOS) TVs, Fire TV sticks on Vega OS and Xbox consoles. One shared React codebase powers every platform, with Enact's Spotlight for remote navigation and a native video pipeline tuned for each.
+Moonfin is a premium Jellyfin, Emby, Plex and Silo client for Samsung (Tizen) and LG (webOS) TVs, Fire TV sticks on Vega OS and Xbox consoles. One shared codebase powers every platform, with a native video pipeline tuned for each. It's built with SolidTV, SolidJS on a fork of the LightningJS renderer, and draws every screen into one WebGL canvas with the video playing underneath.
 
 New here? Start with **Installation and Sideloading**, then **Getting Started**. The [README](https://github.com/Moonfin-Client/Smart-TV#readme) has the quick overview.
 
@@ -20,7 +20,7 @@ New here? Start with **Installation and Sideloading**, then **Getting Started**.
 
 ## For developers
 
-- **[Building from Source](Building-from-Source)** from a clean computer to a package on your TV, the three Tizen variants, dev servers, and signing.
+- **[Building from Source](Building-from-Source)** from a clean computer to a package on your TV, the two Tizen variants, the dev server, and signing.
 - **[Development](Development)** project structure, platform abstraction, and developer notes.
 
 ## Getting help

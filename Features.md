@@ -263,7 +263,7 @@ Both are under Settings > Account.
 
 ## UI and theming
 
-- **Built with React**, with Enact's Spotlight driving remote and D-pad navigation.
+- **Built with SolidTV**, SolidJS on a fork of the LightningJS renderer, drawing every screen into one WebGL canvas with focus handling made for remote and D-pad navigation. UI text is Roboto, as on Moonfin-Core, with the theme's own faces where a theme sets them.
 - **Settings laid out like Moonfin-Core's**, under Account, General, Appearance, Playback, Storage, Integrations and About, so a setting sits in the same place on every client. Settings opens full screen with the categories in a pill across the top, and a live preview beside it shows the screen the focused setting changes: Home, the details page, the player, search, the calendar or a library. Press Right to switch scenes, and picker choices show in the preview before they're saved. **Settings Sync** under Account picks which Moonbase profile this TV syncs with.
 - **A setup wizard on first run** covering navigation position, media bar style, home rows style, and detail screen style, each with a live preview built from your own library artwork, and ending with a theme pick and your audio and subtitle languages. When the server doesn't have Moonbase, that last step explains what it adds, and Jellyfin admins can install it and restart the server right there. It skips anything already decided, is fully skippable, and can be replayed from Settings.
 - **Themes**: four built-in looks (Moonfin, Neon Pulse, Glass, and 8-bit Hero), a Theme Store for community themes, a custom theme menu, and per-device persistence. Glass is a dark frosted look, and its blur only applies while Glass is selected.
@@ -294,7 +294,7 @@ Both are under Settings > Account.
 
 ## Updates
 
-- **In-app updates on Samsung and LG.** When a new version is out, the panel offers **Download Update**, shows the progress, then **Restart to Update**, and Moonfin opens again on the new version with everything kept. Updates are signed and checked on the TV before they're used. Close the panel to stay on your version, and Settings > About > **Check for Updates** brings it back.
+- **In-app updates on Samsung and LG.** When a new version is out, the panel offers **Download Update**, shows the progress, then **Restart to Update**, and Moonfin opens again on the new version with everything kept. Updates bring new translations with them, and they're signed and checked on the TV before they're used. Close the panel to stay on your version, and Settings > About > **Check for Updates** brings it back.
 - **Keep Developer Mode Active** under Settings > Account (LG, on by default) renews the TV's Developer Mode session every time Moonfin opens, so the TV doesn't remove the app when the timer runs out.
 
 ## Performance

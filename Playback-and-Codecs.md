@@ -141,12 +141,12 @@ Silo plans each stream itself. LG and Samsung TVs report their panel's HDR to Si
 
 | Platform | Supported versions |
 |---|---|
-| Samsung (Tizen) | 2016 models (Tizen 2.4) through the latest |
+| Samsung (Tizen) | 2017 models (Tizen 3.0) through the latest |
 | LG (webOS) | 2016 models (webOS 3.0) and newer |
 | Fire TV (Vega OS) | Fire TV sticks on Vega OS, the Fire TV Stick 4K Select and newer |
 | Xbox | Xbox One, One S, One X, Series S and Series X |
 
-Tizen 2.4 sets use the **Legacy** build, which has no Smart Hub Preview. See [Installation and Sideloading](Installation-and-Sideloading) for which file to pick.
+Each Samsung and LG package carries two builds of the app, a modern one for Tizen 7 or webOS 23 and newer, and an ES5 one for older sets, and the TV runs the one its browser engine suits. See [Installation and Sideloading](Installation-and-Sideloading) for which file to pick.
 
 <details>
 <summary><b>Advanced:</b> old webOS TVs and modern certificates</summary>

@@ -8,7 +8,7 @@ Once it's installed, [Getting Started](Getting-Started) walks you through connec
 
 | Brand | Works on | Where to check |
 |---|---|---|
-| **Samsung** (Tizen) | 2016 models and newer | Settings > Support > About This TV. The model year is the letter in the model code, and the Tizen version is shown in the Software Version line on newer sets |
+| **Samsung** (Tizen) | 2017 models and newer, Tizen 3.0 and up | Settings > Support > About This TV. The model year is the letter in the model code, and the Tizen version is shown in the Software Version line on newer sets |
 | **LG** (webOS) | 2016 models and newer, webOS 3.0 and up | Settings > General > About This TV (or Support > TV Information). Look for the webOS version |
 | **Fire TV** (Vega OS) | Fire TV sticks that run Vega OS: the Fire TV Stick 4K Select, the Fire TV Stick HD (2026) and the Fire TV Stick 4K (3rd generation) | Settings > My Fire TV > About. A Vega stick shows a Vega OS version there. Older sticks and Fire TV cubes run Fire OS and get the Moonfin Android TV app from the same Amazon Appstore listing instead |
 | **Xbox** | Xbox One, One S, One X, Series S and Series X | Any current console. 4K and HDR need a One S or newer and a 4K set |
@@ -23,12 +23,11 @@ All files are on the [Releases page](https://github.com/Moonfin-Client/Smart-TV/
 |---|---|
 | Samsung, 2017 or newer | `Moonfin_Tizen_Regular_v<version>.wgt` |
 | Samsung, 2017 or newer, if the Regular icon looks stretched or letterboxed on your home bar | `Moonfin_Tizen_Oblong_v<version>.wgt` |
-| Samsung from 2016 (Tizen 2.4) | `Moonfin_Tizen_Legacy_v<version>.wgt` |
 | LG, any supported model | `Moonfin_webOS_v<version>.ipk` |
 | Fire TV stick on Vega OS | `Moonfin_Vega_v<version>.vpkg` |
 | Xbox | `Moonfin_Xbox_v<version>.zip`, the package with the dependencies a console needs. Most people get it from the [Microsoft Store](https://apps.microsoft.com/detail/9plb327dd51d) instead |
 
-Regular and Oblong are the same app with a different launcher icon shape. Start with Regular. Legacy is only for the 2016 sets and leaves out Smart Hub Preview.
+Regular and Oblong are the same app with a different launcher icon shape. Start with Regular. Every Samsung and LG file works on every supported model of its brand: it carries one build of the app for newer TVs and one for older ones, and the TV runs the one that suits it.
 
 ## LG (webOS)
 
@@ -170,7 +169,7 @@ Open Moonfin and follow [Getting Started](Getting-Started). If your server alrea
 - Moonfin checks GitHub once a day and shows the new version when there is one. You can turn that notice off under Settings > About > **Update Notifications**, and Settings > About > **Check for Updates** looks right away.
 - **Samsung and LG** update from inside Moonfin. The new version panel offers **Download Update**, shows the progress, then changes to **Restart to Update**. Moonfin closes and opens again on the new version, with your servers, sign-ins and settings kept. Every update is signed, and the TV checks it before using it.
 - To stay on the version you have, close the panel. It won't ask again about that version, and **Check for Updates** brings it back if you change your mind. To go back to an older version, install that version's file from the Releases page the way you did the first time.
-- Some releases change parts of the app that an in-app update can't replace. For those the panel only offers the release notes, and you install the new file the way you did the first time. The same goes for moving to the first version with in-app updates, and for Samsung TVs from 2016 (the Legacy file).
+- An in-app update brings the new version's code, translations, images, fonts and engines. A few releases change parts of the app that an in-app update can't replace, like its permissions, its background service or its startup page. For those the panel only offers the release notes, and you install the new file the way you did the first time. The same goes for moving to the first version with in-app updates, and for moving from a Moonfin version made before the app was rebuilt on SolidTV. That one install goes on over the old app and keeps your servers, sign-ins and settings.
 - **Homebrew Channel** installs can also update from inside the Homebrew Channel.
 - On a Fire TV stick, an Appstore install updates through the Appstore. A sideloaded one updates with the same `vega device install-app` command, which installs the new version over the old one and keeps your sign-ins.
 
