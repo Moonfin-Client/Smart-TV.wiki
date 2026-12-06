@@ -277,7 +277,7 @@ Both are under Settings > Account.
 - **Loading animations** under Settings > Appearance > Loading Animation, with a live preview. Pick the image (Moonfin Logo, Spinner, Runner, Moon Phases, Moonfin Phases, Neonfin Phases, or None), its size, one of nine positions or Bouncing, its speed, and whether it shows text. The settings sync through Moonbase.
 - **Skeleton placeholders** on Home, libraries, music, and the detail screen, so a screen shows its shape while it loads.
 - **Messages from your server admin** through the Moonbase plugin. Turn on **Show Messages Button** under Settings > Appearance > Navigation Bar (off by default) for a Messages list with an unread count, Mark all as read, and links shown as a QR code. Popup messages open by themselves, but never during playback, and messages you've received stay readable offline. It needs a Moonbase version that supports messages.
-- **A diagnostics log viewer** that can send reports to the server, on Emby too when the Moonbase plugin has client log upload turned on.
+- **A diagnostics log viewer** that can send reports to Moonbase on your server, on every server type, when Moonbase has client log upload turned on.
 
 ## Privacy
 

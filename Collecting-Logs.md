@@ -10,7 +10,7 @@ nothing while it's off.
 2. Turn on **Diagnostic Logging**.
 3. Make the problem happen again.
 4. Open **View Logs** and press **Send Report**.
-5. Download the report from your server's dashboard under **Logs** and attach it to your issue.
+5. Get the report Moonbase wrote, from your server's dashboard under **Logs** on Jellyfin and Emby, and attach it to your issue.
 
 The rest of this page explains each step in detail.
 
@@ -26,8 +26,8 @@ There are two switches there and they do different things:
 
 - **Diagnostic Logging** records a trace on the TV that you can read and send yourself.
   This is the one you want for reporting a problem.
-- **Server Logging** pushes errors to your server as they happen, without you
-  sending anything. You can leave it off unless someone asks for it.
+- **Server Logging** pushes errors to Moonbase on your server as they happen,
+  without you sending anything. You can leave it off unless someone asks for it.
 
 Nothing is recorded retroactively, so turn **Diagnostic Logging** on first and then
 reproduce the problem.
@@ -52,36 +52,26 @@ or `Audio:`.
 ## Send a report
 
 From the **View Logs** screen, press **Send Report**. The app uploads the whole buffer
-to your server as a single text document and you will see "Report sent to the
-server" next to the button.
+to Moonbase on your server as a single text document and you will see "Report sent to
+the server" next to the button.
 
-On Jellyfin, the document is named after the platform:
-
-- `moonfin-tizen-log` on Samsung
-- `moonfin-webos-log` on LG
-
-Emby has no place of its own to take a report, so on Emby it goes through the Moonfin
-plugin. That needs the plugin installed with **Enable client log upload** turned on in
-its Diagnostics settings, which is the default. Without it the **Send Report** button
-is grayed out and the screen says "This Emby server needs the Moonfin plugin, with
-client log upload turned on." The plugin takes up to 10 reports an hour from each
+That's the same on every server type. On Jellyfin and Emby it goes to the Moonbase
+plugin, on Plex to Moonbase for Plex next to the Plex server, and on Silo to the
+Moonbase plugin installed in Silo. Moonbase needs client log upload turned on, which
+is the default. Without it the **Send Report** button is grayed out and the screen
+says what's missing. On Emby the plugin takes up to 10 reports an hour from each
 user, up to 1 MB each.
-
-Plex and Silo have nowhere to take a report either, so there it goes to Moonbase:
-Moonbase for Plex next to the Plex server, or the Moonbase plugin installed in Silo,
-which writes it into its own log. That needs client log upload turned on in Moonbase.
-Without it the **Send Report** button is grayed out and the screen says "This server
-needs Moonbase, with client log upload turned on."
 
 Sending doesn't clear the buffer, so pressing it twice uploads a second document that
 still contains everything from the first. If you send more than once, take the newest
 document by timestamp.
 
 If you get **"The server is not accepting client logs. Enable them in the server
-dashboard."**, your Jellyfin server is refusing the upload. Turn client logging on in
-the Jellyfin dashboard and try again.
+dashboard."**, client log upload is turned off. Turn it on and try again.
 
 ## Retrieving the report from the server
+
+On Jellyfin and Emby, Moonbase writes the report into the server's log:
 
 1. Open your server's **Web UI**.
 2. Go to the **Dashboard** and open **Logs**.
