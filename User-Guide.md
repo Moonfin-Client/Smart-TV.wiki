@@ -9,11 +9,11 @@ Every setting mentioned here can also be found by typing its name into the searc
 | Button | What happens |
 |---|---|
 | Left / Right | Seek back or forward by the **Seek Step** (10 seconds by default) and show the controls. Keep pressing to jump further before it applies. Hold it and the jumps grow to 30, 60 and then 180 seconds |
-| Up / Down | Show the controls and move between the rows of buttons. Up from the progress bar reaches a Skip prompt. During Live TV, Up opens the channel changer |
+| Up / Down | Show the controls and move between the rows of buttons. Up from the progress bar reaches a Skip prompt. With **Quick Subtitle Toggle** on, Up switches subtitles on and off while the controls are hidden. During Live TV, Up opens the channel changer |
 | OK | Play or pause when the controls are hidden, and on the progress bar too. When a Skip Intro, Skip Credits or Next Episode prompt is on screen, OK takes it |
 | Play / Pause | Play or pause |
 | Rewind / Fast forward | Jump back by **Skip Back Length** (10 seconds) or forward by **Skip Forward Length** (30 seconds) |
-| Channel Up / Down | Jump to the next or previous chapter, and on to the next or previous episode at either end. In music they skip tracks, and during Live TV they change channels |
+| Channel Up / Down | Go to the next or previous episode. On a movie they jump between chapters, in music they skip tracks, and during Live TV they change channels |
 | Stop | Leave the player |
 | Back | Close whatever is open first (a Skip prompt, a menu, the controls), then leave the player |
 
@@ -30,8 +30,11 @@ There is deliberately **no playback speed control**. These TVs hand the playback
 - On a movie or episode page, pick the **audio** and **subtitle** track before pressing Play. Moonfin remembers the choice for that title, and for the rest of a series on an episode, and matches it by what the track is rather than its position, so it survives a reorder.
 - Inside the player, the controls have Audio and Subtitles buttons for switching mid-film. A **Fetching subtitles** note shows while a subtitle you picked is still loading.
 - Subtitles out of step with the speech? The Subtitles button has **Offset**, which moves them earlier or later a tenth of a second at a time in a small strip at the top of the screen. For text and ASS subtitles it also shows the lines around the current moment on a 10 second ruler, so you can watch them slide into place as you adjust.
+- On a Silo server, **Sync to audio** in the Subtitles menu has the server listen to the audio and line the subtitles up for you. It can take a few minutes on a long video.
+- Missed a line? Turn on **Subtitles on Short Rewind** under Playback > Subtitles, and going back 30 seconds or less shows subtitles until playback catches up.
+- **Quick Subtitle Toggle**, on the same screen, lets Up or the remote's Subtitles button switch subtitles on and off while the controls are hidden.
 - **Two subtitles at once:** turn on **Secondary Subtitles** under Playback > Subtitles, and the Subtitles button asks whether you're picking the primary or the secondary track. A second SRT or WebVTT track stacks above the first, with its own size, offset and color. **Preferred Secondary Subtitle Language** puts a language first in that list.
-- Defaults live under Playback > **Audio** (default and fallback audio language, prefer audio description) and Playback > **Subtitles** (when subtitles load automatically, default and fallback language, prefer SDH, prefer text or external subtitles).
+- Defaults live under Playback > **Audio** (default and fallback audio language, prefer audio description) and Playback > **Subtitles** (when subtitles load automatically, default and fallback language, prefer SDH, prefer text or external subtitles). **Original Language** as the default audio language plays each title in the language it was made in.
 - Size, position, colors, background, text stroke, bold text, a text shadow and the font are under Playback > Subtitles > **Subtitle Customization**, and the player's Subtitle Appearance has the same controls. **Font** offers 10 Google Fonts, downloaded the first time you pick one. **Separate HDR Style** holds a different style for HDR films, because white text reads far brighter in HDR.
 - No good subtitle? The Subtitles button can search for one when the server has the OpenSubtitles plugin. **Subtitle Download Languages** under Playback > Subtitles searches up to five languages at once.
 
@@ -43,7 +46,7 @@ Under Playback > **Skipping & Autoplay**:
 - **Autoplay Next Episode**, the **Next Up Display** and its countdown style, **Next Up Timeout**, and the **Still Watching Prompt**. The Next Up card shows for the last Next Up Timeout seconds, and the next episode starts when the file ends.
 - **Cinema Mode** plays trailers or pre-rolls before a film, and optionally before episodes. **Cinema Mode Skip Button** shows a Skip button for the first ten seconds of each pre-roll.
 
-The player's own controls include a **Sleep timer**, a **Favorite** button (on Live TV it favorites the channel), chapters as a row of chapter cards, and on a show an **Episodes** button that opens the season that's playing so you can pick another episode. Under Playback > Player, **Show Description on Pause** dims the video and shows up to 8 lines of the overview as soon as you pause, **Trick Play** shows preview thumbnails while seeking, and **Player Zoom Mode** fits the picture or fills the screen with **Zoom to Fill**.
+The player's own controls include a **Sleep timer**, a **Favorite** button (on Live TV it favorites the channel), chapters as a row of chapter cards, and on a show an **Episodes** button that opens the season that's playing so you can pick another episode. Playing from a playlist adds a **Playback queue** button that shows what's coming up. **Playback Information** has **Show Playback Stats**, a small panel over the video with the buffer and bitrate, plus network activity on some converted streams (not on Samsung). Under Playback > Player, **Show Description on Pause** dims the video and shows up to 8 lines of the overview as soon as you pause, **Trick Play** shows preview thumbnails while seeking, and **Player Zoom Mode** fits the picture or fills the screen with **Zoom to Fill**.
 
 ### Rearranging the player and the details page
 
@@ -65,16 +68,16 @@ The keyboard that opens for text fields comes in four styles under Settings > Ge
 
 Hold OK on a movie, show, season, episode, song, album or collection card for a menu of things you can do without opening it:
 
-- **Play** or **Resume**, and **Mark as Watched** or **Mark as Unwatched**.
+- **Play** or **Resume**, **Restart** on something you've started, and **Mark as Watched** or **Mark as Unwatched**.
 - **Hide from Continue Watching** on something you've started, and **Hide from Next Up** on an episode.
 - **Add to Favorites** or **Remove from Favorites**, **Add to Collection** (when your account can manage collections) and **Add to Playlist**, with **Remove from Collection** and **Remove from Playlist** under them whenever the item is in one.
-- **Go to Series** on an episode.
+- **Go to Season** and **Go to Series** on an episode.
 - Admins on a Jellyfin server also get **Refresh Metadata**, **Identify** and **Change Artwork**, and so do Silo admins on movies, shows, seasons and episodes.
 
 ## Finding things
 
 - **Search** groups results into tabs by type, offers your last ten searches as chips, and includes Seerr results and games when those are set up. When the server admin turns on smart search in Moonbase, two or more words describing what you want put **Smart Search** rows first, with a second row for titles you don't have through Seerr.
-- **Genres** browses everything by genre in one place. **Shuffle** opens something random, filtered to movies, shows or both. Both buttons can be shown or hidden under Appearance > Navigation Bar, where **Show Libraries Individually** also gives each library its own button.
+- **Genres** browses everything by genre in one place. **Surprise Me** asks a few quick questions, like movie or show, how much time you have and which genre, and picks something for you. Leave a question open if you don't mind, and **Not this one** moves on to another pick. Both buttons can be shown or hidden under Appearance > Navigation Bar, where **Show Libraries Individually** also gives each library its own button.
 - Inside a library, **Sort & Filter** only lists what that library actually holds, and the filters and sort you pick stay with that library. **Group By** splits a movie or TV library by decade, genre, parental rating or studio.
 - **Show Alphabet** in Sort & Filter adds a letter bar, and picking a letter jumps to the first title under it.
 - **Folder View** lists a library one folder at a time, with breadcrumbs. It's in the library's Sort & Filter, right under Show Alphabet, and Home Videos and libraries with no type start in it.
@@ -91,7 +94,7 @@ When your server has Live TV, a **Live TV** button sits in the navigation bar, a
 
 - **The guide** opens on the channel you watched last. A band at the top shows the focused program with its artwork, cells are tinted by genre, programs that already ended are faded, and episodes show their title and number.
 - The bar above the grid has **Earlier**, **Now** and **Later** to move through the day, **Sort By** (Channel Number, Name or Favorites First, remembered and synced through Moonbase), **Select date**, and **Recordings**. The filter rail narrows the guide to movies, series, sports, news, kids, premieres or favorite channels.
-- **Fast forward** and **Rewind** page through the channel rows. If you've wandered off, Back first takes you back to your last channel at the current time, the next Back moves up to the filters, and Back from there leaves the guide.
+- **Fast forward** and **Rewind**, or holding Up or Down, page through the channel rows. If you've wandered off, Back first takes you back to your last channel at the current time, the next Back moves up to the filters, and Back from there leaves the guide.
 - On Samsung, the remote's **Guide** button opens the guide, **Caption**, **MTS** and **Record** open the subtitle, audio and record choices, and **Channel List** opens Recordings.
 - Select a program to watch it, record it or the whole series, or favorite its channel. A series recording has its own mark in the guide, grayed out on showings the rule skips.
 - **Skip TV Guide** under Playback > Quality & Decoding opens the first channel straight away instead of the guide.
@@ -100,6 +103,8 @@ When your server has Live TV, a **Live TV** button sits in the navigation bar, a
 
 - **Rewind:** once a channel's stream holds at least a minute, the progress bar runs from the start of that window to live and shows how far behind live you are. Left and Right seek inside it, and **Jump to Live** in the player takes you back. A live TS stream on Samsung can't rewind.
 - **Record:** the player's **Record** button records the program, the episode or the whole series, and **Series Settings** picks all episodes, new episodes only or episodes not already recorded. For a program that has already started, it offers to record what's left now, a later showing, or both.
+- **Watch from the start:** pick a channel in the guide while its program is being recorded, and Moonfin asks whether to watch live or from the start.
+- **My Recordings**, with the Moonbase plugin, keeps the recordings you scheduled apart from everyone else's. **Everyone** and **Mine** in Recordings switch between them, and Moonfin tells you when someone else is recording the same thing before you cancel or delete it.
 - A recording that missed part of its program shows **Incomplete** with how many minutes were recorded. Live TV managers can choose **Keep as Complete** on its page.
 
 ### Changing channels while you watch
@@ -108,7 +113,7 @@ Press **Up** during live playback, or the **Channels** button in the player, to 
 
 ## Requesting movies and shows you don't have (Seerr)
 
-When your server has Seerr connected through the Moonbase plugin and you've signed in under Integrations > Seerr, titles you don't own open the same details page with a **Request** button (and 4K when offered), a status badge, live download progress, and the streaming services that carry the title in your region. Requesting opens one sheet with Request and Request 4K, the seasons to pick, and how many requests you have left. The Requests view shows your requests as a poster grid you can filter by status, with the type, who asked and when, and a download bar while a title is on its way. A stuck download says why, like Stalled, Queued or Import blocked. **Notifications** under Integrations > Seerr picks which alerts you get, and Favorites has a **Watchlist** tab. On Plex, Seerr works through Moonbase for Plex and signs in with your Plex account. On Silo, the request screens use Silo's own requests and no Seerr is needed. Setup steps are on [Seerr Setup](Seerr-Setup).
+When your server has Seerr connected through the Moonbase plugin and you've signed in under Integrations > Seerr, titles you don't own open the same details page with a **Request** button (and 4K when offered), a status badge, live download progress, and the streaming services that carry the title in your region. Requesting opens one sheet with Request and Request 4K, the seasons to pick, and how many requests you have left. The Requests view shows your requests as a poster grid you can filter by status, with the type, who asked and when, and a download bar while a title is on its way. A stuck download says why, like Stalled, Queued or Import blocked. **Settings > Integrations > Notifications** picks which Seerr alerts you get, and Favorites has a **Watchlist** tab. On Plex, Seerr works through Moonbase for Plex and signs in with your Plex account. On Silo, the request screens use Silo's own requests and no Seerr is needed. Setup steps are on [Seerr Setup](Seerr-Setup).
 
 ## The calendar
 
@@ -130,15 +135,16 @@ Everything below is under Settings > **Appearance**, unless it says otherwise.
 
 | You want to change | Go to |
 |---|---|
-| Colors and overall look | **App Theme**, the **Theme Store** for community themes, **Focus Border Color**, and **OLED Mode** for true blacks |
+| Colors and overall look | **App Theme**, the **Theme Store** for community themes, **Focus Border Color**, and **OLED Mode** for darker backgrounds, true black on Vivid |
 | How big everything is | **UI Scaling** |
 | Blur, backdrops and the focus animation (also the knobs that make older TVs faster) | **Browsing Background Blur** and **Focus Expansion Animation**, **Home Screen Backdrop** under Home Screen (Off, Full Screen, Corner or Top), **Details Screen Backdrop** under Details Page, **Library Backdrops** under Libraries, and Settings > General > **Performance**, where **Smooth Scrolling** can be turned off if scrolling stutters |
-| Where the navigation bar sits and what's on it | **Navigation Bar**: Top Bar or Left Sidebar, color and opacity, which buttons show, and whether each library gets its own button |
-| The big banner at the top of Home | Home Screen > **Media Bar**: six styles or off, which libraries, collections and external lists feed it, auto advance, trailer previews (off by default) and their volume, its own ratings, and **Peek Home Rows** to show the first row along its bottom |
-| How Home's rows look | Home Screen > Looks > **Row Type**: Carousel (the default), with the focused title's details in a panel under the row, Modern or Classic |
+| Where the navigation bar sits and what's on it | **Navigation Bar**: Top Bar or Left Sidebar, **Top Bar Style** (Classic, Tabline or Atlas) or **Sidebar Style** (Classic, Reel or Mosaic), color and opacity, which buttons show, and whether each library gets its own button |
+| The big banner at the top of Home | Home Screen > **Media Bar**: six styles or off, which libraries, collections and external lists feed it, **Sort Order**, auto advance, trailer previews (off by default) and their volume, its own ratings, and **Peek Home Rows** to show the first row along its bottom |
+| How Home's rows look | Home Screen > **Rows** > **All rows**: the **Row Type**, Carousel (the default), with the focused title's details in a panel under the row, Modern or Classic, and the **Image Type**. Open a row on the same screen to give it its own look |
 | Which rows are on Home and in what order | Home Screen > **Rows**, with the rows you have on at the top and the rest grouped by kind below. **Row Options** has the per-row settings, like Continue Watching's **Default Action** |
 | What the focused card does | Home Screen > **Media Preview**: Off, Media Preview for a short clip, or Trailer Preview for the whole trailer |
-| How a movie or show page is laid out | **Details Page**: **Details Screen Style** picks Frost (the default), Modern, Spotlight, Nouveau, Minimalist, Stage, Premiere, Quick Look or Classic. Also background opacity, **Metadata Row** for which details show and in what order, **Sections** to hide parts like Reviews or Streaming services, and the spoiler toggles that hide descriptions and use series artwork instead of episode stills |
+| How a movie or show page is laid out | **Details Page**: **Details Screen Style** picks Frost (the default), Modern, Spotlight, Nouveau, Minimalist, Stage, Premiere, Quick Look, Marquee or Classic. Also background opacity, **Metadata Row** for which details show and in what order, **Sections** to hide parts like Reviews or Streaming services, and the spoiler toggles that hide descriptions and use series artwork instead of episode stills. **Show Full Date**, **Show Original Title**, **Backdrop Duration**, **Shuffle Backdrops** and your **Personal Rating Style** are here too |
+| Your profile picture | Open the account menu from your picture in the navigation bar and pick **Choose an avatar**. It needs Moonbase and works on Jellyfin, Emby and Silo, but not yet with Silo on Fire TV and Xbox |
 | Which libraries show up at all | Libraries > **Library Visibility** |
 | A screensaver for burn-in, with your own artwork | **Screensaver**: timeout, dimming, what it shows and which libraries it draws from, and **Show During Music and Audiobooks** |
 | Let the TV's own screensaver and sleep take over | Screensaver > **Let TV Sleep After**, on LG and Samsung. It closes Moonfin after 15 minutes to 2 hours without a button press, and stops anything paused first so it keeps its resume point |
@@ -153,14 +159,14 @@ Under Settings > **Account**:
 
 - **PIN Code** asks for a four-digit PIN before your account opens. Turning on **Enable PIN Code** asks you to set it, and each account on the TV has its own. With the Moonbase plugin the PIN is kept on the server, so it's the same on every device and the server counts the wrong guesses. Without it, or when the server can't be reached, the PIN on the TV is used, stored as a hash rather than the digits. After five wrong tries, each further guess makes you wait, starting at 30 seconds and growing to as much as 15 minutes. Turning it off, changing it or removing it asks for the current PIN, and **Forgot PIN?** on the PIN screen clears it once you sign in again with your password or Quick Connect.
 - **Parental Controls** lists the age ratings found on your server, mildest first. Blocking one also blocks everything stronger than it, so blocking PG-13 blocks R and NC-17 too. Ratings Moonfin can't rank sit under **Only blocks itself**. See below for where it applies.
-- **Kids Mode** strips the app back for a child and locks the way out with a PIN. See below.
+- **Kids Mode** gives a child a simpler app and locks the way out with a PIN. See below.
 - **Always Authenticate** forces the password every time instead of the stored sign-in.
 
 Combined with a separate server user for each child, this keeps grown-up libraries out of reach on a shared TV.
 
 ### Blocked Ratings
 
-A blocked rating works everywhere: home rows, search, suggestions, favorites, libraries, genres and people pages, and playback, including SyncPlay and the next episode. A blocked title that's opened some other way shows a padlock and "This isn't available", and it won't play. An episode without its own rating goes by its series' rating, and anything with no rating at all is never blocked.
+A blocked rating works everywhere: home rows, search, suggestions, favorites, libraries, genres and people pages, and playback, including SyncPlay and the next episode. A blocked title that's opened some other way shows a padlock and "This isn't available", and it won't play. An episode without its own rating goes by its series' rating. Anything with no rating at all still shows, except in the media bar, which leaves it out once you've blocked a rating.
 
 The list is kept on the TV for each server and user, and it doesn't sync to your other devices, so locking down the kids' TV doesn't lock down your phone.
 
@@ -168,14 +174,17 @@ The list is kept on the TV for each server and user, and it doesn't sync to your
 
 Open Account > **Kids Mode** and choose a four-digit PIN. You pick a new PIN every time you turn it on, and it's cleared when you turn Kids Mode off. While it's on:
 
-- Settings shrinks to **Exit Kids Mode**, where the PIN brings the full app back. Settings search is hidden too.
-- Libraries, Live TV, Seerr and Watch Parties leave the navigation bar, and the Live TV, Recordings and Seerr screens send you back Home.
-- Home keeps only My Media, Recently Added and one combined Continue Watching and Next Up row.
-- Search leaves out Seerr results.
-- Movie and show pages use the Minimalist style with just the play buttons, **Shuffle** and **Favorite**, and no description or technical details.
+- **Home** has big buttons for **My Shows**, **My Movies** and **My Games**, one big Keep watching card, the newest movies and the shows they watch most. My Games only shows when they have a game library.
+- **My Shows and My Movies** have **Say it**, which uses the TV's own voice input, and **Spell it**, a letter pad. Any word in a name can match, so B finds Clifford the Big Red Dog too. Search in the navigation bar opens My Shows.
+- **Show and movie pages** have one big Play button, **Favorite**, **Surprise me** on shows, and every episode as a big numbered picture that plays when it's picked.
+- **The player** has big buttons, a star on the progress bar, a **Words on screen** switch for subtitles and an Up next card.
+- **Settings** shrinks to leaving Kids Mode, and its search is hidden. **Exit Kids Mode** takes the PIN and brings the full app back.
+- Libraries, Live TV, Seerr, the Calendar and Watch Parties leave the navigation bar, and search leaves out Seerr results.
 - A wrong PIN gets the same growing wait as the sign-in PIN.
 
-Kids Mode is off by default and stays on the TV you turned it on for rather than syncing. Your own layout comes back untouched when you exit. Continue Watching and Next Up still come from the account's own history, so anything a grown-up started on that account shows up there. Blocked Ratings is what keeps that out.
+**With Moonbase**, the server admin can pick which shows, movies and games a child sees, and who the grown-ups are. Settings then has an extra button, like **Ask Mom or Dad**. It sends them a message, they answer from their own device, and a yes turns Kids Mode off without the PIN. With nothing picked, My Shows and My Movies show everything the account can see.
+
+Kids Mode is off by default and stays on the TV you turned it on for rather than syncing. Your own layout comes back untouched when you exit. Keep watching still comes from the account's own history, so anything a grown-up started on that account can show up there. Blocked Ratings is what keeps that out.
 
 ## More than one server
 
@@ -189,8 +198,9 @@ Moonfin signs in to Silo through Silo's own API. Add it by its address, includin
 
 - **Signing in.** Choose **Quick Connect** for Silo's 8-digit code and a QR code for its approval page, or **Password**. A temporary password asks you to choose a new one.
 - **Profiles.** Every profile on the account is saved as a user, and Switch User opens after sign-in so the household can pick. Profile PINs are Silo's own, and Settings > Account > **PIN Code** sets, changes or removes them on the primary profile or as an admin. Untick **Remember PIN on this device** on the PIN screen and the profile asks for its PIN at every start, return and switch.
-- **Requests** use Silo's own requests, so no Seerr is needed.
-- **Moonbase for Silo**, the Moonbase plugin installed in Silo, adds settings sync, server messages, themes, ratings, studio logos, reviews and log uploads.
+- **Requests** use Silo's own requests, so no Seerr is needed. A request that failed can be removed.
+- **Report Issue** on a title's page tells the admins what's wrong with it, and you can follow your reports on the Requests page.
+- **Moonbase for Silo**, the Moonbase plugin installed in Silo, adds settings sync, server messages, themes, avatars, ratings, studio logos, reviews and log uploads.
 - **Sign Out** on any Silo profile signs the whole Silo account out.
 - Live TV, music, playlists, SyncPlay and retro games aren't available on Silo. Live updates and the Watch Party on LG and Samsung need a recent Silo build.
 

@@ -13,6 +13,7 @@
 **Going deeper**
 - [Features](Features)
 - [Playback and Codecs](Playback-and-Codecs)
+- [Themes](https://github.com/Moonfin-Client/Plugin/wiki/Themes)
 
 **For developers**
 - [Building from Source](Building-from-Source)

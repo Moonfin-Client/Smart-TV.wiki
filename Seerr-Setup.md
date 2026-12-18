@@ -35,7 +35,7 @@ Once enabled, Seerr shows up throughout the app:
 - The streaming services that carry a title in your region, on its details page.
 - Your requests in one place as a poster grid you can filter by status, each with its type, who asked and when, and a download bar while it's on its way. The request dialog shows how many requests you have left.
 - A download bar that says why a download is stuck: Stalled, Queued, Download failed, Paused or Downloaded, waiting for import. With Moonbase it reads the Radarr or Sonarr queue and shows the reason, like Import blocked or Not found yet, and admins get **Get a different release**.
-- Notification choices under Integrations > Seerr > Notifications: New Request Notifications (for request managers), Request Updates, Issue Updates and New Media Added.
+- Notification choices for new requests (for request managers), request updates and issues, under Settings > Integrations > Notifications.
 - A **Watchlist** tab in Favorites with your Seerr watchlist.
 - Issue reporting with full comment threads, starting from a season or episode page when that's where the problem is, and collection browsing.
 - Films missing from a collection you own, in release order with a badge, so you can request them from the collection's page. Turn this off with Integrations > Seerr > **Show Missing Collection Items**.

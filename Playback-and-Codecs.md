@@ -55,7 +55,7 @@ Moonfin tries the cheapest path first and falls back only when it has to:
 
 Moonfin builds an accurate per-TV codec profile from what the device actually reports it can play. That means more content direct plays and less server CPU is spent on transcodes.
 
-**Playback Information** in the player says in plain words why a file is transcoding, for example a codec the TV can't play or a bitrate over the streaming limit, along with how the audio is delivered and what was converted from what.
+**Playback Information** in the player says in plain words why a file is transcoding, for example a codec the TV can't play or a bitrate over the streaming limit, along with how the audio is delivered and what was converted from what. On every TV except Samsung it also has **Show Playback Stats**, which keeps the buffer and bitrate on screen while you watch, plus network activity on some converted streams.
 
 Moonfin never asks for a picture bigger than the screen. On a Full HD TV, video is capped at 1080p, so a 4K file gets converted down to 1080p instead of arriving in a size the TV can't play. 4K TVs are capped at 4096x2160, and 8K TVs aren't capped. This applies even when **Max Resolution** is set to **Auto**. The Fire TV Stick 4K and 4K Select count as 4K even with their output set to 1080p.
 
@@ -63,6 +63,7 @@ Moonfin never asks for a picture bigger than the screen. On a Full HD TV, video 
 <summary><b>Advanced:</b> codec notes</summary>
 
 - **MPEG-2** direct plays on Tizen when the server approves it, so DVD rips play without a transcode.
+- **Xvid and DivX** direct play on Tizen, within the limits Samsung lists. A file the TV turns down is converted by the server.
 - **MP4 files Jellyfin labels as mov** direct play on Tizen, with HEVC, AV1 and VP9 inside them too, instead of being remuxed.
 - **16-bit stereo PCM** direct plays on Tizen at up to 48 kHz, Plex's PCM included.
 - **1080p H.264 at Level 5.0 or 5.1 on a UHD Samsung** is re-encoded to a level the set plays. Samsung only specifies those levels for 4K sources, and AVPlay failed to start when the server copied the video.
@@ -81,7 +82,8 @@ Moonfin never asks for a picture bigger than the screen. On a Full HD TV, video 
 - **ALAC** transcodes on Tizen, with m4a and m4b constrained to AAC.
 - On webOS, transcodes fall back from HEVC to H264 when the server disallows HEVC encoding.
 - On AV1-capable Samsungs, transcodes no longer demand an AV1 encode, and an AV1 file with a burned in subtitle is encoded to H.264.
-- **AV1 on Tizen 5.5** is only claimed by 2020 and later UHD models. 2018 and 2019 sets updated to 5.5 have no AV1 decoder, so the server transcodes AV1 for them. Tizen 6 and newer claim it as before.
+- **AV1 on Tizen 5.5** is only claimed by 2020 and later UHD models. 2018 and 2019 sets updated to 5.5 have no AV1 decoder, so the server transcodes AV1 for them. Tizen 6 and newer claim it as before. When a set turns an AV1 file down anyway, the server converts the video.
+- **Opus in videos on Samsung sets older than Tizen 6.5** is converted by the server, since the TV's player goes silent a few seconds in.
 - **E-AC3 on Samsung sets older than Tizen 6** plays silently when the server copies it into a stream, so a remux asks for AC3 there.
 - **HEVC above Level 5.1 on LG** direct plays or remuxes on 4K sets that report Level 6.1 decoding.
 - **Transcode Audio Codecs**, under Settings > Playback > Audio, has the server convert the audio codecs you pick while the video plays untouched. Only codecs this TV's transcode can turn into something else are offered, music still direct plays, and Live TV keeps copying.
@@ -92,7 +94,7 @@ Moonfin never asks for a picture bigger than the screen. On a Full HD TV, video 
 
 ## Audio
 
-Moonfin can send DTS, DTS-HD, and Dolby TrueHD untouched (bitstreamed) to a capable receiver, so lossless tracks stay lossless. LG TVs can't do this for TrueHD, see the details below.
+Moonfin can send DTS, DTS-HD, and Dolby TrueHD untouched (bitstreamed) to a capable receiver, so lossless tracks stay lossless. LG TVs can't do this for TrueHD unless they're rooted and changed to allow it, see the details below.
 
 <details>
 <summary><b>Advanced:</b> passthrough details</summary>
@@ -100,8 +102,9 @@ Moonfin can send DTS, DTS-HD, and Dolby TrueHD untouched (bitstreamed) to a capa
 - Passthrough capability is rechecked live when you switch audio outputs, so plugging in a receiver mid-session is handled.
 - **Experimental TrueHD Attempt** on Samsung, under Settings > Playback > Audio while passthrough is on, offers TrueHD to the receiver. It's meant for eARC receivers only.
 - On Xbox, see the [Xbox](#xbox) section above.
-- **No TrueHD on LG.** webOS only sends TrueHD to a receiver when it comes from a device on one of the TV's HDMI inputs, never from an app, and LG's format lists leave it out entirely. Moonfin plays another track in the same language when the file has one the TV can play, and otherwise the server converts the TrueHD track. Atmos still reaches the receiver from Dolby Digital Plus (E-AC3) Atmos tracks. For TrueHD Atmos, use an external player on one of the TV's HDMI inputs. The old Force TrueHD / Atmos Passthrough setting is gone, since there's nothing it could force.
-- **DTS on LG** is only offered when the TV says it plays it. webOS 23 and newer sets that hide what they're connected to used to get DTS with no sound, and now the server converts it for them.
+- **TrueHD on LG.** webOS only sends TrueHD to a receiver when it comes from a device on one of the TV's HDMI inputs, never from an app, and LG's format lists leave it out entirely. Moonfin plays another track in the same language when the file has one the TV can play, and otherwise the server converts the TrueHD track. Atmos still reaches the receiver from Dolby Digital Plus (E-AC3) Atmos tracks. For TrueHD Atmos, use an external player on one of the TV's HDMI inputs. The exception is a rooted TV that was changed to pass TrueHD through, for example with dts_restore_plus. On one of those, turn on **Experimental TrueHD Attempt** under Settings > Playback > Audio. It needs a receiver on eARC and the TV's Digital Sound Output set to Pass Through, and it only covers MKV files.
+- **DTS on LG** is only offered when the TV says it plays it. webOS 23 and newer sets that hide what they're connected to used to get DTS with no sound, and now the server converts it for them. 2020 and 2021 sets (webOS 5 and 6) have no DTS at all, so it's converted there too.
+- **5.1 music in m4a files on LG** goes to your receiver untouched when the TV supports Dolby Digital Plus (E-AC3).
 - Passthrough is **experimental on webOS**.
 
 </details>
@@ -122,6 +125,7 @@ Moonfin can send DTS, DTS-HD, and Dolby TrueHD untouched (bitstreamed) to a capa
 - **Embedded PGS on LG.** webOS doesn't let the app see bitmap subtitle tracks inside a file, so during direct play of an MKV, Moonfin reads the PGS track itself from the file the TV is already streaming, a little ahead of the playhead, using the file's cue index. It falls back to a copy the server extracts (a `.sup` file) when the MKV has no usable cue index, the track uses a compression Moonfin can't unpack, the server doesn't answer range requests, or the TV's browser is too old to stream the file this way (webOS 3). Transcodes and other containers always use the server's copy. The server has to read the whole file to make that copy, so on a large remux the first subtitle can take a while to show up.
 - **Embedded PGS on Samsung** goes to the TV's own player during direct play. External PGS files, and PGS during a transcode, are drawn by Moonfin from the server's copy.
 - **Embedded SRT on LG.** With **Read embedded text subtitles from the file** on (LG only, off by default, under Settings > Playback > Subtitles > Subtitle Rendering), SRT tracks inside an MKV are read from the file itself, so they show without waiting for the server to extract them. That works on servers that can't extract at all, too.
+- **Embedded text subtitles on Samsung.** When the server can't pull a text track out of the file, the TV's own player draws it from the video instead.
 - **Wait for ASS/SSA subtitles** (LG only, off by default) is under Settings > Playback > Subtitles, and only shows while **ASS/SSA Direct Play** is on. Styled subtitles take a few seconds to load on a slow TV, and without this the video starts right away and the subtitles join once they're ready, which can skip the first lines. With it on, the video waits up to 15 seconds for them.
 - **DVD and DVB bitmap subtitles** (dvdsub and dvbsub) are burned in by the server on Samsung, LG and Fire TV, since there's no client renderer for them. On Xbox the console player draws them itself.
 - **A separate subtitle style for HDR playback**, with its own size, color, position, opacity, shadow, and background, since white subtitles read far brighter in HDR than in SDR. A transcode counts as SDR, because that's how it reaches the screen.

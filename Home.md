@@ -17,6 +17,7 @@ New here? Start with **Installation and Sideloading**, then **Getting Started**.
 
 - **[Features](Features)** the full feature list, section by section.
 - **[Playback and Codecs](Playback-and-Codecs)** the video pipelines, direct play and transcode fallback, audio passthrough, and subtitles.
+- **[Themes](https://github.com/Moonfin-Client/Plugin/wiki/Themes)** in the Plugin wiki: picking and previewing themes, the theme editor, what each app draws, and [writing a theme by hand](https://github.com/Moonfin-Client/Plugin/wiki/Theme-Authoring).
 
 ## For developers
 

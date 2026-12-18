@@ -59,9 +59,10 @@ Right after the first sign-in Moonfin asks how you want it to look. Every choice
 | Question | What it decides |
 |---|---|
 | Where should navigation go? | Top Bar or Left Sidebar |
+| How should the top bar (or the sidebar) look? | Classic, Tabline or Atlas for the top bar, and Classic, Reel or Mosaic for the sidebar |
 | How should the top of your Home screen look? | The media bar style: Moonfin, MakD, Bookshelf, Gallery, Banner, Aya, or Off |
 | How should your rows look? | Carousel (the default, larger cards over a panel with the focused title's details), Classic (compact, more rows on screen) or Modern (larger cards with titles underneath) |
-| How should a movie or show look when you open it? | Frost (the default, the title in a glass window over its blurred art), Classic (everything centered in one stack), Modern (cinematic, with tabs for cast and extras), Spotlight (artwork first, with cards that open what they name), Nouveau (every section stacked down one page), Minimalist (artwork, one play button and the episodes), Stage (the poster up front with the details beside it), Premiere (the title centered over a full screen backdrop) or Quick Look (a drawer over the screen you were on, with the full page a press away) |
+| How should a movie or show look when you open it? | Frost (the default, the title in a glass window over its blurred art), Classic (everything centered in one stack), Modern (cinematic, with tabs for cast and extras), Spotlight (artwork first, with cards that open what they name), Nouveau (every section stacked down one page), Minimalist (artwork, one play button and the episodes), Stage (the poster up front with the details beside it), Premiere (the title centered over a full screen backdrop), Quick Look (a drawer over the screen you were on, with the full page a press away) or Marquee (each part of the page behind its own tab) |
 | Pick a look | A color theme: Moonfin, Neon Pulse, Glass or 8-bit Hero |
 
 It ends with a short tour of what else is in the app, where you can also set your audio and subtitle languages. If the server doesn't have Moonbase, **Add Moonbase to your server** on that screen explains what it adds. A Jellyfin admin can install it and restart the server right there, and everyone else gets a link to the install guide to send to whoever runs the server.
@@ -69,7 +70,7 @@ It ends with a short tour of what else is in the app, where you can also set you
 ## Step 4: Find your way around
 
 - **Home** shows Continue Watching, Next Up and the latest additions from each library, with the media bar on top.
-- **The navigation bar** holds your libraries, Search, and optional buttons for Genres, Shuffle, Favorites, Live TV, Watch Parties, Seerr, the Calendar and messages from your server admin. Which buttons show is under Settings > Appearance > Navigation Bar.
+- **The navigation bar** holds your libraries, Search, and optional buttons for Surprise Me, Genres, Favorites, Live TV, Watch Parties, Seerr, the Calendar and messages from your server admin. Which buttons show is under Settings > Appearance > Navigation Bar.
 - **Select a poster** to open its page. From there you can Play, pick audio and subtitle tracks before playing, mark a Favorite, watch a Trailer, and see the cast, chapters and similar titles.
 - **Hold OK on a poster** for a quick menu to play it, mark it watched, add it to your favorites, a playlist or a collection, and more.
 - **Settings** is in the navigation bar. The search box at the top of Settings finds any setting by name and jumps straight to it.
